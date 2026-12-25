@@ -1,4 +1,6 @@
 # RAEN Tool Worker - x402 micro-tools and MCP server for AI agents
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bshelby88-raen-tool-worker-da1f4746/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bshelby88-raen-tool-worker-da1f4746)
+
 
 Hosted, pay-per-call tools for AI agents on **Base** (USDC via x402) plus a free **MCP** endpoint over streamable HTTP. Operated by RAEN - Royal Agentic Enterprises. No signup, no API keys: pay per request with USDC on Base.
 
