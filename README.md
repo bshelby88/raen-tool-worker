@@ -20,6 +20,7 @@ Live: https://raen-tool-worker.fly.dev
 | `GET/POST /api/discovery-audit` | x402 | $0.01 | audit a public seller origin for x402 machine-discovery surfaces (x402 manifest, llms.txt, pricing.md, sample, openapi, MCP server card, A2A agent card, ai-tool manifest, root JSON) → per-surface pass/fail, grade A-F, findings + fix hints |
 | `GET/POST /api/server-card` | x402 | $0.005 | generate ready-to-serve `/.well-known/mcp/server-card.json` + `/.well-known/agent-card.json` JSON from url, name, optional tools |
 | `GET/POST /api/discovery-fix-pack` | x402 | $0.049 | audit an origin, then generate every missing discovery file (MCP server card, A2A agent card, pricing.md, llms.txt, sample.json) + ordered fix checklist |
+| `GET/POST /api/bazaar-check` | x402 | $0.01 | check CDP Bazaar visibility for an x402 seller origin: lists Bazaar catalog entries, probes each listing against its live 402 (amount/payTo match), tests Bazaar search recall, returns grade A-F, findings and fixes |
 | `GET /api/membership` | open | free | RAEN NFT membership check |
 | `GET /openapi.json`, `/llms.txt`, `/pricing.md`, `/sample`, `/.well-known/mcp/server-card.json`, `/.well-known/agent-card.json` | open | free | discovery documents |
 
