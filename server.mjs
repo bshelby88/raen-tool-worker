@@ -47,7 +47,12 @@ http.createServer(async (req, res) => {
     }
     const chunks = [];
     for await (const c of req) chunks.push(c);
-    const body = chunks.length ? Buffer.concat(chunks) : undefined;
+    // [PHOENIX 2027-01-01] HTTP forbids a body on GET/HEAD: passing one to the
+    // Request constructor throws (500 internal_error) for clients that send
+    // `curl -X GET -d '{}'`. Drop any bytes on GET/HEAD so those still get the
+    // normal route response (402 quote / static / JSON index).
+    const noBody = req.method === 'GET' || req.method === 'HEAD';
+    const body = !noBody && chunks.length ? Buffer.concat(chunks) : undefined;
     const request = new Request(url, { method: req.method, headers: req.headers, body });
     const response = await router.fetch(request);
     // Static files from public/ (icon.png, services.html, .well-known/*, ...) only
