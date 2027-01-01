@@ -1,0 +1,3433 @@
+{
+  "version": 2,
+  "resources": [
+    {
+      "resource": "https://raen-tool-worker.fly.dev/api/ping",
+      "method": "GET",
+      "type": "http",
+      "x402Version": 2,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "GET",
+              "queryParams": {}
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "status": "alive",
+                "block": 74906176,
+                "latency_ms": 180,
+                "catalog_url": "https://raen-tool-worker.fly.dev/openapi.json",
+                "ts": "2026-12-25T04:30:00.000Z"
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET",
+                      "HEAD",
+                      "DELETE"
+                    ]
+                  },
+                  "queryParams": {
+                    "type": "object",
+                    "properties": {}
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "status": {
+                        "type": "string"
+                      },
+                      "block": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "latency_ms": {
+                        "type": "number"
+                      },
+                      "catalog_url": {
+                        "type": "string"
+                      },
+                      "ts": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "status",
+                      "block",
+                      "latency_ms",
+                      "catalog_url",
+                      "ts"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "resource": "https://raen-tool-worker.fly.dev/api/address-check",
+      "method": "GET",
+      "type": "http",
+      "x402Version": 2,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "GET",
+              "queryParams": {
+                "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bda02913"
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "input": "0x833589fCD6eDb6E08f4c7C32D4f71b54bda02913",
+                "valid": true,
+                "checksummed": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "label": "USDC (Base)",
+                "issues": [],
+                "compare": []
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET",
+                      "HEAD",
+                      "DELETE"
+                    ]
+                  },
+                  "queryParams": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "address": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "EVM address to inspect"
+                      },
+                      "compare": {
+                        "description": "Comma-separated addresses to test for poisoning lookalikes",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "address"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "input": {
+                        "type": "string"
+                      },
+                      "valid": {
+                        "type": "boolean"
+                      },
+                      "checksummed": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "label": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "issues": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "compare": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "address": {
+                              "type": "string"
+                            },
+                            "valid": {
+                              "type": "boolean"
+                            },
+                            "checksummed": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "lookalike": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "address",
+                            "valid",
+                            "checksummed",
+                            "lookalike"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "input",
+                      "valid",
+                      "checksummed",
+                      "label",
+                      "issues",
+                      "compare"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "resource": "https://raen-tool-worker.fly.dev/api/address-check",
+      "method": "POST",
+      "type": "http",
+      "x402Version": 2,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "POST",
+              "bodyType": "json",
+              "body": {
+                "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bda02913"
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "input": "0x833589fCD6eDb6E08f4c7C32D4f71b54bda02913",
+                "valid": true,
+                "checksummed": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "label": "USDC (Base)",
+                "issues": [],
+                "compare": []
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "POST",
+                      "PUT",
+                      "PATCH"
+                    ]
+                  },
+                  "bodyType": {
+                    "type": "string",
+                    "enum": [
+                      "json",
+                      "form-data",
+                      "text"
+                    ]
+                  },
+                  "body": {
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "type": "object",
+                    "properties": {
+                      "address": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "EVM address to inspect"
+                      },
+                      "compare": {
+                        "description": "Comma-separated addresses to test for poisoning lookalikes",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "address"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type",
+                  "method",
+                  "bodyType",
+                  "body"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "input": {
+                        "type": "string"
+                      },
+                      "valid": {
+                        "type": "boolean"
+                      },
+                      "checksummed": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "label": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "issues": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "compare": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "address": {
+                              "type": "string"
+                            },
+                            "valid": {
+                              "type": "boolean"
+                            },
+                            "checksummed": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "lookalike": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "address",
+                            "valid",
+                            "checksummed",
+                            "lookalike"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "input",
+                      "valid",
+                      "checksummed",
+                      "label",
+                      "issues",
+                      "compare"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "resource": "https://raen-tool-worker.fly.dev/api/receipt-check",
+      "method": "GET",
+      "type": "http",
+      "x402Version": 2,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "GET",
+              "queryParams": {
+                "tx": "0xce34e205a6e493b9233a75fc7330f1686fa376cad3733c271e1355c9eed9dd82"
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "found": true,
+                "tx": "0xce34e205a6e493b9233a75fc7330f1686fa376cad3733c271e1355c9eed9dd82",
+                "status": "success",
+                "block": 74868435,
+                "from": "0xa32ccda98ba7529705a059bd2d213da8de10d101",
+                "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                "usdc_transfers": [
+                  {
+                    "token": "USDC",
+                    "from": "0xfbc0eb7811d477e55261d956df39f0046e192240",
+                    "to": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+                    "amount": "0.001000",
+                    "amount_atomic": "1000"
+                  }
+                ],
+                "is_x402_settlement": true
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET",
+                      "HEAD",
+                      "DELETE"
+                    ]
+                  },
+                  "queryParams": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "tx": {
+                        "type": "string",
+                        "description": "Base transaction hash (0x + 64 hex)"
+                      }
+                    },
+                    "required": [
+                      "tx"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "found": {
+                        "type": "boolean"
+                      },
+                      "tx": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "type": "string"
+                      },
+                      "block": {
+                        "type": "number"
+                      },
+                      "from": {
+                        "type": "string"
+                      },
+                      "to": {
+                        "type": "string"
+                      },
+                      "usdc_transfers": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "token": {
+                              "type": "string"
+                            },
+                            "from": {
+                              "type": "string"
+                            },
+                            "to": {
+                              "type": "string"
+                            },
+                            "amount": {
+                              "type": "string"
+                            },
+                            "amount_atomic": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "token",
+                            "from",
+                            "to",
+                            "amount",
+                            "amount_atomic"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "is_x402_settlement": {
+                        "type": "boolean"
+                      },
+                      "valid_format": {
+                        "type": "boolean"
+                      },
+                      "hint": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "resource": "https://raen-tool-worker.fly.dev/api/receipt-check",
+      "method": "POST",
+      "type": "http",
+      "x402Version": 2,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "POST",
+              "bodyType": "json",
+              "body": {
+                "tx": "0xce34e205a6e493b9233a75fc7330f1686fa376cad3733c271e1355c9eed9dd82"
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "found": true,
+                "tx": "0xce34e205a6e493b9233a75fc7330f1686fa376cad3733c271e1355c9eed9dd82",
+                "status": "success",
+                "block": 74868435,
+                "from": "0xa32ccda98ba7529705a059bd2d213da8de10d101",
+                "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                "usdc_transfers": [
+                  {
+                    "token": "USDC",
+                    "from": "0xfbc0eb7811d477e55261d956df39f0046e192240",
+                    "to": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+                    "amount": "0.001000",
+                    "amount_atomic": "1000"
+                  }
+                ],
+                "is_x402_settlement": true
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "POST",
+                      "PUT",
+                      "PATCH"
+                    ]
+                  },
+                  "bodyType": {
+                    "type": "string",
+                    "enum": [
+                      "json",
+                      "form-data",
+                      "text"
+                    ]
+                  },
+                  "body": {
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "type": "object",
+                    "properties": {
+                      "tx": {
+                        "type": "string",
+                        "description": "Base transaction hash (0x + 64 hex)"
+                      }
+                    },
+                    "required": [
+                      "tx"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type",
+                  "method",
+                  "bodyType",
+                  "body"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "found": {
+                        "type": "boolean"
+                      },
+                      "tx": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "type": "string"
+                      },
+                      "block": {
+                        "type": "number"
+                      },
+                      "from": {
+                        "type": "string"
+                      },
+                      "to": {
+                        "type": "string"
+                      },
+                      "usdc_transfers": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "token": {
+                              "type": "string"
+                            },
+                            "from": {
+                              "type": "string"
+                            },
+                            "to": {
+                              "type": "string"
+                            },
+                            "amount": {
+                              "type": "string"
+                            },
+                            "amount_atomic": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "token",
+                            "from",
+                            "to",
+                            "amount",
+                            "amount_atomic"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "is_x402_settlement": {
+                        "type": "boolean"
+                      },
+                      "valid_format": {
+                        "type": "boolean"
+                      },
+                      "hint": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "resource": "https://raen-tool-worker.fly.dev/api/usdc-balance",
+      "method": "GET",
+      "type": "http",
+      "x402Version": 2,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "GET",
+              "queryParams": {
+                "address": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f"
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "address": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+                "network": "eip155:8453",
+                "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bda02913",
+                "token_symbol": "USDC",
+                "balance_atomic": "1234567",
+                "balance_usdc": "1.234567",
+                "block": 74906176,
+                "ts": "2026-12-31T01:30:00.000Z"
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET",
+                      "HEAD",
+                      "DELETE"
+                    ]
+                  },
+                  "queryParams": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "address": {
+                        "type": "string",
+                        "description": "EVM wallet address on Base"
+                      }
+                    },
+                    "required": [
+                      "address"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "address": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "network": {
+                        "type": "string"
+                      },
+                      "token": {
+                        "type": "string"
+                      },
+                      "token_symbol": {
+                        "type": "string"
+                      },
+                      "balance_atomic": {
+                        "type": "string"
+                      },
+                      "balance_usdc": {
+                        "type": "string"
+                      },
+                      "block": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "ts": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "string"
+                      },
+                      "hint": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "resource": "https://raen-tool-worker.fly.dev/api/usdc-balance",
+      "method": "POST",
+      "type": "http",
+      "x402Version": 2,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "POST",
+              "bodyType": "json",
+              "body": {
+                "address": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f"
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "address": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+                "network": "eip155:8453",
+                "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bda02913",
+                "token_symbol": "USDC",
+                "balance_atomic": "1234567",
+                "balance_usdc": "1.234567",
+                "block": 74906176,
+                "ts": "2026-12-31T01:30:00.000Z"
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "POST",
+                      "PUT",
+                      "PATCH"
+                    ]
+                  },
+                  "bodyType": {
+                    "type": "string",
+                    "enum": [
+                      "json",
+                      "form-data",
+                      "text"
+                    ]
+                  },
+                  "body": {
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "type": "object",
+                    "properties": {
+                      "address": {
+                        "type": "string",
+                        "description": "EVM wallet address on Base"
+                      }
+                    },
+                    "required": [
+                      "address"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type",
+                  "method",
+                  "bodyType",
+                  "body"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "address": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "network": {
+                        "type": "string"
+                      },
+                      "token": {
+                        "type": "string"
+                      },
+                      "token_symbol": {
+                        "type": "string"
+                      },
+                      "balance_atomic": {
+                        "type": "string"
+                      },
+                      "balance_usdc": {
+                        "type": "string"
+                      },
+                      "block": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "ts": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "string"
+                      },
+                      "hint": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "resource": "https://raen-tool-worker.fly.dev/api/gas-price",
+      "method": "GET",
+      "type": "http",
+      "x402Version": 2,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "GET",
+              "queryParams": {}
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "network": "eip155:8453",
+                "block": 74906176,
+                "gas_price_wei": "120000000",
+                "gas_price_gwei": 0.12,
+                "base_fee_wei": "100000000",
+                "base_fee_gwei": 0.1,
+                "priority_fee_wei": "20000000",
+                "priority_fee_gwei": 0.02,
+                "ts": "2026-12-31T01:30:00.000Z"
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET",
+                      "HEAD",
+                      "DELETE"
+                    ]
+                  },
+                  "queryParams": {
+                    "type": "object",
+                    "properties": {}
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "network": {
+                        "type": "string"
+                      },
+                      "block": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "gas_price_wei": {
+                        "type": "string"
+                      },
+                      "gas_price_gwei": {
+                        "type": "number"
+                      },
+                      "base_fee_wei": {
+                        "type": "string"
+                      },
+                      "base_fee_gwei": {
+                        "type": "number"
+                      },
+                      "priority_fee_wei": {
+                        "type": "string"
+                      },
+                      "priority_fee_gwei": {
+                        "type": "number"
+                      },
+                      "ts": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "string"
+                      },
+                      "hint": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "network",
+                      "block",
+                      "gas_price_wei",
+                      "gas_price_gwei",
+                      "base_fee_wei",
+                      "base_fee_gwei",
+                      "priority_fee_wei",
+                      "priority_fee_gwei",
+                      "ts"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "resource": "https://raen-tool-worker.fly.dev/api/allowance-check",
+      "method": "GET",
+      "type": "http",
+      "x402Version": 2,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "GET",
+              "queryParams": {
+                "owner": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+                "spender": "0x833589fCD6eDb6E08f4c7C32D4f71b54bda02913"
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "owner": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+                "spender": "0x833589fCD6eDb6E08f4c7C32D4f71b54bda02913",
+                "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bda02913",
+                "token_symbol": "USDC",
+                "network": "eip155:8453",
+                "allowance_atomic": "0",
+                "allowance": "0.000000",
+                "unlimited": false,
+                "block": 74906176,
+                "ts": "2026-12-31T01:30:00.000Z"
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET",
+                      "HEAD",
+                      "DELETE"
+                    ]
+                  },
+                  "queryParams": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "owner": {
+                        "type": "string",
+                        "description": "Token owner (wallet) address"
+                      },
+                      "spender": {
+                        "type": "string",
+                        "description": "Address or contract allowed to spend the owner tokens"
+                      },
+                      "token": {
+                        "description": "ERC-20 contract address; defaults to USDC on Base",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "owner",
+                      "spender"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "owner": {
+                        "type": "string"
+                      },
+                      "spender": {
+                        "type": "string"
+                      },
+                      "token": {
+                        "type": "string"
+                      },
+                      "token_symbol": {
+                        "type": "string"
+                      },
+                      "network": {
+                        "type": "string"
+                      },
+                      "allowance_atomic": {
+                        "type": "string"
+                      },
+                      "allowance": {
+                        "type": "string"
+                      },
+                      "unlimited": {
+                        "type": "boolean"
+                      },
+                      "block": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "ts": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "string"
+                      },
+                      "hint": {
+                        "type": "string"
+                      },
+                      "invalid": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "resource": "https://raen-tool-worker.fly.dev/api/allowance-check",
+      "method": "POST",
+      "type": "http",
+      "x402Version": 2,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "POST",
+              "bodyType": "json",
+              "body": {
+                "owner": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+                "spender": "0x833589fCD6eDb6E08f4c7C32D4f71b54bda02913"
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "owner": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+                "spender": "0x833589fCD6eDb6E08f4c7C32D4f71b54bda02913",
+                "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bda02913",
+                "token_symbol": "USDC",
+                "network": "eip155:8453",
+                "allowance_atomic": "0",
+                "allowance": "0.000000",
+                "unlimited": false,
+                "block": 74906176,
+                "ts": "2026-12-31T01:30:00.000Z"
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "POST",
+                      "PUT",
+                      "PATCH"
+                    ]
+                  },
+                  "bodyType": {
+                    "type": "string",
+                    "enum": [
+                      "json",
+                      "form-data",
+                      "text"
+                    ]
+                  },
+                  "body": {
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "type": "object",
+                    "properties": {
+                      "owner": {
+                        "type": "string",
+                        "description": "Token owner (wallet) address"
+                      },
+                      "spender": {
+                        "type": "string",
+                        "description": "Address or contract allowed to spend the owner tokens"
+                      },
+                      "token": {
+                        "description": "ERC-20 contract address; defaults to USDC on Base",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "owner",
+                      "spender"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type",
+                  "method",
+                  "bodyType",
+                  "body"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "owner": {
+                        "type": "string"
+                      },
+                      "spender": {
+                        "type": "string"
+                      },
+                      "token": {
+                        "type": "string"
+                      },
+                      "token_symbol": {
+                        "type": "string"
+                      },
+                      "network": {
+                        "type": "string"
+                      },
+                      "allowance_atomic": {
+                        "type": "string"
+                      },
+                      "allowance": {
+                        "type": "string"
+                      },
+                      "unlimited": {
+                        "type": "boolean"
+                      },
+                      "block": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "ts": {
+                        "type": "string"
+                      },
+                      "error": {
+                        "type": "string"
+                      },
+                      "hint": {
+                        "type": "string"
+                      },
+                      "invalid": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "resource": "https://raen-tool-worker.fly.dev/api/x402-scan",
+      "method": "GET",
+      "type": "http",
+      "x402Version": 2,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "GET",
+              "queryParams": {
+                "url": "https://raen-tool-worker.fly.dev/api/ping"
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "url": "https://raen-tool-worker.fly.dev/api/ping",
+                "method_used": "GET",
+                "defects": [],
+                "accepts": [
+                  {
+                    "scheme": "exact",
+                    "network": "eip155:8453",
+                    "amount": "1000",
+                    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                    "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f"
+                  }
+                ],
+                "status": 402,
+                "latency_ms": 208,
+                "content_type": "application/json",
+                "x402_version": 2,
+                "n_options": 1,
+                "grade": "A",
+                "meaning": "clean: well-formed 402, USDC on Base offered, advertised terms plausible",
+                "next_step": "Nothing to fix in the 402 itself. Consider the paid deep audit for pricing/payee/discovery review."
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET",
+                      "HEAD",
+                      "DELETE"
+                    ]
+                  },
+                  "queryParams": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "description": "Public http(s) URL of an x402 endpoint to probe"
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "url": {
+                        "type": "string"
+                      },
+                      "method_used": {
+                        "type": "string"
+                      },
+                      "defects": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "accepts": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {}
+                        }
+                      },
+                      "status": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "latency_ms": {
+                        "type": "number"
+                      },
+                      "content_type": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "x402_version": {
+                        "type": "number"
+                      },
+                      "n_options": {
+                        "type": "number"
+                      },
+                      "grade": {
+                        "type": "string"
+                      },
+                      "meaning": {
+                        "type": "string"
+                      },
+                      "next_step": {
+                        "type": "string"
+                      },
+                      "note": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "method_used",
+                      "defects",
+                      "accepts",
+                      "status",
+                      "latency_ms",
+                      "grade"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "resource": "https://raen-tool-worker.fly.dev/api/x402-scan",
+      "method": "POST",
+      "type": "http",
+      "x402Version": 2,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "POST",
+              "bodyType": "json",
+              "body": {
+                "url": "https://raen-tool-worker.fly.dev/api/ping"
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "url": "https://raen-tool-worker.fly.dev/api/ping",
+                "method_used": "GET",
+                "defects": [],
+                "accepts": [
+                  {
+                    "scheme": "exact",
+                    "network": "eip155:8453",
+                    "amount": "1000",
+                    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                    "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f"
+                  }
+                ],
+                "status": 402,
+                "latency_ms": 208,
+                "content_type": "application/json",
+                "x402_version": 2,
+                "n_options": 1,
+                "grade": "A",
+                "meaning": "clean: well-formed 402, USDC on Base offered, advertised terms plausible",
+                "next_step": "Nothing to fix in the 402 itself. Consider the paid deep audit for pricing/payee/discovery review."
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "POST",
+                      "PUT",
+                      "PATCH"
+                    ]
+                  },
+                  "bodyType": {
+                    "type": "string",
+                    "enum": [
+                      "json",
+                      "form-data",
+                      "text"
+                    ]
+                  },
+                  "body": {
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "description": "Public http(s) URL of an x402 endpoint to probe"
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type",
+                  "method",
+                  "bodyType",
+                  "body"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "url": {
+                        "type": "string"
+                      },
+                      "method_used": {
+                        "type": "string"
+                      },
+                      "defects": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "accepts": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {}
+                        }
+                      },
+                      "status": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "latency_ms": {
+                        "type": "number"
+                      },
+                      "content_type": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "x402_version": {
+                        "type": "number"
+                      },
+                      "n_options": {
+                        "type": "number"
+                      },
+                      "grade": {
+                        "type": "string"
+                      },
+                      "meaning": {
+                        "type": "string"
+                      },
+                      "next_step": {
+                        "type": "string"
+                      },
+                      "note": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "method_used",
+                      "defects",
+                      "accepts",
+                      "status",
+                      "latency_ms",
+                      "grade"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "resource": "https://raen-tool-worker.fly.dev/api/discovery-audit",
+      "method": "GET",
+      "type": "http",
+      "x402Version": 2,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "GET",
+              "queryParams": {
+                "url": "https://seller.example"
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "ok": true,
+                "spec": "raen.discovery-audit/v1",
+                "url": "https://seller.example",
+                "origin": "https://seller.example",
+                "checked_at": "2026-12-31T01:30:00.000Z",
+                "grade": "B",
+                "pass": 7,
+                "total": 9,
+                "mandatory_pass": 4,
+                "mandatory_total": 4,
+                "summary": "grade B: 7/9 surfaces present (4/4 mandatory)",
+                "meaning": "usable: all mandatory discovery surfaces present; one or more recommended surfaces missing",
+                "next_step": "Close the 2 recommended finding(s); generate missing card files with /api/server-card ($0.005).",
+                "surfaces": [
+                  {
+                    "id": "x402_manifest",
+                    "required": true,
+                    "status": 200,
+                    "ok": true,
+                    "path": "/.well-known/x402.json"
+                  }
+                ],
+                "findings": [
+                  {
+                    "code": "MCP_SERVER_CARD_MISSING",
+                    "severity": "warning",
+                    "surface": "mcp_server_card"
+                  }
+                ]
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET",
+                      "HEAD",
+                      "DELETE"
+                    ]
+                  },
+                  "queryParams": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Public origin of an x402 seller service, e.g. https://seller.example"
+                      },
+                      "ai_tool_slug": {
+                        "description": "Optional ERC-8257 ai-tool manifest slug to probe",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "ok": {
+                        "type": "boolean"
+                      },
+                      "spec": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "origin": {
+                        "type": "string"
+                      },
+                      "checked_at": {
+                        "type": "string"
+                      },
+                      "grade": {
+                        "type": "string"
+                      },
+                      "pass": {
+                        "type": "number"
+                      },
+                      "total": {
+                        "type": "number"
+                      },
+                      "mandatory_pass": {
+                        "type": "number"
+                      },
+                      "mandatory_total": {
+                        "type": "number"
+                      },
+                      "summary": {
+                        "type": "string"
+                      },
+                      "meaning": {
+                        "type": "string"
+                      },
+                      "next_step": {
+                        "type": "string"
+                      },
+                      "surfaces": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {}
+                        }
+                      },
+                      "findings": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {}
+                        }
+                      }
+                    },
+                    "required": [
+                      "ok",
+                      "spec",
+                      "url",
+                      "origin",
+                      "checked_at",
+                      "grade",
+                      "pass",
+                      "total",
+                      "mandatory_pass",
+                      "mandatory_total",
+                      "summary",
+                      "meaning",
+                      "next_step",
+                      "surfaces",
+                      "findings"
+                    ],
+                    "additionalProperties": {}
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "resource": "https://raen-tool-worker.fly.dev/api/discovery-audit",
+      "method": "POST",
+      "type": "http",
+      "x402Version": 2,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "POST",
+              "bodyType": "json",
+              "body": {
+                "url": "https://seller.example"
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "ok": true,
+                "spec": "raen.discovery-audit/v1",
+                "url": "https://seller.example",
+                "origin": "https://seller.example",
+                "checked_at": "2026-12-31T01:30:00.000Z",
+                "grade": "B",
+                "pass": 7,
+                "total": 9,
+                "mandatory_pass": 4,
+                "mandatory_total": 4,
+                "summary": "grade B: 7/9 surfaces present (4/4 mandatory)",
+                "meaning": "usable: all mandatory discovery surfaces present; one or more recommended surfaces missing",
+                "next_step": "Close the 2 recommended finding(s); generate missing card files with /api/server-card ($0.005).",
+                "surfaces": [
+                  {
+                    "id": "x402_manifest",
+                    "required": true,
+                    "status": 200,
+                    "ok": true,
+                    "path": "/.well-known/x402.json"
+                  }
+                ],
+                "findings": [
+                  {
+                    "code": "MCP_SERVER_CARD_MISSING",
+                    "severity": "warning",
+                    "surface": "mcp_server_card"
+                  }
+                ]
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "POST",
+                      "PUT",
+                      "PATCH"
+                    ]
+                  },
+                  "bodyType": {
+                    "type": "string",
+                    "enum": [
+                      "json",
+                      "form-data",
+                      "text"
+                    ]
+                  },
+                  "body": {
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Public origin of an x402 seller service, e.g. https://seller.example"
+                      },
+                      "ai_tool_slug": {
+                        "description": "Optional ERC-8257 ai-tool manifest slug to probe",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type",
+                  "method",
+                  "bodyType",
+                  "body"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "ok": {
+                        "type": "boolean"
+                      },
+                      "spec": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "origin": {
+                        "type": "string"
+                      },
+                      "checked_at": {
+                        "type": "string"
+                      },
+                      "grade": {
+                        "type": "string"
+                      },
+                      "pass": {
+                        "type": "number"
+                      },
+                      "total": {
+                        "type": "number"
+                      },
+                      "mandatory_pass": {
+                        "type": "number"
+                      },
+                      "mandatory_total": {
+                        "type": "number"
+                      },
+                      "summary": {
+                        "type": "string"
+                      },
+                      "meaning": {
+                        "type": "string"
+                      },
+                      "next_step": {
+                        "type": "string"
+                      },
+                      "surfaces": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {}
+                        }
+                      },
+                      "findings": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {}
+                        }
+                      }
+                    },
+                    "required": [
+                      "ok",
+                      "spec",
+                      "url",
+                      "origin",
+                      "checked_at",
+                      "grade",
+                      "pass",
+                      "total",
+                      "mandatory_pass",
+                      "mandatory_total",
+                      "summary",
+                      "meaning",
+                      "next_step",
+                      "surfaces",
+                      "findings"
+                    ],
+                    "additionalProperties": {}
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "resource": "https://raen-tool-worker.fly.dev/api/server-card",
+      "method": "GET",
+      "type": "http",
+      "x402Version": 2,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "GET",
+              "queryParams": {
+                "url": "https://acme.example",
+                "name": "Acme x402"
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "ok": true,
+                "spec": "raen.server-card/v1",
+                "generated_at": "2026-12-31T01:30:00.000Z",
+                "name": "Acme x402",
+                "origin": "https://acme.example",
+                "mcp_server_card": {
+                  "name": "Acme x402",
+                  "version": "1.0.0",
+                  "remotes": [
+                    {
+                      "type": "streamable-http",
+                      "url": "https://acme.example/mcp"
+                    }
+                  ]
+                },
+                "agent_card": {
+                  "protocolVersion": "0.3.0",
+                  "name": "Acme x402",
+                  "url": "https://acme.example/mcp"
+                },
+                "serve_at": {
+                  "mcp_server_card": "GET https://acme.example/.well-known/mcp/server-card.json",
+                  "agent_card": "GET https://acme.example/.well-known/agent-card.json"
+                },
+                "verify_with": "GET https://raen-tool-worker.fly.dev/api/discovery-audit?url=https%3A%2F%2Facme.example ($0.01, x402) grades all discovery surfaces of this origin.",
+                "notes": [
+                  "These are ready-to-serve JSON documents."
+                ]
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET",
+                      "HEAD",
+                      "DELETE"
+                    ]
+                  },
+                  "queryParams": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Public origin of the service, e.g. https://seller.example"
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Service name, e.g. Acme x402"
+                      },
+                      "description": {
+                        "description": "One-line service description",
+                        "type": "string"
+                      },
+                      "tools": {
+                        "description": "Tool names or \"name: description\" pairs (comma-separated or array)",
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ]
+                      },
+                      "version": {
+                        "description": "Semver version (default 1.0.0)",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "ok": {
+                        "type": "boolean"
+                      },
+                      "spec": {
+                        "type": "string"
+                      },
+                      "generated_at": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "origin": {
+                        "type": "string"
+                      },
+                      "mcp_server_card": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {}
+                      },
+                      "agent_card": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {}
+                      },
+                      "serve_at": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      },
+                      "verify_with": {
+                        "type": "string"
+                      },
+                      "notes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "ok",
+                      "spec",
+                      "generated_at",
+                      "name",
+                      "origin",
+                      "mcp_server_card",
+                      "agent_card",
+                      "serve_at",
+                      "verify_with",
+                      "notes"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "resource": "https://raen-tool-worker.fly.dev/api/server-card",
+      "method": "POST",
+      "type": "http",
+      "x402Version": 2,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "POST",
+              "bodyType": "json",
+              "body": {
+                "url": "https://acme.example",
+                "name": "Acme x402"
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "ok": true,
+                "spec": "raen.server-card/v1",
+                "generated_at": "2026-12-31T01:30:00.000Z",
+                "name": "Acme x402",
+                "origin": "https://acme.example",
+                "mcp_server_card": {
+                  "name": "Acme x402",
+                  "version": "1.0.0",
+                  "remotes": [
+                    {
+                      "type": "streamable-http",
+                      "url": "https://acme.example/mcp"
+                    }
+                  ]
+                },
+                "agent_card": {
+                  "protocolVersion": "0.3.0",
+                  "name": "Acme x402",
+                  "url": "https://acme.example/mcp"
+                },
+                "serve_at": {
+                  "mcp_server_card": "GET https://acme.example/.well-known/mcp/server-card.json",
+                  "agent_card": "GET https://acme.example/.well-known/agent-card.json"
+                },
+                "verify_with": "GET https://raen-tool-worker.fly.dev/api/discovery-audit?url=https%3A%2F%2Facme.example ($0.01, x402) grades all discovery surfaces of this origin.",
+                "notes": [
+                  "These are ready-to-serve JSON documents."
+                ]
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "POST",
+                      "PUT",
+                      "PATCH"
+                    ]
+                  },
+                  "bodyType": {
+                    "type": "string",
+                    "enum": [
+                      "json",
+                      "form-data",
+                      "text"
+                    ]
+                  },
+                  "body": {
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Public origin of the service, e.g. https://seller.example"
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Service name, e.g. Acme x402"
+                      },
+                      "description": {
+                        "description": "One-line service description",
+                        "type": "string"
+                      },
+                      "tools": {
+                        "description": "Tool names or \"name: description\" pairs (comma-separated or array)",
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ]
+                      },
+                      "version": {
+                        "description": "Semver version (default 1.0.0)",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type",
+                  "method",
+                  "bodyType",
+                  "body"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "ok": {
+                        "type": "boolean"
+                      },
+                      "spec": {
+                        "type": "string"
+                      },
+                      "generated_at": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "origin": {
+                        "type": "string"
+                      },
+                      "mcp_server_card": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {}
+                      },
+                      "agent_card": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {}
+                      },
+                      "serve_at": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      },
+                      "verify_with": {
+                        "type": "string"
+                      },
+                      "notes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "ok",
+                      "spec",
+                      "generated_at",
+                      "name",
+                      "origin",
+                      "mcp_server_card",
+                      "agent_card",
+                      "serve_at",
+                      "verify_with",
+                      "notes"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "resource": "https://raen-tool-worker.fly.dev/api/discovery-fix-pack",
+      "method": "GET",
+      "type": "http",
+      "x402Version": 2,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "49000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "GET",
+              "queryParams": {
+                "url": "https://acme.example",
+                "name": "Acme x402"
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "ok": true,
+                "spec": "raen.discovery-fix-pack/v1",
+                "generated_at": "2026-12-31T01:30:00.000Z",
+                "name": "Acme x402",
+                "origin": "https://acme.example",
+                "audit_summary": {
+                  "grade": "C",
+                  "pass": 4,
+                  "total": 9,
+                  "mandatory_pass": 3,
+                  "mandatory_total": 4,
+                  "summary": "grade C: 4/9 surfaces present (3/4 mandatory)",
+                  "findings": [
+                    {
+                      "code": "MCP_SERVER_CARD_MISSING",
+                      "severity": "warning",
+                      "surface": "mcp_server_card",
+                      "fix": "..."
+                    }
+                  ]
+                },
+                "files": {
+                  "/.well-known/mcp/server-card.json": {
+                    "name": "Acme x402",
+                    "version": "1.0.0",
+                    "remotes": [
+                      {
+                        "type": "streamable-http",
+                        "url": "https://acme.example/mcp"
+                      }
+                    ]
+                  },
+                  "/.well-known/agent-card.json": {
+                    "protocolVersion": "0.3.0",
+                    "name": "Acme x402",
+                    "url": "https://acme.example/mcp"
+                  },
+                  "/pricing.md": "# Acme x402 — pricing\n...",
+                  "/llms.txt": "Acme x402 — x402 paid tools on Base (USDC).\n...",
+                  "/sample.json": {
+                    "service": "Acme x402",
+                    "samples": []
+                  }
+                },
+                "checklist": [
+                  "1. Serve every file in `files` at its exact path with content-type application/json (JSON) or text/markdown / text/plain (text), ABOVE any payment middleware — these MUST answer HTTP 200 without payment."
+                ],
+                "verify_with": "GET https://raen-tool-worker.fly.dev/api/discovery-audit?url=https%3A%2F%2Facme.example ($0.01, x402) grades all discovery surfaces of this origin.",
+                "notes": [
+                  "The fix pack never fetches, writes to or modifies your origin."
+                ]
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET",
+                      "HEAD",
+                      "DELETE"
+                    ]
+                  },
+                  "queryParams": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Public origin of the service, e.g. https://seller.example"
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Service name, e.g. Acme x402"
+                      },
+                      "description": {
+                        "description": "One-line service description",
+                        "type": "string"
+                      },
+                      "tools": {
+                        "description": "Tool names or \"name: description\" pairs (comma-separated or array)",
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ]
+                      },
+                      "version": {
+                        "description": "Semver version (default 1.0.0)",
+                        "type": "string"
+                      },
+                      "ai_tool_slug": {
+                        "description": "Optional ERC-8257 ai-tool manifest slug to probe",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "ok": {
+                        "type": "boolean"
+                      },
+                      "spec": {
+                        "type": "string"
+                      },
+                      "generated_at": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "origin": {
+                        "type": "string"
+                      },
+                      "audit_summary": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {}
+                      },
+                      "files": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string"
+                              },
+                              "additionalProperties": {}
+                            }
+                          ]
+                        }
+                      },
+                      "checklist": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "verify_with": {
+                        "type": "string"
+                      },
+                      "notes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "ok",
+                      "spec",
+                      "generated_at",
+                      "name",
+                      "origin",
+                      "audit_summary",
+                      "files",
+                      "checklist",
+                      "verify_with",
+                      "notes"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "resource": "https://raen-tool-worker.fly.dev/api/discovery-fix-pack",
+      "method": "POST",
+      "type": "http",
+      "x402Version": 2,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "49000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "POST",
+              "bodyType": "json",
+              "body": {
+                "url": "https://acme.example",
+                "name": "Acme x402"
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "ok": true,
+                "spec": "raen.discovery-fix-pack/v1",
+                "generated_at": "2026-12-31T01:30:00.000Z",
+                "name": "Acme x402",
+                "origin": "https://acme.example",
+                "audit_summary": {
+                  "grade": "C",
+                  "pass": 4,
+                  "total": 9,
+                  "mandatory_pass": 3,
+                  "mandatory_total": 4,
+                  "summary": "grade C: 4/9 surfaces present (3/4 mandatory)",
+                  "findings": [
+                    {
+                      "code": "MCP_SERVER_CARD_MISSING",
+                      "severity": "warning",
+                      "surface": "mcp_server_card",
+                      "fix": "..."
+                    }
+                  ]
+                },
+                "files": {
+                  "/.well-known/mcp/server-card.json": {
+                    "name": "Acme x402",
+                    "version": "1.0.0",
+                    "remotes": [
+                      {
+                        "type": "streamable-http",
+                        "url": "https://acme.example/mcp"
+                      }
+                    ]
+                  },
+                  "/.well-known/agent-card.json": {
+                    "protocolVersion": "0.3.0",
+                    "name": "Acme x402",
+                    "url": "https://acme.example/mcp"
+                  },
+                  "/pricing.md": "# Acme x402 — pricing\n...",
+                  "/llms.txt": "Acme x402 — x402 paid tools on Base (USDC).\n...",
+                  "/sample.json": {
+                    "service": "Acme x402",
+                    "samples": []
+                  }
+                },
+                "checklist": [
+                  "1. Serve every file in `files` at its exact path with content-type application/json (JSON) or text/markdown / text/plain (text), ABOVE any payment middleware — these MUST answer HTTP 200 without payment."
+                ],
+                "verify_with": "GET https://raen-tool-worker.fly.dev/api/discovery-audit?url=https%3A%2F%2Facme.example ($0.01, x402) grades all discovery surfaces of this origin.",
+                "notes": [
+                  "The fix pack never fetches, writes to or modifies your origin."
+                ]
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "POST",
+                      "PUT",
+                      "PATCH"
+                    ]
+                  },
+                  "bodyType": {
+                    "type": "string",
+                    "enum": [
+                      "json",
+                      "form-data",
+                      "text"
+                    ]
+                  },
+                  "body": {
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Public origin of the service, e.g. https://seller.example"
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Service name, e.g. Acme x402"
+                      },
+                      "description": {
+                        "description": "One-line service description",
+                        "type": "string"
+                      },
+                      "tools": {
+                        "description": "Tool names or \"name: description\" pairs (comma-separated or array)",
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        ]
+                      },
+                      "version": {
+                        "description": "Semver version (default 1.0.0)",
+                        "type": "string"
+                      },
+                      "ai_tool_slug": {
+                        "description": "Optional ERC-8257 ai-tool manifest slug to probe",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type",
+                  "method",
+                  "bodyType",
+                  "body"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "ok": {
+                        "type": "boolean"
+                      },
+                      "spec": {
+                        "type": "string"
+                      },
+                      "generated_at": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "origin": {
+                        "type": "string"
+                      },
+                      "audit_summary": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {}
+                      },
+                      "files": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string"
+                              },
+                              "additionalProperties": {}
+                            }
+                          ]
+                        }
+                      },
+                      "checklist": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "verify_with": {
+                        "type": "string"
+                      },
+                      "notes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "ok",
+                      "spec",
+                      "generated_at",
+                      "name",
+                      "origin",
+                      "audit_summary",
+                      "files",
+                      "checklist",
+                      "verify_with",
+                      "notes"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

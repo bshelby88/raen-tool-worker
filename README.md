@@ -1,56 +1,73 @@
-# RAEN Tool Worker - x402 micro-tools and MCP server for AI agents
+# RAEN Tool Worker
 
-Hosted, pay-per-call tools for AI agents on **Base** (USDC via x402) plus a free **MCP** endpoint over streamable HTTP. Operated by RAEN - Royal Agentic Enterprises. No signup, no API keys: pay per request with USDC on Base.
+Serverless pay-per-call tools built on `@agentcash/router` (x402). No fleet, no machines:
+one Vercel project serves everything.
 
-- Base URL: `https://serverless-worker-red.vercel.app`
-- MCP registry name: `io.royalruby/raen-tool-worker` (version `1.0.0`)
-- Discovery: [`/openapi.json`](https://serverless-worker-red.vercel.app/openapi.json), [`/llms.txt`](https://serverless-worker-red.vercel.app/llms.txt), [`/.well-known/x402.json`](https://serverless-worker-red.vercel.app/.well-known/x402.json), [`/.well-known/mcp/server-card.json`](https://serverless-worker-red.vercel.app/.well-known/mcp/server-card.json)
-- Contact: jadedfocus@gmail.com
+Live: https://raen-tool-worker.fly.dev
 
-## MCP endpoint (free)
+## Routes
 
-`POST https://serverless-worker-red.vercel.app/api/mcp` - MCP over streamable HTTP, protocol `2025-06-18`, no authentication.
+| Route | Auth | Price | What it does |
+|---|---|---|---|
+| `GET /api/health` | open | free | liveness |
+| `GET /api/ping` | x402 | $0.001 | liveness probe + Base block height + latency |
+| `GET/POST /api/usdc-balance` | x402 | $0.001 | USDC balance on Base for an address (atomic + decimal + block) |
+| `GET /api/gas-price` | x402 | $0.001 | Base gas price, base fee and priority fee in gwei + block |
+| `GET/POST /api/allowance-check` | x402 | $0.001 | ERC-20 approval scan: allowance(owner, spender), default USDC on Base |
+| `GET/POST /api/address-check` | x402 | $0.001 | EVM address hygiene: checksum, homoglyph/invisible chars, token labels, poisoning lookalikes |
+| `GET/POST /api/receipt-check` | x402 | $0.001 | verify a Base tx receipt: status, decoded USDC transfers, x402 settlement flag |
+| `GET/POST /api/x402-scan` | x402 | $0.01 | probe any public x402 endpoint and grade its 402 (defects, accepts, network/asset/payee checks) |
+| `GET/POST /api/discovery-audit` | x402 | $0.01 | audit a public seller origin for x402 machine-discovery surfaces (x402 manifest, llms.txt, pricing.md, sample, openapi, MCP server card, A2A agent card, ai-tool manifest, root JSON) → per-surface pass/fail, grade A-F, findings + fix hints |
+| `GET/POST /api/server-card` | x402 | $0.005 | generate ready-to-serve `/.well-known/mcp/server-card.json` + `/.well-known/agent-card.json` JSON from url, name, optional tools |
+| `GET/POST /api/discovery-fix-pack` | x402 | $0.049 | audit an origin, then generate every missing discovery file (MCP server card, A2A agent card, pricing.md, llms.txt, sample.json) + ordered fix checklist |
+| `GET /api/membership` | open | free | RAEN NFT membership check |
+| `GET /openapi.json`, `/llms.txt`, `/pricing.md`, `/sample`, `/.well-known/mcp/server-card.json`, `/.well-known/agent-card.json` | open | free | discovery documents |
 
-Tools: `list_offers`, `quote_price`, `onboarding`, `scan_x402_instructions`.
+## OpenSea tool directory (ERC-8257)
 
-```json
-{ "method": "tools/list" }
+- Manifest: `/.well-known/ai-tool/raen-address-guard.json` (static file in `public/`, origin-bound to this domain)
+- Registered onchain in ToolRegistry `0x265BB2DBFC0A8165C9A1941Eb1372F349baD2cf1` (Base)
+- Tool ID 1079, tx `0xb88b5b52…9337b`, creator `0xfbc0eb7811d477e55261d956df39f0046e192240` (the signing wallet)
+- Re-register after changing the manifest hash:
+  `PRIVATE_KEY=… RPC_URL=https://base.publicnode.com npx -y @opensea/tool-sdk register --metadata <manifest-url> --network base -y`
+
+## Deploy
+
+Live host is Fly.io (app `raen-tool-worker`, region `iad`; see `fly.toml`):
+
+```bash
+unset FLY_API_TOKEN
+flyctl deploy --remote-only --yes
 ```
 
-Example client configuration:
+`vercel.json` (rewrites `/openapi.json`, `/llms.txt`, `/sample`) is kept for the legacy
+Vercel project; the Fly server (`server.mjs`) serves `public/` statically and aliases
+`/sample` to `/sample.json`.
 
-```json
-{
-  "mcpServers": {
-    "raen-tool-worker": {
-      "type": "http",
-      "url": "https://serverless-worker-red.vercel.app/api/mcp"
-    }
-  }
-}
+Env (Vercel project settings): `EVM_PAYEE_ADDRESS` (canonical treasury), `CDP_API_KEY_ID`,
+`CDP_API_KEY_SECRET` (x402 facilitator — the try3 pair from `~/.cdp/env/` is installed and
+works), optional `BASE_RPC_URL`, `SOLANA_PAYEE_ADDRESS`, `MPP_SECRET_KEY`, `MPP_CURRENCY`.
+
+`BASE_URL` is auto-derived on Vercel; set it for local runs.
+
+## Settlement proof
+
+2026-12-17: first settled x402 payment through this stack. Payer `0xfbc0…2240` paid
+`GET /api/address-check` 0.001 USDC to the canonical treasury. Onchain tx
+`0x510327bf0795127c0b5441fddacf2613a3a0edb2ef3c8a36ebbc3b25846dbcca` (Base, block
+71440802): USDC transfer 0.001 from `0xfbc0…2240` to `0x9b8a…f72f`, HTTP 200 with the
+address-check result.
+
+## Local dev / test
+
+```bash
+npm install
+npm test          # node --test, 8 tests
+npm run dev       # http://localhost:3000
 ```
 
-## Paid HTTP tools (USDC on Base, x402)
+## Version pinning
 
-Every paid route answers `402 Payment Required` with standard x402 payment requirements (network `eip155:8453`, USDC, payee `0x9b8a27e03ceba490953cda8ab1291c0e13baf72f`).
-
-| Route | Price | What it does |
-|---|---|---|
-| `GET /api/ping` | $0.001 | Liveness probe (block, latency, timestamp) |
-| `GET /api/address-check?address=0x...` | $0.001 | EVM address hygiene check; add `&compare=0xA,0xB` for address-poisoning lookalike detection |
-| `GET /api/receipt-check?tx=0x...` | $0.001 | Decode and verify a Base settlement receipt |
-| `GET /api/x402-scan?url=https://...` | $0.01 | Scan any x402 endpoint and grade its 402 response (validity, price drift, payee match, latency) |
-
-Free routes: `/api/health`, `/api/membership?address=0x...`, `/api/onboarding.json`, `/api/offers.json`, `/api/quote?path=...`, `/api/preview`.
-
-## x402 Correctness Index
-
-We probe public x402 endpoints and publish grades (A/C/F) with the exact defects found:
-
-- Human-readable: https://serverless-worker-red.vercel.app/correctness-index.md
-- Machine-readable: https://serverless-worker-red.vercel.app/correctness-index.json
-- RSS (defects only): https://serverless-worker-red.vercel.app/correctness-index.xml
-
-## License
-
-MIT (documentation). The hosted service is provided as-is; see the discovery documents for current prices and terms.
+`@x402/*` packages are pinned to 2.17.0 via `overrides`: 2.34.0 made `origin` mandatory
+in `createSIWxResourceServerExtension`, which `@agentcash/router@1.20.0` does not pass,
+and every paid route 500s.

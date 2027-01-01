@@ -1,0 +1,32 @@
+{
+  "name": "raen-tool-worker",
+  "version": "1.2.0",
+  "description": "RAEN's x402 tool worker: paid x402 discovery-surface audits, MCP/A2A server-card generation, x402 endpoint scanning, address checking, receipt verification, USDC balance, gas price, allowance checks, NFT membership on Base-USDC, plus free discovery tools (catalog, price quotes, onboarding) over MCP.",
+  "websiteUrl": "https://raen-tool-worker.fly.dev",
+  "server": {
+    "name": "raen-tool-worker",
+    "version": "1.2.0",
+    "title": "RAEN Tool Worker"
+  },
+  "remotes": [
+    { "type": "streamable-http", "url": "https://raen-tool-worker.fly.dev/api/mcp" }
+  ],
+  "capabilities": { "tools": {} },
+  "tools": [
+    { "name": "list_offers", "description": "The live paid x402 catalog: routes, prices, inputs, outputs, payee." },
+    { "name": "quote_price", "description": "Price-lock quote for one paid route." },
+    { "name": "onboarding", "description": "Payee, network, asset, repair codes and the paid tool list." },
+    { "name": "scan_x402_instructions", "description": "How to get an x402 endpoint scanned and graded (the scan itself is paid, $0.01)." },
+    { "name": "discovery_audit_instructions", "description": "How to get a seller origin audited for machine-discovery surfaces (the audit itself is paid, $0.01)." },
+    { "name": "server_card_instructions", "description": "How to generate MCP server-card and A2A agent-card JSON for your origin (paid, $0.005)." }
+  ],
+  "resources": [
+    "https://raen-tool-worker.fly.dev/correctness-index.md",
+    "https://raen-tool-worker.fly.dev/correctness-index.json",
+    "https://raen-tool-worker.fly.dev/llms.txt",
+    "https://raen-tool-worker.fly.dev/openapi.json",
+    "https://raen-tool-worker.fly.dev/pricing.md",
+    "https://raen-tool-worker.fly.dev/sample",
+    "https://raen-tool-worker.fly.dev/.well-known/agent-card.json"
+  ]
+}

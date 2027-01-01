@@ -1,0 +1,33 @@
+{
+  "name": "RAEN Address Guard",
+  "description": "EVM address hygiene check: validates the address, flags homoglyph and invisible characters, labels known tokens, and detects address-poisoning lookalikes against addresses you supply.",
+  "endpoint": "https://raen-tool-worker.fly.dev/api/address-check",
+  "creatorAddress": "0xfbc0eb7811d477e55261d956df39f0046e192240",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "address": { "type": "string", "description": "EVM address to inspect" },
+      "compare": { "type": "string", "description": "Comma-separated addresses to test for poisoning lookalikes" }
+    },
+    "required": ["address"]
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "input": { "type": "string" },
+      "valid": { "type": "boolean" },
+      "checksummed": { "type": ["string", "null"] },
+      "label": { "type": ["string", "null"] },
+      "issues": { "type": "array", "items": { "type": "string" } },
+      "compare": { "type": "array", "items": { "type": "object" } }
+    }
+  },
+  "pricing": [
+    {
+      "amount": "1000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "recipient": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "protocol": "x402"
+    }
+  ]
+}

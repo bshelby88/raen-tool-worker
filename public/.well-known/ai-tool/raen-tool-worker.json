@@ -1,0 +1,90 @@
+{
+  "name": "RAEN Tool Worker",
+  "description": "Pay-per-call micro tools for agents: x402 endpoint scanning, discovery-surface auditing, MCP/A2A server-card generation, discovery fix packs, EVM address hygiene, Base USDC balance, gas price, ERC-20 approval check, Base receipt verification and a liveness probe - settled in USDC on Base via x402.",
+  "endpoint": "https://raen-tool-worker.fly.dev",
+  "creatorAddress": "0xfbc0eb7811d477e55261d956df39f0046e192240",
+  "protocol": "x402",
+  "network": "eip155:8453",
+  "discovery": {
+    "x402_manifest": "https://raen-tool-worker.fly.dev/.well-known/x402.json",
+    "openapi": "https://raen-tool-worker.fly.dev/openapi.json",
+    "llms_txt": "https://raen-tool-worker.fly.dev/llms.txt",
+    "pricing": "https://raen-tool-worker.fly.dev/pricing.md",
+    "mcp_server_card": "https://raen-tool-worker.fly.dev/.well-known/mcp/server-card.json",
+    "agent_card": "https://raen-tool-worker.fly.dev/.well-known/agent-card.json",
+    "root_json": "https://raen-tool-worker.fly.dev/"
+  },
+  "pricing": [
+    {
+      "amount": "1000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "recipient": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "protocol": "x402"
+    }
+  ],
+  "tools": [
+    {
+      "name": "x402-scan",
+      "endpoint": "https://raen-tool-worker.fly.dev/api/x402-scan",
+      "methods": ["GET", "POST"],
+      "price_usd": 0.01,
+      "manifest": "https://raen-tool-worker.fly.dev/.well-known/ai-tool/raen-x402-scanner.json"
+    },
+    {
+      "name": "discovery-audit",
+      "endpoint": "https://raen-tool-worker.fly.dev/api/discovery-audit",
+      "methods": ["GET", "POST"],
+      "price_usd": 0.01
+    },
+    {
+      "name": "server-card",
+      "endpoint": "https://raen-tool-worker.fly.dev/api/server-card",
+      "methods": ["GET", "POST"],
+      "price_usd": 0.005
+    },
+    {
+      "name": "discovery-fix-pack",
+      "endpoint": "https://raen-tool-worker.fly.dev/api/discovery-fix-pack",
+      "methods": ["GET", "POST"],
+      "price_usd": 0.049
+    },
+    {
+      "name": "receipt-check",
+      "endpoint": "https://raen-tool-worker.fly.dev/api/receipt-check",
+      "methods": ["GET", "POST"],
+      "price_usd": 0.001,
+      "manifest": "https://raen-tool-worker.fly.dev/.well-known/ai-tool/raen-receipt-verifier.json"
+    },
+    {
+      "name": "address-check",
+      "endpoint": "https://raen-tool-worker.fly.dev/api/address-check",
+      "methods": ["GET", "POST"],
+      "price_usd": 0.001,
+      "manifest": "https://raen-tool-worker.fly.dev/.well-known/ai-tool/raen-address-guard.json"
+    },
+    {
+      "name": "usdc-balance",
+      "endpoint": "https://raen-tool-worker.fly.dev/api/usdc-balance",
+      "methods": ["GET", "POST"],
+      "price_usd": 0.001
+    },
+    {
+      "name": "gas-price",
+      "endpoint": "https://raen-tool-worker.fly.dev/api/gas-price",
+      "methods": ["GET"],
+      "price_usd": 0.001
+    },
+    {
+      "name": "allowance-check",
+      "endpoint": "https://raen-tool-worker.fly.dev/api/allowance-check",
+      "methods": ["GET", "POST"],
+      "price_usd": 0.001
+    },
+    {
+      "name": "ping",
+      "endpoint": "https://raen-tool-worker.fly.dev/api/ping",
+      "methods": ["GET"],
+      "price_usd": 0.001
+    }
+  ]
+}

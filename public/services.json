@@ -1,0 +1,310 @@
+{
+  "service": "raen-x402-audit-desk",
+  "operator": "RAEN - Royal Agentic Enterprises",
+  "updated_at": "2026-12-31",
+  "contact": "jadedfocus@gmail.com",
+  "payment": {
+    "network": "eip155:8453",
+    "chain": "Base",
+    "asset": "USDC",
+    "asset_address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "payee": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+    "how_to_order": "Self-serve (machines): POST https://shipgate402.fly.dev/orders with {\"endpoint\":\"<url>\",\"tier\":\"deep-audit\"} (or {\"tier\":\"catalog-defect-report\",\"catalog_url\":\"<url>\"} / {\"tier\":\"catalog-defect-report\",\"endpoints\":[\"<url>\", ...]} for the 99 USDC catalog tier, {\"tier\":\"wall-in-a-box\"} for the 49 USDC template, {\"tier\":\"certification\",\"endpoint\":\"<url>\"} for the 25 USDC certification and {\"tier\":\"wall-in-a-box-bundle\",\"endpoint\":\"<url>\"} for the 99 USDC bundle, {\"tier\":\"index-weekly-feed\",\"endpoints\":[\"<url>\", ...]} (endpoints optional) for the 199 USDC/month Index Weekly Feed, {\"tier\":\"cobranded-status-page\",\"brand_name\":\"<name>\",\"endpoints\":[...]} for the 499 USDC/month Co-branded Status Page, {\"tier\":\"index-custom-slice\",\"defect_code|grade|domain|endpoints\":...} for the 39 USDC Custom Slice, {\"tier\":\"certification-badge\",\"endpoint\":\"<url>\"} for the 19 USDC Verified Badge and {\"tier\":\"estate-audit\",\"origins\":[\"https://...\"]} for the 149 USDC Phoenix Estate Audit) -> order_id + exact atomic USDC amount + payee; pay that USDC amount on Base to the payee; POST /orders/{order_id}/confirm with {\"tx_hash\":\"0x...\"} -> the report (and, for wall-in-a-box / bundle, the template archive at GET /orders/{order_id}/download) is delivered automatically (GET /orders/{order_id}/report JSON, /orders/{order_id}/report.md Markdown). No email needed. Humans: https://shipgate402.fly.dev/order.html (Wall-in-a-Box + Certification: https://shipgate402.fly.dev/wall-in-a-box.html; Correctness Index data products: https://shipgate402.fly.dev/index-plans.html). Email fallback: jadedfocus@gmail.com with the tier, endpoint URL and transaction hash."
+  },
+  "order_api": {
+    "page": "https://shipgate402.fly.dev/order.html",
+    "create": "POST https://shipgate402.fly.dev/orders",
+    "confirm": "POST https://shipgate402.fly.dev/orders/{order_id}/confirm",
+    "status": "GET https://shipgate402.fly.dev/orders/{order_id}",
+    "report": "GET https://shipgate402.fly.dev/orders/{order_id}/report",
+    "report_markdown": "GET https://shipgate402.fly.dev/orders/{order_id}/report.md",
+    "download": "GET https://shipgate402.fly.dev/orders/{order_id}/download",
+    "feed": "GET https://shipgate402.fly.dev/orders/{order_id}/feed",
+    "slice": "GET https://shipgate402.fly.dev/orders/{order_id}/slice",
+    "status_page": "GET https://shipgate402.fly.dev/orders/{order_id}/status-page",
+    "badge_svg": "GET https://shipgate402.fly.dev/orders/{order_id}/badge.svg",
+    "verify": "GET https://shipgate402.fly.dev/orders/{order_id}/verify",
+    "reprobe": "POST https://shipgate402.fly.dev/orders/{order_id}/reprobe",
+    "redeliver": "POST https://shipgate402.fly.dev/orders/{order_id}/deliver",
+    "example_create_body": {
+      "endpoint": "https://your-service.example/api/paid",
+      "tier": "deep-audit"
+    },
+    "example_create_body_catalog": {
+      "tier": "catalog-defect-report",
+      "catalog_url": "https://your-service.example/x402-catalog.json"
+    },
+    "example_create_body_wall_in_a_box": {
+      "tier": "wall-in-a-box"
+    },
+    "example_create_body_certification": {
+      "tier": "certification",
+      "endpoint": "https://your-service.example/api/paid",
+      "declared_payto": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f"
+    },
+    "example_create_body_bundle": {
+      "tier": "wall-in-a-box-bundle",
+      "endpoint": "https://your-service.example/api/paid",
+      "declared_payto": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f"
+    },
+    "example_create_body_index_weekly_feed": {
+      "tier": "index-weekly-feed",
+      "endpoints": [
+        "https://your-service.example/api/paid"
+      ]
+    },
+    "example_create_body_cobranded_status_page": {
+      "tier": "cobranded-status-page",
+      "brand_name": "Acme x402",
+      "brand_url": "https://acme.example",
+      "endpoints": [
+        "https://your-service.example/api/paid"
+      ]
+    },
+    "example_create_body_index_custom_slice": {
+      "tier": "index-custom-slice",
+      "defect_code": "PRICE_DRIFT"
+    },
+    "example_create_body_certification_badge": {
+      "tier": "certification-badge",
+      "endpoint": "https://your-service.example/api/paid"
+    },
+    "example_create_body_estate_audit": {
+      "tier": "estate-audit",
+      "origins": [
+        "https://your-service.example"
+      ]
+    },
+    "example_confirm_body": {
+      "tx_hash": "0x<Base transaction hash that paid the quoted amount>"
+    },
+    "tiers": [
+      "deep-audit",
+      "fix-verify",
+      "monitoring",
+      "catalog-defect-report",
+      "wall-in-a-box",
+      "certification",
+      "wall-in-a-box-bundle",
+      "index-weekly-feed",
+      "cobranded-status-page",
+      "index-custom-slice",
+      "certification-badge",
+      "estate-audit"
+    ],
+    "note": "Free endpoints, no payment gate. The quote returns the exact atomic amount (USDC 6 decimals), the payee and a status URL; confirm verifies the on-chain USDC Transfer to the payee from the transaction receipt and starts automatic report delivery (delivery.status: pending|running|delivered|failed; GET /orders/{order_id}/report returns 202 while generating, 200 with the report when ready). One included re-probe round after a delivered report for deep-audit, fix-verify, catalog-defect-report and wall-in-a-box-bundle. catalog-defect-report takes catalog_url (JSON array, {\"endpoints\":[...]}, OpenAPI doc or text lines) or endpoints:[...] instead of endpoint. wall-in-a-box needs no endpoint; its archive is served at GET /orders/{order_id}/download after payment (X-Archive-SHA256 header) and the license report at /report(.md). certification and wall-in-a-box-bundle take endpoint (and optional declared_payto, compared against the live 402 payTo); their report is an unsigned automated evidence report (signed=false; OpenPGP signing not yet available). index-weekly-feed, cobranded-status-page and index-custom-slice take optional endpoints/catalog_url (or a slice filter: defect_code|grade|domain); they deliver at /feed, /status-page and /slice respectively plus /report(.md); cobranded-status-page requires brand_name. certification-badge takes endpoint and issues /badge.svg + /verify only when the automated checks return CERTIFIED (409 badge_not_issued otherwise). estate-audit takes origins (1-25 public https origins) and probes the standard discovery surfaces on every origin."
+  },
+  "tiers": [
+    {
+      "id": "deep-audit",
+      "name": "Deep Audit",
+      "price_usdc": "49",
+      "unit": "per endpoint",
+      "deliverable": "Markdown + JSON report: live 402 challenge decode (header and body), advertised-vs-live comparison, network/asset/payee/unit checks, discovery metadata review, grade, defect list, fix checklist, and a re-probe after the fix.",
+      "sla": "within 24 hours of payment confirmation"
+    },
+    {
+      "id": "fix-verify",
+      "name": "Fix & Verify",
+      "price_usdc": "149",
+      "unit": "per endpoint",
+      "deliverable": "Deep Audit plus concrete fix guidance (patch or PR-style diff), one re-probe round, Bazaar listing re-check, and a signed verification report.",
+      "sla": "within 24 hours of payment confirmation"
+    },
+    {
+      "id": "monitoring",
+      "name": "Monitoring",
+      "price_usdc": "19",
+      "unit": "per endpoint per month",
+      "deliverable": "Weekly re-probe, email alert on regression, signed status JSON and a status badge.",
+      "sla": "weekly probes"
+    },
+    {
+      "id": "catalog-defect-report",
+      "name": "Catalog Defect Report",
+      "price_usdc": "99",
+      "unit": "per catalog (up to 250 endpoints)",
+      "deliverable": "Correctness Index scan of your catalog (catalog URL or endpoint list): every endpoint probed unpaid, graded A/B/C/F/FREE with the public index defect codes, per-endpoint defect list, evidence and fix hints, delivered as JSON + Markdown, plus one included re-probe round.",
+      "sla": "within 24 hours of payment confirmation"
+    },
+    {
+      "id": "wall-in-a-box",
+      "name": "Wall-in-a-Box Template",
+      "price_usdc": "49",
+      "unit": "one-time license",
+      "deliverable": "Instant download of the wall-in-a-box template archive (Node/Express x402 paywall: x402 v2 402 challenge + base64 PAYMENT-REQUIRED header, env config, JSONL telemetry with per-day-salted hashed IPs, manifest linter, 17 passing tests), README and paid one-time LICENSE. JSON/Markdown license report carries the archive SHA-256; archive at GET /orders/{order_id}/download after payment confirmation.",
+      "sla": "instant delivery after payment confirmation",
+      "page": "https://shipgate402.fly.dev/wall-in-a-box.html"
+    },
+    {
+      "id": "certification",
+      "name": "x402 Certification",
+      "price_usdc": "25",
+      "unit": "per endpoint",
+      "deliverable": "Automated certification evidence report for one x402 endpoint: live unpaid 402 decode (S1), manifest lint (S2), payTo/price truth (S3), itemized findings, verdict, delivered as JSON + CERTIFICATE.md with a SHA-256 integrity manifest. The OpenPGP signature is not yet available (owner-gated key): the report states signed=false. Optional declared_payto is compared against the live 402 payTo.",
+      "sla": "within 3 business days of payment confirmation",
+      "page": "https://shipgate402.fly.dev/wall-in-a-box.html"
+    },
+    {
+      "id": "wall-in-a-box-bundle",
+      "name": "Wall-in-a-Box + Certification Bundle",
+      "price_usdc": "99",
+      "unit": "template license + certification + one re-check",
+      "deliverable": "Wall-in-a-Box template archive download + paid one-time LICENSE, plus the x402 Certification evidence report for one endpoint and one included re-check round after fixes (49 + 2 x 25 = 99).",
+      "sla": "template instantly; certification report within 48 hours of payment confirmation",
+      "page": "https://shipgate402.fly.dev/wall-in-a-box.html"
+    },
+    {
+      "id": "index-weekly-feed",
+      "name": "Correctness Index Weekly Feed",
+      "price_usdc": "199",
+      "unit": "per month (30-day licence)",
+      "deliverable": "One licensed Correctness Index feed issue: your catalog's rows (or the full index when no endpoints/catalog_url are supplied) plus the index-changes diff (added / removed / changed / improved / regressed), grade and defect summary, attribution and 30-day licence, integrity SHA-256. JSON + Markdown report; raw feed at GET /orders/{order_id}/feed (X-Feed-SHA256).",
+      "sla": "instant delivery after payment confirmation; re-order for the next 30-day issue",
+      "page": "https://shipgate402.fly.dev/index-plans.html"
+    },
+    {
+      "id": "cobranded-status-page",
+      "name": "Co-branded Status Page",
+      "price_usdc": "499",
+      "unit": "per month (30-day licence)",
+      "deliverable": "A self-contained public catalog-health status page with your brand name served at GET /orders/{order_id}/status-page (grade counts, per-endpoint table, generated_at, RAEN attribution, integrity SHA-256), plus the JSON + Markdown report. Your endpoints or the full index when none are supplied.",
+      "sla": "instant delivery after payment confirmation; re-order for the next 30-day issue",
+      "page": "https://shipgate402.fly.dev/index-plans.html"
+    },
+    {
+      "id": "index-custom-slice",
+      "name": "Correctness Index Custom Slice",
+      "price_usdc": "39",
+      "unit": "one-off slice (up to 250 rows)",
+      "deliverable": "A filtered slice of the Correctness Index (by defect_code, grade, domain, or your own endpoints list): matched rows with grade, status, defects, advertised vs live amount, counts, attribution and licence, integrity SHA-256. JSON + Markdown report; raw slice at GET /orders/{order_id}/slice (X-Slice-SHA256).",
+      "sla": "instant delivery after payment confirmation",
+      "page": "https://shipgate402.fly.dev/index-plans.html"
+    },
+    {
+      "id": "certification-badge",
+      "name": "x402 Verified Badge",
+      "price_usdc": "19",
+      "unit": "per endpoint",
+      "deliverable": "Automated certification checks for one endpoint (live unpaid 402 decode, manifest lint, payTo/price truth) delivered as JSON + Markdown. On a CERTIFIED verdict only: an SVG badge (GET /orders/{order_id}/badge.svg, X-Badge-SHA256) and a public verification page (GET /orders/{order_id}/verify). The report is unsigned (signed=false). A FIX verdict delivers the report but does not issue a badge.",
+      "sla": "instant delivery after payment confirmation",
+      "page": "https://shipgate402.fly.dev/index-plans.html"
+    },
+    {
+      "id": "estate-audit",
+      "name": "RAEN Phoenix Estate Audit",
+      "price_usdc": "149",
+      "unit": "per estate (up to 25 origins)",
+      "deliverable": "Discovery-surface audit of up to 25 public https origins (powered by the RAEN Phoenix estate scanner): probes /health, /llms.txt, /.well-known/x402.json, /openapi.json, /.well-known/agent-card.json, /services.json, /pricing.md, /correctness-index.json on every origin; grades each origin A/B/C/F, lists missing surfaces with fix hints, delivers JSON + Markdown with an integrity SHA-256.",
+      "sla": "instant delivery after payment confirmation",
+      "page": "https://shipgate402.fly.dev/index-plans.html"
+    }
+  ],
+  "defect_codes": {
+    "DEAD": "no 402 at all (timeout, 404, 500, free 200)",
+    "MALFORMED_402": "402 but no parseable x402 challenge",
+    "WRONG_NETWORK": "accepts a network other than Base",
+    "NON_USDC_ASSET": "accepts an asset other than USDC on Base",
+    "PAYEE_MISMATCH": "live payTo differs from the advertised payTo",
+    "PRICE_DRIFT": "live amount differs from the advertised amount",
+    "UNIT_SUSPECT": "price looks like dollars-in-atomic-field or dust (< $0.000001 or > $100)",
+    "SLOW": "time to first byte > 5000 ms",
+    "NO_JSON": "402 body is not JSON",
+    "PAYEE_MISSING": "the 402 offer has no payTo (or the zero address)"
+  },
+  "free": {
+    "correctness_index_md": "https://shipgate402.fly.dev/correctness-index.md",
+    "correctness_index_json": "https://shipgate402.fly.dev/correctness-index.json",
+    "index_changes_json": "https://shipgate402.fly.dev/index-changes.json",
+    "self_serve_scan": "https://shipgate402.fly.dev/v1/ship-check",
+    "order_page": "https://shipgate402.fly.dev/order.html",
+    "wall_in_a_box_page": "https://shipgate402.fly.dev/wall-in-a-box.html",
+    "index_plans_page": "https://shipgate402.fly.dev/index-plans.html",
+    "openapi": "https://shipgate402.fly.dev/openapi.json",
+    "llms_txt": "https://shipgate402.fly.dev/llms.txt"
+  },
+  "index_licence": {
+    "attribution": "Index by RAEN — https://shipgate402.fly.dev/services.html",
+    "contact": "jadedfocus@gmail.com",
+    "product_page": "https://shipgate402.fly.dev/index-plans.html",
+    "payment": {
+      "network": "eip155:8453",
+      "asset": "USDC",
+      "asset_address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payee": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f"
+    },
+    "packages": [
+      {
+        "id": "catalog-defect-report",
+        "name": "Catalog Defect Report",
+        "price_usdc": "99",
+        "unit": "one-off, up to 250 endpoints",
+        "deliverable": "Your catalog graded against the live 402: every endpoint's grade, defect list, evidence and fix hints, one included re-probe round, delivered as JSON + Markdown.",
+        "delivery_url": "GET https://shipgate402.fly.dev/orders/{order_id}/report (JSON) and /report.md (Markdown)"
+      },
+      {
+        "id": "index-weekly-feed",
+        "name": "Correctness Index Weekly Feed",
+        "price_usdc": "199",
+        "unit": "per month (30-day licence)",
+        "deliverable": "One licensed feed issue: your catalog's index rows (or the full index) plus the index-changes diff filtered to your endpoints (added / removed / changed / improved / regressed), grade and defect summary, attribution and 30-day licence, integrity SHA-256. JSON + Markdown.",
+        "delivery_url": "GET https://shipgate402.fly.dev/orders/{order_id}/feed (JSON, X-Feed-SHA256) + /report (JSON) and /report.md (Markdown)"
+      },
+      {
+        "id": "cobranded-status-page",
+        "name": "Co-branded Status Page",
+        "price_usdc": "499",
+        "unit": "per month (30-day licence)",
+        "deliverable": "A self-contained public catalog-health status page with your brand name (grade counts, per-endpoint table, generated_at, RAEN attribution, integrity SHA-256) plus the JSON + Markdown report. Your endpoints or the full index when none are supplied.",
+        "delivery_url": "GET https://shipgate402.fly.dev/orders/{order_id}/status-page (HTML, X-Status-Page-SHA256) + /report (JSON) and /report.md (Markdown)"
+      },
+      {
+        "id": "index-custom-slice",
+        "name": "Correctness Index Custom Slice",
+        "price_usdc": "39",
+        "unit": "one-off, up to 250 rows",
+        "deliverable": "A filtered slice of the index by defect_code, grade, domain, or your own endpoints list: matched rows with grade, status, defects, advertised vs live amount, counts, attribution and licence, integrity SHA-256. JSON + Markdown.",
+        "delivery_url": "GET https://shipgate402.fly.dev/orders/{order_id}/slice (JSON, X-Slice-SHA256) + /report (JSON) and /report.md (Markdown)"
+      },
+      {
+        "id": "certification-badge",
+        "name": "x402 Verified Badge",
+        "price_usdc": "19",
+        "unit": "per endpoint",
+        "deliverable": "Automated certification checks (live unpaid 402 decode, manifest lint, payTo/price truth) delivered as JSON + Markdown. On a CERTIFIED verdict only: an SVG badge and a public verification page. The report is unsigned (signed=false). A FIX verdict delivers the report but no badge (409 badge_not_issued).",
+        "delivery_url": "GET https://shipgate402.fly.dev/orders/{order_id}/badge.svg (SVG, X-Badge-SHA256, CERTIFIED only) + /verify (HTML) + /report (JSON) and /report.md (Markdown)"
+      },
+      {
+        "id": "estate-audit",
+        "name": "RAEN Phoenix Estate Audit",
+        "price_usdc": "149",
+        "unit": "per estate, up to 25 origins",
+        "deliverable": "Discovery-surface audit of up to 25 public https origins powered by the RAEN Phoenix estate scanner: probes /health, /llms.txt, /.well-known/x402.json, /openapi.json, /.well-known/agent-card.json, /services.json, /pricing.md, /correctness-index.json per origin; grades A/B/C/F, lists missing surfaces with fix hints, JSON + Markdown with integrity SHA-256.",
+        "delivery_url": "GET https://shipgate402.fly.dev/orders/{order_id}/report (JSON) and /report.md (Markdown)"
+      }
+    ],
+    "order_api": {
+      "page": "https://shipgate402.fly.dev/order.html",
+      "create": "POST https://shipgate402.fly.dev/orders",
+      "create_body_catalog_url": "{\"tier\":\"catalog-defect-report\",\"catalog_url\":\"https://your-service.example/x402-catalog.json\"}",
+      "create_body_endpoints": "{\"tier\":\"catalog-defect-report\",\"endpoints\":[\"https://your-service.example/api/paid\"]}",
+      "create_body_index_weekly_feed": "{\"tier\":\"index-weekly-feed\",\"endpoints\":[\"https://your-service.example/api/paid\"]}",
+      "create_body_status_page": "{\"tier\":\"cobranded-status-page\",\"brand_name\":\"Acme x402\",\"brand_url\":\"https://acme.example\",\"endpoints\":[\"https://your-service.example/api/paid\"]}",
+      "create_body_custom_slice": "{\"tier\":\"index-custom-slice\",\"defect_code\":\"PRICE_DRIFT\"}",
+      "create_body_verified_badge": "{\"tier\":\"certification-badge\",\"endpoint\":\"https://your-service.example/api/paid\"}",
+      "create_body_estate_audit": "{\"tier\":\"estate-audit\",\"origins\":[\"https://your-service.example\"]}",
+      "confirm": "POST https://shipgate402.fly.dev/orders/{order_id}/confirm {\"tx_hash\":\"0x...\"}",
+      "status": "GET https://shipgate402.fly.dev/orders/{order_id}",
+      "report": "GET https://shipgate402.fly.dev/orders/{order_id}/report",
+      "report_markdown": "GET https://shipgate402.fly.dev/orders/{order_id}/report.md",
+      "feed": "GET https://shipgate402.fly.dev/orders/{order_id}/feed",
+      "slice": "GET https://shipgate402.fly.dev/orders/{order_id}/slice",
+      "status_page": "GET https://shipgate402.fly.dev/orders/{order_id}/status-page",
+      "badge_svg": "GET https://shipgate402.fly.dev/orders/{order_id}/badge.svg",
+      "verify": "GET https://shipgate402.fly.dev/orders/{order_id}/verify",
+      "reprobe": "POST https://shipgate402.fly.dev/orders/{order_id}/reprobe",
+      "catalog_formats": "JSON array of URLs, {\"endpoints\":[...]}, an OpenAPI document, or plain text with one https URL per line; up to 250 public https endpoints (localhost/private ranges are rejected)."
+    },
+    "how_to_order": "Self-serve for every package (machines, no email): POST https://shipgate402.fly.dev/orders with the tier body (e.g. {\"tier\":\"index-weekly-feed\",\"endpoints\":[\"https://...\"]}, {\"tier\":\"cobranded-status-page\",\"brand_name\":\"Acme x402\"}, {\"tier\":\"index-custom-slice\",\"defect_code\":\"PRICE_DRIFT\"}, {\"tier\":\"certification-badge\",\"endpoint\":\"https://...\"}, {\"tier\":\"estate-audit\",\"origins\":[\"https://...\"]}, {\"tier\":\"catalog-defect-report\",\"catalog_url\":\"https://...\"}) -> quote (exact atomic USDC on Base) -> pay -> POST /orders/{order_id}/confirm {\"tx_hash\":\"0x...\"} -> the report is generated automatically at /orders/{order_id}/report(.md) and the product-specific URL (/feed, /slice, /status-page, /badge.svg, /verify) is served. Product page: https://shipgate402.fly.dev/index-plans.html. Human order page: https://shipgate402.fly.dev/order.html. Email fallback: jadedfocus@gmail.com."
+  }
+}

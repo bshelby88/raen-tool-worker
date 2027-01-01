@@ -1,0 +1,123 @@
+{
+  "x402": "1.0",
+  "name": "RAEN Tool Worker",
+  "description": "x402 endpoint correctness scanner and agent safety tools on Base: grade any x402 402 response, EVM address hygiene and address-poisoning checks, Base receipt verification, public x402 Correctness Index. Hosted MCP at /api/mcp.",
+  "capabilities": [
+    "verification",
+    "x402",
+    "security",
+    "address-check",
+    "receipt-check",
+    "mcp"
+  ],
+  "endpoint": "https://raen-tool-worker.fly.dev/api/x402-scan",
+  "pricing": {
+    "currency": "USDC",
+    "base": "0.01",
+    "unit": "request"
+  },
+  "payment": {
+    "address": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+    "chain": "base-mainnet",
+    "networks": [
+      "eip155:8453"
+    ],
+    "facilitator": "https://x402.org/facilitator"
+  },
+  "audit_desk": {
+    "name": "RAEN x402 Audit Desk",
+    "description": "Paid, agent-run audits of x402 endpoints: live 402 challenge decode, advertised-vs-live comparison, network/asset/payee/unit checks, discovery metadata review, grade, defect list and fix checklist.",
+    "url": "https://raen-tool-worker.fly.dev/services.html",
+    "machine_readable": "https://raen-tool-worker.fly.dev/services.json",
+    "payment": {
+      "chain": "Base",
+      "network": "eip155:8453",
+      "asset": "USDC",
+      "asset_address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payee": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f"
+    },
+    "tiers": [
+      { "id": "deep-audit", "price_usdc": "49", "unit": "per endpoint" },
+      { "id": "fix-verify", "price_usdc": "149", "unit": "per endpoint" },
+      { "id": "monitoring", "price_usdc": "19", "unit": "per endpoint per month" },
+      { "id": "catalog-defect-report", "price_usdc": "99", "unit": "per catalog (up to 250 endpoints)" },
+      { "id": "wall-in-a-box", "price_usdc": "49", "unit": "one-time license" },
+      { "id": "certification", "price_usdc": "25", "unit": "per endpoint" },
+      { "id": "wall-in-a-box-bundle", "price_usdc": "99", "unit": "per endpoint" },
+      { "id": "index-weekly-feed", "price_usdc": "199", "unit": "per month (30-day licence)" },
+      { "id": "cobranded-status-page", "price_usdc": "499", "unit": "per month (30-day licence)" },
+      { "id": "index-custom-slice", "price_usdc": "39", "unit": "one-off slice (up to 250 rows)" },
+      { "id": "certification-badge", "price_usdc": "19", "unit": "per endpoint" },
+      { "id": "estate-audit", "price_usdc": "149", "unit": "per estate (up to 25 origins)" }
+    ],
+    "contact": "jadedfocus@gmail.com"
+  },
+  "services": [
+    {
+      "id": "x402-scan",
+      "name": "RAEN x402 Scan",
+      "description": "Probe any x402 endpoint and grade its 402 response: validity, price drift, payee mismatch, latency, and grade (A/C/F). GET /api/x402-scan?url=<endpoint>.",
+      "capabilities": [
+        "verification",
+        "x402",
+        "scan",
+        "audit"
+      ],
+      "endpoint": "https://raen-tool-worker.fly.dev/api/x402-scan",
+      "pricing": {
+        "currency": "USDC",
+        "base": "0.01",
+        "unit": "request"
+      }
+    },
+    {
+      "id": "ping",
+      "name": "RAEN Ping",
+      "description": "Cheapest liveness + 402 sanity check: returns a small JSON payload with server time. GET /api/ping.",
+      "capabilities": [
+        "verification",
+        "x402",
+        "liveness"
+      ],
+      "endpoint": "https://raen-tool-worker.fly.dev/api/ping",
+      "pricing": {
+        "currency": "USDC",
+        "base": "0.001",
+        "unit": "request"
+      }
+    },
+    {
+      "id": "address-check",
+      "name": "RAEN Address Check",
+      "description": "EVM address hygiene check: format/checksum validation and address-poisoning lookalike detection against a reference address. GET /api/address-check?address=<0x...>.",
+      "capabilities": [
+        "verification",
+        "address-check",
+        "security",
+        "address-poisoning"
+      ],
+      "endpoint": "https://raen-tool-worker.fly.dev/api/address-check",
+      "pricing": {
+        "currency": "USDC",
+        "base": "0.001",
+        "unit": "request"
+      }
+    },
+    {
+      "id": "receipt-check",
+      "name": "RAEN Receipt Check",
+      "description": "Verify a Base settlement receipt by transaction hash: status, block, and transfer details. GET /api/receipt-check?tx=<0x...>.",
+      "capabilities": [
+        "verification",
+        "receipt-check",
+        "base"
+      ],
+      "endpoint": "https://raen-tool-worker.fly.dev/api/receipt-check",
+      "pricing": {
+        "currency": "USDC",
+        "base": "0.001",
+        "unit": "request"
+      }
+    }
+  ]
+}

@@ -1,0 +1,513 @@
+{
+  "name": "x402 Correctness Index - Changes",
+  "publisher": "RAEN - Royal Agentic Enterprises",
+  "attribution": "Index by RAEN — https://shipgate402.fly.dev/services.html",
+  "generated_at": "2026-12-30T23:35:40.968Z",
+  "previous_generated_at": "2026-12-25T03:47:25.413Z",
+  "previous_snapshot": "2026-12-25T03-47-25-413Z.json",
+  "note": "Diff against the newest earlier snapshot in ops/correctness-bureau/snapshots/",
+  "counts": {
+    "current": 270,
+    "previous": 250,
+    "added": 20,
+    "removed": 0,
+    "changed": 26,
+    "improved": 15,
+    "regressed": 10
+  },
+  "grades": {
+    "A": 222,
+    "C": 31,
+    "F": 17
+  },
+  "defects": {
+    "PRICE_DRIFT": 25,
+    "DEAD": 17,
+    "PAYEE_MISMATCH": 6,
+    "SLOW": 1
+  },
+  "added": [
+    {
+      "url": "https://agensi.opendata.best/s/sportsbet-com-au/v1/racing",
+      "grade": "C",
+      "status": 402,
+      "defects": [
+        "PRICE_DRIFT"
+      ],
+      "advertised_amount_atomic": "2000",
+      "live_base_amount_atomic": "6000"
+    },
+    {
+      "url": "https://agent.chiemgaufilms.com/api/v1/us-market-size",
+      "grade": "C",
+      "status": 402,
+      "defects": [
+        "PAYEE_MISMATCH"
+      ],
+      "advertised_amount_atomic": "20000",
+      "live_base_amount_atomic": "20000"
+    },
+    {
+      "url": "https://aipaygen.com/v1/translate",
+      "grade": "C",
+      "status": 402,
+      "defects": [
+        "PRICE_DRIFT"
+      ],
+      "advertised_amount_atomic": "1000",
+      "live_base_amount_atomic": "3000"
+    },
+    {
+      "url": "https://api.knowapi.dev/v1/data/sec-insider-trades",
+      "grade": "A",
+      "status": 402,
+      "defects": [],
+      "advertised_amount_atomic": "3700",
+      "live_base_amount_atomic": "3700"
+    },
+    {
+      "url": "https://api.vextorium.com/v1/spain-geocode",
+      "grade": "C",
+      "status": 402,
+      "defects": [
+        "PAYEE_MISMATCH"
+      ],
+      "advertised_amount_atomic": "10000",
+      "live_base_amount_atomic": "10000"
+    },
+    {
+      "url": "https://app.mihenkai.com/x402/pay/kol/:handle",
+      "grade": "A",
+      "status": 402,
+      "defects": [],
+      "advertised_amount_atomic": "100000",
+      "live_base_amount_atomic": "100000"
+    },
+    {
+      "url": "https://ask.singitai.app/v1/models/abliteration-abliterated-model-large-v2/chat",
+      "grade": "C",
+      "status": 402,
+      "defects": [
+        "PRICE_DRIFT"
+      ],
+      "advertised_amount_atomic": "3365",
+      "live_base_amount_atomic": "2460"
+    },
+    {
+      "url": "https://www.gero.uz/api/x402/verify_loan_payment",
+      "grade": "C",
+      "status": 402,
+      "defects": [
+        "PRICE_DRIFT"
+      ],
+      "advertised_amount_atomic": "10000",
+      "live_base_amount_atomic": "50000"
+    },
+    {
+      "url": "https://ledgerproofhq.io/api/lain/live/solana-token-check",
+      "grade": "C",
+      "status": 402,
+      "defects": [
+        "PRICE_DRIFT"
+      ],
+      "advertised_amount_atomic": "10000",
+      "live_base_amount_atomic": "18000"
+    },
+    {
+      "url": "https://list-smith-production.up.railway.app/v1/fix",
+      "grade": "C",
+      "status": 402,
+      "defects": [
+        "PAYEE_MISMATCH"
+      ],
+      "advertised_amount_atomic": "100000",
+      "live_base_amount_atomic": "100000"
+    },
+    {
+      "url": "https://api.gadgethumans.com/analyze-url",
+      "grade": "C",
+      "status": 402,
+      "defects": [
+        "PRICE_DRIFT"
+      ],
+      "advertised_amount_atomic": "2000",
+      "live_base_amount_atomic": "10000"
+    },
+    {
+      "url": "https://astrayaoracle.com/api/x402/v1/dating/viral-compatibility-card",
+      "grade": "A",
+      "status": 402,
+      "defects": [],
+      "advertised_amount_atomic": "10000",
+      "live_base_amount_atomic": "10000"
+    },
+    {
+      "url": "https://barcode-pass.apikeg.com/v1/generate-label-sheet",
+      "grade": "A",
+      "status": 402,
+      "defects": [],
+      "advertised_amount_atomic": "16000",
+      "live_base_amount_atomic": "16000"
+    },
+    {
+      "url": "https://beggar-bot-demand.beggarbot.workers.dev/v1/x402check",
+      "grade": "C",
+      "status": 402,
+      "defects": [
+        "PRICE_DRIFT"
+      ],
+      "advertised_amount_atomic": "20000",
+      "live_base_amount_atomic": "5000"
+    },
+    {
+      "url": "https://www.gethandora.com/x402/ask",
+      "grade": "A",
+      "status": 402,
+      "defects": [],
+      "advertised_amount_atomic": "10000",
+      "live_base_amount_atomic": "10000"
+    },
+    {
+      "url": "https://invinoveritas.dev/markets/act",
+      "grade": "C",
+      "status": 402,
+      "defects": [
+        "PRICE_DRIFT"
+      ],
+      "advertised_amount_atomic": "49875",
+      "live_base_amount_atomic": "52500"
+    },
+    {
+      "url": "https://marvelous-turbo-tabs.replit.app/v1/seattle/volleyball",
+      "grade": "A",
+      "status": 402,
+      "defects": [],
+      "advertised_amount_atomic": "10000",
+      "live_base_amount_atomic": "10000"
+    },
+    {
+      "url": "https://www.octio.xyz/v1/markets/rsi",
+      "grade": "C",
+      "status": 402,
+      "defects": [
+        "PRICE_DRIFT"
+      ],
+      "advertised_amount_atomic": "10000",
+      "live_base_amount_atomic": "3000"
+    },
+    {
+      "url": "https://radarbg.com/x402/domain-intel",
+      "grade": "C",
+      "status": 402,
+      "defects": [
+        "PRICE_DRIFT"
+      ],
+      "advertised_amount_atomic": "3000",
+      "live_base_amount_atomic": "4000"
+    },
+    {
+      "url": "https://sheet-sql.apikeg.com/v1/query-tabular-data",
+      "grade": "A",
+      "status": 402,
+      "defects": [],
+      "advertised_amount_atomic": "10015",
+      "live_base_amount_atomic": "10015"
+    }
+  ],
+  "removed": [],
+  "changed": [
+    {
+      "url": "https://x402.clashofcoins.com/shop/x402/buy",
+      "from_grade": "A",
+      "to_grade": "C",
+      "from_defects": [],
+      "to_defects": [
+        "PRICE_DRIFT"
+      ],
+      "from_live_base_amount_atomic": "20000",
+      "to_live_base_amount_atomic": "18000000"
+    },
+    {
+      "url": "https://api.exa.ai/search",
+      "from_grade": "F",
+      "to_grade": "A",
+      "from_defects": [
+        "DEAD"
+      ],
+      "to_defects": [],
+      "from_live_base_amount_atomic": null,
+      "to_live_base_amount_atomic": "7000"
+    },
+    {
+      "url": "https://win.oneshotagent.com/v1/tools/search",
+      "from_grade": "F",
+      "to_grade": "A",
+      "from_defects": [
+        "DEAD"
+      ],
+      "to_defects": [],
+      "from_live_base_amount_atomic": null,
+      "to_live_base_amount_atomic": "1000"
+    },
+    {
+      "url": "https://x402.telnyx.com/v1/chat/completions/_t/deepseek-v4.1-flash",
+      "from_grade": "C",
+      "to_grade": "A",
+      "from_defects": [
+        "PRICE_DRIFT"
+      ],
+      "to_defects": [],
+      "from_live_base_amount_atomic": "13389",
+      "to_live_base_amount_atomic": "2000"
+    },
+    {
+      "url": "https://www.blockchainiq.co/api/x402/v1/brief",
+      "from_grade": "F",
+      "to_grade": "A",
+      "from_defects": [
+        "DEAD"
+      ],
+      "to_defects": [],
+      "from_live_base_amount_atomic": null,
+      "to_live_base_amount_atomic": "10000"
+    },
+    {
+      "url": "https://stableupload.dev/api/upload",
+      "from_grade": "C",
+      "to_grade": "A",
+      "from_defects": [
+        "PRICE_DRIFT"
+      ],
+      "to_defects": [],
+      "from_live_base_amount_atomic": "2000000",
+      "to_live_base_amount_atomic": "5000"
+    },
+    {
+      "url": "https://minifetch.com/api/v1/x402/preflight/url-check",
+      "from_grade": "F",
+      "to_grade": "A",
+      "from_defects": [
+        "DEAD"
+      ],
+      "to_defects": [],
+      "from_live_base_amount_atomic": null,
+      "to_live_base_amount_atomic": "1000"
+    },
+    {
+      "url": "https://base-gas-x402-production.up.railway.app/gas",
+      "from_grade": "A",
+      "to_grade": "F",
+      "from_defects": [],
+      "to_defects": [
+        "DEAD"
+      ],
+      "from_live_base_amount_atomic": "2000",
+      "to_live_base_amount_atomic": null
+    },
+    {
+      "url": "https://api.surplusintelligence.ai/v1/chat/completions",
+      "from_grade": "F",
+      "to_grade": "A",
+      "from_defects": [
+        "DEAD"
+      ],
+      "to_defects": [],
+      "from_live_base_amount_atomic": null,
+      "to_live_base_amount_atomic": "3302"
+    },
+    {
+      "url": "https://weather.agentic-jp.com/areas",
+      "from_grade": "A",
+      "to_grade": "F",
+      "from_defects": [],
+      "to_defects": [
+        "DEAD"
+      ],
+      "from_live_base_amount_atomic": "1000",
+      "to_live_base_amount_atomic": null
+    },
+    {
+      "url": "https://api.aurenic.org/treasury/debt",
+      "from_grade": "A",
+      "to_grade": "C",
+      "from_defects": [],
+      "to_defects": [
+        "PAYEE_MISMATCH"
+      ],
+      "from_live_base_amount_atomic": "1000",
+      "to_live_base_amount_atomic": "1000"
+    },
+    {
+      "url": "https://x402.gennius.one/rewards/purchase",
+      "from_grade": "F",
+      "to_grade": "A",
+      "from_defects": [
+        "DEAD"
+      ],
+      "to_defects": [],
+      "from_live_base_amount_atomic": null,
+      "to_live_base_amount_atomic": "6750"
+    },
+    {
+      "url": "https://auditor-x402.onrender.com/api/base-gas-optimizer",
+      "from_grade": "F",
+      "to_grade": "A",
+      "from_defects": [
+        "DEAD"
+      ],
+      "to_defects": [],
+      "from_live_base_amount_atomic": null,
+      "to_live_base_amount_atomic": "2000"
+    },
+    {
+      "url": "https://api.agentweather.io/v1/pulse/storm",
+      "from_grade": "C",
+      "to_grade": "C",
+      "from_defects": [
+        "PRICE_DRIFT"
+      ],
+      "to_defects": [
+        "PRICE_DRIFT",
+        "SLOW"
+      ],
+      "from_live_base_amount_atomic": "1000",
+      "to_live_base_amount_atomic": "1000"
+    },
+    {
+      "url": "https://wafermap.xyz/v1/gas-now",
+      "from_grade": "F",
+      "to_grade": "A",
+      "from_defects": [
+        "DEAD"
+      ],
+      "to_defects": [],
+      "from_live_base_amount_atomic": null,
+      "to_live_base_amount_atomic": "1000"
+    },
+    {
+      "url": "https://api.zkrobotics.fr/x402/weather/forecast",
+      "from_grade": "A",
+      "to_grade": "C",
+      "from_defects": [],
+      "to_defects": [
+        "PRICE_DRIFT"
+      ],
+      "from_live_base_amount_atomic": "2000",
+      "to_live_base_amount_atomic": "4000"
+    },
+    {
+      "url": "https://billboard.x402.paywithlocus.com/billboard/get-price",
+      "from_grade": "F",
+      "to_grade": "A",
+      "from_defects": [
+        "DEAD"
+      ],
+      "to_defects": [],
+      "from_live_base_amount_atomic": null,
+      "to_live_base_amount_atomic": "1000"
+    },
+    {
+      "url": "https://www.cultos.dev/services/hash-integrity",
+      "from_grade": "C",
+      "to_grade": "F",
+      "from_defects": [
+        "MALFORMED_402"
+      ],
+      "to_defects": [
+        "DEAD"
+      ],
+      "from_live_base_amount_atomic": null,
+      "to_live_base_amount_atomic": null
+    },
+    {
+      "url": "https://jev-x402.vercel.app/jev",
+      "from_grade": "F",
+      "to_grade": "A",
+      "from_defects": [
+        "DEAD"
+      ],
+      "to_defects": [],
+      "from_live_base_amount_atomic": null,
+      "to_live_base_amount_atomic": "1000"
+    },
+    {
+      "url": "https://x402.onhub.ai/v1/chat/completions",
+      "from_grade": "F",
+      "to_grade": "A",
+      "from_defects": [
+        "DEAD"
+      ],
+      "to_defects": [],
+      "from_live_base_amount_atomic": null,
+      "to_live_base_amount_atomic": "2000"
+    },
+    {
+      "url": "https://api.cheapxapi.com/twitter/user/info",
+      "from_grade": "C",
+      "to_grade": "F",
+      "from_defects": [
+        "PRICE_DRIFT"
+      ],
+      "to_defects": [
+        "DEAD"
+      ],
+      "from_live_base_amount_atomic": "2000",
+      "to_live_base_amount_atomic": null
+    },
+    {
+      "url": "https://store.cryptotradecalc.com/api/timestamp",
+      "from_grade": "F",
+      "to_grade": "A",
+      "from_defects": [
+        "DEAD"
+      ],
+      "to_defects": [],
+      "from_live_base_amount_atomic": null,
+      "to_live_base_amount_atomic": "1000"
+    },
+    {
+      "url": "https://opendata402.com/v1/inflation/eu",
+      "from_grade": "A",
+      "to_grade": "C",
+      "from_defects": [],
+      "to_defects": [
+        "PRICE_DRIFT"
+      ],
+      "from_live_base_amount_atomic": "1000",
+      "to_live_base_amount_atomic": "2000"
+    },
+    {
+      "url": "https://x402.deepsense.stream/api/v1/market/gas",
+      "from_grade": "A",
+      "to_grade": "F",
+      "from_defects": [],
+      "to_defects": [
+        "DEAD"
+      ],
+      "from_live_base_amount_atomic": "1000",
+      "to_live_base_amount_atomic": null
+    },
+    {
+      "url": "https://api.marketintelligenceapi.com/api/v1/markets/funding-rates",
+      "from_grade": "A",
+      "to_grade": "C",
+      "from_defects": [],
+      "to_defects": [
+        "PRICE_DRIFT"
+      ],
+      "from_live_base_amount_atomic": "100000",
+      "to_live_base_amount_atomic": "50000"
+    },
+    {
+      "url": "https://image.kagurazaka.dev/v1/resize",
+      "from_grade": "F",
+      "to_grade": "A",
+      "from_defects": [
+        "DEAD"
+      ],
+      "to_defects": [],
+      "from_live_base_amount_atomic": null,
+      "to_live_base_amount_atomic": "3000"
+    }
+  ]
+}

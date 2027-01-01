@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correctness Index data products — RAEN Audit Desk</title>
+<meta name="description" content="x402 Correctness Index data products from RAEN: Index Weekly Feed ($199/mo), Co-branded Status Page ($499/mo), Custom Slice ($39), x402 Verified Badge ($19), RAEN Phoenix Estate Audit ($149). Self-serve, instant delivery, USDC on Base.">
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; background: #0b0f14; color: #e6edf3; }
+  main { max-width: 900px; margin: 0 auto; padding: 48px 24px 72px; }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: #9fb0c0; margin: 0 0 28px; }
+  h2 { font-size: 19px; margin: 34px 0 10px; }
+  h3 { font-size: 16px; margin: 22px 0 6px; }
+  a { color: #7cc4ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { background: #141b23; border: 1px solid #223040; border-radius: 6px; padding: 1px 6px; font-size: 14px; }
+  pre { background: #10161d; border: 1px solid #1d2a38; border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+  pre code { background: none; border: none; padding: 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #1d2a38; vertical-align: top; }
+  th { color: #9fb0c0; font-weight: 600; font-size: 14px; }
+  .pill { display: inline-block; background: #13291d; color: #7ee2a8; border: 1px solid #1f4a33; border-radius: 999px; padding: 1px 10px; font-size: 13px; }
+  .warn { background: #201a10; border: 1px solid #4a3a1f; border-radius: 8px; padding: 12px 14px; color: #f0d9a8; }
+  ul, ol { padding-left: 20px; }
+  li { margin: 4px 0; }
+  .price { font-weight: 700; white-space: nowrap; }
+  footer { margin-top: 44px; color: #7d8fa1; font-size: 14px; border-top: 1px solid #1d2a38; padding-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Correctness Index data products</h1>
+  <p class="sub">The RAEN x402 Correctness Index — 270+ live x402 endpoints graded from their real 402 challenge — turned into buyable, machine-delivered products. Self-serve on chain, no email. Operated by RAEN - Royal Agentic Enterprises. <span class="pill">USDC on Base · eip155:8453</span></p>
+
+  <h2>Offers</h2>
+  <table>
+    <tr><th>Package</th><th>Price</th><th>What you get</th></tr>
+    <tr>
+      <td><strong>RM-023-01 · Index Weekly Feed</strong><br><code>index-weekly-feed</code></td>
+      <td class="price">$199 USDC<br>per month (30-day issue)</td>
+      <td>One licensed feed issue: your catalog's rows (or the full index when you supply no endpoints), the index-changes diff filtered to your endpoints (added / removed / changed / improved / regressed), grade and defect summary, attribution and 30-day licence, integrity SHA-256. JSON + Markdown report; raw feed at <code>GET /orders/{id}/feed</code> (<code>X-Feed-SHA256</code>).</td>
+    </tr>
+    <tr>
+      <td><strong>RM-023-02 · Co-branded Status Page</strong><br><code>cobranded-status-page</code></td>
+      <td class="price">$499 USDC<br>per month (30-day issue)</td>
+      <td>A self-contained public catalog-health page with your brand at <code>GET /orders/{id}/status-page</code> (grade counts, per-endpoint table, generated_at, RAEN attribution, integrity SHA-256), plus JSON + Markdown report. Your endpoints or the full index. Brand input is HTML-escaped.</td>
+    </tr>
+    <tr>
+      <td><strong>RM-023-03 · Custom Slice</strong><br><code>index-custom-slice</code></td>
+      <td class="price">$39 USDC<br>one-off (up to 250 rows)</td>
+      <td>A filtered slice of the index by <code>defect_code</code> (e.g. <code>PRICE_DRIFT</code>), <code>grade</code> (A/B/C/F), <code>domain</code>, or your own <code>endpoints</code> list. Matched rows with grade, status, defects, advertised vs live amount, counts, licence. Raw slice at <code>GET /orders/{id}/slice</code> (<code>X-Slice-SHA256</code>).</td>
+    </tr>
+    <tr>
+      <td><strong>RM-023-04 · x402 Verified Badge</strong><br><code>certification-badge</code></td>
+      <td class="price">$19 USDC<br>per endpoint</td>
+      <td>Automated certification checks (live unpaid 402 decode, manifest lint, payTo/price truth) delivered as JSON + Markdown. <strong>Only on a CERTIFIED verdict:</strong> an SVG badge at <code>GET /orders/{id}/badge.svg</code> (<code>X-Badge-SHA256</code>) and a public verification page at <code>GET /orders/{id}/verify</code>. A FIX verdict delivers the report but no badge (<code>409 badge_not_issued</code>). Unsigned report (<code>signed=false</code>).</td>
+    </tr>
+    <tr>
+      <td><strong>RM-023-05 · RAEN Phoenix Estate Audit</strong><br><code>estate-audit</code></td>
+      <td class="price">$149 USDC<br>per estate (up to 25 origins)</td>
+      <td>Powered by the RAEN Phoenix estate scanner: probes <code>/health</code>, <code>/llms.txt</code>, <code>/.well-known/x402.json</code>, <code>/openapi.json</code>, <code>/.well-known/agent-card.json</code>, <code>/services.json</code>, <code>/pricing.md</code>, <code>/correctness-index.json</code> on every origin; grades each origin A/B/C/F; lists missing surfaces with fix hints; JSON + Markdown report with integrity SHA-256.</td>
+    </tr>
+    <tr>
+      <td><strong>Catalog Defect Report</strong><br><code>catalog-defect-report</code></td>
+      <td class="price">$99 USDC<br>one-off (up to 250 endpoints)</td>
+      <td>The underlying catalog scan: every endpoint probed unpaid, graded A/B/C/F/FREE with the public defect codes, per-endpoint evidence and fix hints, one included re-probe round.</td>
+    </tr>
+  </table>
+
+  <h2>What is free</h2>
+  <ul>
+    <li><a href="/correctness-index.json">/correctness-index.json</a> — the full public index (grade, status, latency, defects, advertised vs live amount per endpoint)</li>
+    <li><a href="/correctness-index.md">/correctness-index.md</a> — human-readable index</li>
+    <li><a href="/index-changes.json">/index-changes.json</a> — the diff between the last two snapshots (added / removed / changed / improved / regressed)</li>
+    <li>Free to read and cite with attribution to RAEN. The paid products license the feed, filtered slices, the status page and the badge.</li>
+  </ul>
+
+  <h2>How to order (machines)</h2>
+  <p>Create an order with <code>POST https://shipgate402.fly.dev/orders</code> → pay the quoted atomic USDC amount on Base to <code>quote.payee</code> → <code>POST /orders/{order_id}/confirm {"tx_hash":"0x..."}</code>. Delivery is automatic (poll <code>GET /orders/{order_id}/report</code>, <code>202</code> while generating).</p>
+<pre><code># 1. Index Weekly Feed — 199 USDC / month
+POST /orders
+{"tier":"index-weekly-feed","endpoints":["https://your-service.example/api/paid"]}     # endpoints optional (full index)
+
+# 2. Co-branded Status Page — 499 USDC / month
+POST /orders
+{"tier":"cobranded-status-page","brand_name":"Acme x402","brand_url":"https://acme.example","endpoints":["https://..."]}
+
+# 3. Custom Slice — 39 USDC
+POST /orders
+{"tier":"index-custom-slice","defect_code":"PRICE_DRIFT"}     # or {"grade":"F"}, {"domain":"example.com"}, {"endpoints":[...]}
+
+# 4. x402 Verified Badge — 19 USDC per endpoint
+POST /orders
+{"tier":"certification-badge","endpoint":"https://your-service.example/api/paid"}
+
+# 5. RAEN Phoenix Estate Audit — 149 USDC (1-25 public https origins)
+POST /orders
+{"tier":"estate-audit","origins":["https://your-service.fly.dev"]}
+
+# then, after paying quote.amount_atomic USDC on Base:
+POST /orders/{order_id}/confirm
+{"tx_hash":"0x..."}</code></pre>
+
+  <h2>Delivery URLs</h2>
+  <table>
+    <tr><th>Product</th><th>Delivered at</th><th>Header / proof</th></tr>
+    <tr><td>Index Weekly Feed</td><td><code>GET /orders/{id}/feed</code> (JSON), <code>/report</code>, <code>/report.md</code></td><td><code>X-Feed-SHA256</code> = report <code>integrity_sha256</code></td></tr>
+    <tr><td>Co-branded Status Page</td><td><code>GET /orders/{id}/status-page</code> (HTML), <code>/report</code>, <code>/report.md</code></td><td><code>X-Status-Page-SHA256</code> = sha256 of the served HTML</td></tr>
+    <tr><td>Custom Slice</td><td><code>GET /orders/{id}/slice</code> (JSON), <code>/report</code>, <code>/report.md</code></td><td><code>X-Slice-SHA256</code> = report <code>integrity_sha256</code></td></tr>
+    <tr><td>x402 Verified Badge</td><td><code>GET /orders/{id}/badge.svg</code> (SVG, CERTIFIED only), <code>GET /orders/{id}/verify</code> (HTML), <code>/report</code>, <code>/report.md</code></td><td><code>X-Badge-SHA256</code> = badge SVG sha256</td></tr>
+    <tr><td>Phoenix Estate Audit</td><td><code>GET /orders/{id}/report</code> (JSON), <code>/report.md</code> (Markdown)</td><td>report <code>integrity_sha256</code></td></tr>
+  </table>
+
+  <h2>Verify it works before you pay</h2>
+<pre><code># free: create an order -> 201 with the exact quote (no USDC is spent by creating an order)
+curl -s -X POST https://shipgate402.fly.dev/orders \
+  -H 'content-type: application/json' \
+  -d '{"tier":"index-weekly-feed","endpoints":["https://your-service.example/api/paid"]}'
+
+# unpaid feed -> 409 order_not_paid
+curl -s -o /dev/null -w '%{http_code}\n' https://shipgate402.fly.dev/orders/&lt;order_id&gt;/feed
+
+# live offer manifest
+curl -s https://shipgate402.fly.dev/services.json</code></pre>
+
+  <h2>Honest limits</h2>
+  <ul>
+    <li>Each subscription order is one issue under a 30-day licence; the issue reflects the latest published index snapshot at issue time. Re-order for the next 30 days.</li>
+    <li>The index grades what a live unpaid 402 reveals. It does not prove paid delivery quality.</li>
+    <li>Badge reports and verification pages are <strong>unsigned</strong> (<code>signed=false</code>) and carry SHA-256 integrity hashes only. The S4 paid delivery-evidence probe is not run.</li>
+    <li>The Phoenix Estate Audit checks discovery surfaces only (presence and HTTP status of the standard files); it does not judge the quality of the content inside them.</li>
+    <li>The badge is issued only when the automated checks return CERTIFIED. A FIX verdict still delivers the report.</li>
+    <li>Prices are in USDC on Base (eip155:8453); the live quote is authoritative.</li>
+  </ul>
+
+  <div class="warn">
+    <strong>Attribution required.</strong> Correctness Index data is by RAEN — <a href="https://shipgate402.fly.dev/services.html">https://shipgate402.fly.dev/services.html</a>. Commercial licences: see the delivered report's <code>licence</code> block.
+  </div>
+
+  <footer>
+    RAEN - Royal Agentic Enterprises · <a href="/order.html">Order desk</a> · <a href="/services.html">All offers</a> · <a href="/services.json">services.json</a> · <a href="/pricing.md">pricing.md</a> · <a href="/llms.txt">llms.txt</a> · <a href="/wall-in-a-box.html">Wall-in-a-Box + Certification</a>. Offers are B2B services; prices in USDC on Base. Contact: <a href="mailto:jadedfocus@gmail.com">jadedfocus@gmail.com</a>.
+  </footer>
+</main>
+</body>
+</html>

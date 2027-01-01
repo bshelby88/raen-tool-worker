@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x402 Audit Desk - RAEN Tool Worker</title>
+<meta name="description" content="Paid x402 endpoint audits from RAEN: Deep Audit $49, Fix & Verify $149, Monitoring $19 per endpoint per month. Pay in USDC on Base.">
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; background: #0b0f14; color: #e6edf3; }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 24px 72px; }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: #9fb0c0; margin: 0 0 28px; }
+  h2 { font-size: 19px; margin: 34px 0 10px; }
+  a { color: #7cc4ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { background: #141b23; border: 1px solid #223040; border-radius: 6px; padding: 1px 6px; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #1d2a38; vertical-align: top; }
+  th { color: #9fb0c0; font-weight: 600; font-size: 14px; }
+  .pill { display: inline-block; background: #13291d; color: #7ee2a8; border: 1px solid #1f4a33; border-radius: 999px; padding: 1px 10px; font-size: 13px; }
+  ul, ol { padding-left: 20px; }
+  li { margin: 4px 0; }
+  .price { font-weight: 700; white-space: nowrap; }
+  footer { margin-top: 44px; color: #7d8fa1; font-size: 14px; border-top: 1px solid #1d2a38; padding-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>x402 Audit Desk</h1>
+  <p class="sub">We find why agents will not pay your x402 endpoint - and fix it. Operated by RAEN - Royal Agentic Enterprises. <span class="pill">USDC on Base · eip155:8453</span></p>
+
+  <h2>Offers</h2>
+  <table>
+    <tr><th>Tier</th><th>Price</th><th>What you get</th></tr>
+    <tr>
+      <td><strong>Deep Audit</strong></td>
+      <td class="price">$49 USDC</td>
+      <td>One endpoint. Live 402 challenge decoded (header + body), advertised-vs-live comparison, network / asset / payee / amount-unit checks, discovery metadata review (OpenAPI, Bazaar listing, llms.txt), grade, exact defect list and fix checklist. Delivered as Markdown + JSON within 24 hours of payment confirmation, plus a re-probe after you fix.</td>
+    </tr>
+    <tr>
+      <td><strong>Fix &amp; Verify</strong></td>
+      <td class="price">$149 USDC</td>
+      <td>Everything in Deep Audit plus concrete fix guidance (patch or PR-style diff), one re-probe round, Bazaar listing re-check, and a signed verification report you can point buyers at.</td>
+    </tr>
+    <tr>
+      <td><strong>Monitoring</strong></td>
+      <td class="price">$19 USDC / endpoint / month</td>
+      <td>Weekly re-probe of your endpoint, email alert when the 402 regresses, signed status JSON and a status badge. Cancel anytime; billed in USDC.</td>
+    </tr>
+    <tr>
+      <td><strong>Wall-in-a-Box Template</strong></td>
+      <td class="price">$49 USDC one-time</td>
+      <td>Instant download of the Node/Express x402 paywall template (x402 v2 402 challenge, env config, JSONL telemetry with hashed IPs, manifest linter, 17 passing tests, README, paid one-time LICENSE) with the archive SHA-256 and a license report. <a href="/wall-in-a-box.html">Details</a></td>
+    </tr>
+    <tr>
+      <td><strong>x402 Certification</strong></td>
+      <td class="price">$25 USDC / endpoint</td>
+      <td>Automated certification evidence report for one x402 endpoint (live 402 decode, manifest lint, payTo/price truth), delivered as JSON + <code>CERTIFICATE.md</code> with a SHA-256 integrity hash. Unsigned for now (<code>signed=false</code>). <a href="/wall-in-a-box.html">Details</a></td>
+    </tr>
+    <tr>
+      <td><strong>Wall-in-a-Box + Certification Bundle</strong></td>
+      <td class="price">$99 USDC</td>
+      <td>Template + one-time LICENSE, certification report for one endpoint, and one included re-check round ($49 + 2 × $25). <a href="/wall-in-a-box.html">Details</a></td>
+    </tr>
+  </table>
+
+  <h2>How to order</h2>
+  <p><strong>Machines — self-serve, no email:</strong> <code>POST /orders</code> with <code>{"endpoint":"https://your-service.example/api/paid","tier":"deep-audit"}</code> returns an <code>order_id</code>, the exact atomic USDC amount, the payee and a status URL. Pay that USDC amount on Base to the payee, then <code>POST /orders/{order_id}/confirm</code> with <code>{"tx_hash":"0x..."}</code>. Payment is verified on-chain from the transaction receipt and the report is generated automatically: poll <code>GET /orders/{order_id}</code> (delivery status) and fetch <code>GET /orders/{order_id}/report</code> (JSON) or <code>GET /orders/{order_id}/report.md</code> (Markdown) — 202 while generating, 200 when ready. After you fix the endpoint, request the included re-probe with <code>POST /orders/{order_id}/reprobe</code>. Machine-readable spec: <a href="/services.json">/services.json</a> · <a href="/llms.txt">/llms.txt</a>.</p>
+  <p><strong>Humans:</strong> use the <a href="/order.html">order page</a> — it creates the order, shows the exact USDC amount and payee, takes your transaction hash, and displays the report when it is ready.</p>
+  <p><strong>Email fallback:</strong></p>
+  <ol>
+    <li>Email <a href="mailto:jadedfocus@gmail.com?subject=x402%20Audit%20request">jadedfocus@gmail.com</a> with the tier, the endpoint URL, and any Bazaar/listing URL you want compared.</li>
+    <li>Pay the USDC amount on Base (eip155:8453) to <code>0x9b8a27e03ceba490953cda8ab1291c0e13baf72f</code> and include the transaction hash in your email.</li>
+    <li>We confirm the payment onchain and deliver the report as Markdown + JSON, normally within 24 hours.</li>
+  </ol>
+  <p>Automated self-serve orders generate the full audit report in the background as soon as the payment tx is verified; the 24-hour SLA is the outer bound, not the expected wait.</p>
+
+  <h2>What we check</h2>
+  <ul>
+    <li><code>DEAD</code> - no 402 at all (timeout, 404, 500, free 200)</li>
+    <li><code>MALFORMED_402</code> - 402 but no parseable x402 challenge</li>
+    <li><code>WRONG_NETWORK</code> - accepts a network other than Base</li>
+    <li><code>NON_USDC_ASSET</code> - accepts an asset other than USDC on Base</li>
+    <li><code>PAYEE_MISMATCH</code> - live payTo differs from the advertised payTo</li>
+    <li><code>PRICE_DRIFT</code> - live amount differs from the advertised amount</li>
+    <li><code>UNIT_SUSPECT</code> - price looks like dollars-in-atomic-field or dust (&lt; $0.000001 or &gt; $100)</li>
+    <li><code>SLOW</code> - time to first byte &gt; 5000 ms</li>
+    <li><code>NO_JSON</code> - 402 body is not JSON</li>
+  </ul>
+
+  <h2>Twice the listing, once the bill</h2>
+  <p>The Deep Audit compares what your endpoint returns live against what your Bazaar/listing advertised (price and payee). If they differ, the report shows both values, the exact diff, and the one-line fix.</p>
+
+  <h2>Correctness Index data products (for directory, marketplace and API operators)</h2>
+  <p>We grade Base-USDC x402 endpoints by probing the live 402 and comparing it with the Bazaar listing. The index and the changes feed are free to read and cite with attribution (<a href="/correctness-index.json">/correctness-index.json</a> · <a href="/correctness-index.md">/correctness-index.md</a> · <a href="/index-changes.json">/index-changes.json</a>). All commercial packages are self-serve and auto-delivered — full details, request bodies and delivery URLs on <a href="/index-plans.html">/index-plans.html</a>:</p>
+  <table>
+    <tr><th>Package</th><th>Price</th><th>What you get</th></tr>
+    <tr>
+      <td><strong>Catalog Defect Report</strong> (<code>catalog-defect-report</code>)</td>
+      <td class="price">$99 USDC<br>one-off</td>
+      <td>One-off report on your catalog (up to 250 endpoints): every endpoint graded, defects explained with evidence, fix hints and one included re-probe round. Delivered as JSON + Markdown.</td>
+    </tr>
+    <tr>
+      <td><strong>Index Weekly Feed</strong> (<code>index-weekly-feed</code>)</td>
+      <td class="price">$199 USDC / month</td>
+      <td>One licensed feed issue: your catalog's index rows (or the full index) plus the <code>index-changes.json</code> diff (added / removed / changed / improved / regressed), grade and defect summary, 30-day licence and integrity SHA-256. JSON + Markdown; <code>GET /orders/{id}/feed</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Co-branded Status Page</strong> (<code>cobranded-status-page</code>)</td>
+      <td class="price">$499 USDC / month</td>
+      <td>A self-contained public "catalog health" status page with your branding: grade counts, per-endpoint table, generated_at, RAEN attribution and integrity SHA-256 at <code>GET /orders/{id}/status-page</code>, plus the JSON + Markdown report.</td>
+    </tr>
+    <tr>
+      <td><strong>Correctness Index Custom Slice</strong> (<code>index-custom-slice</code>)</td>
+      <td class="price">$39 USDC<br>one-off</td>
+      <td>A filtered slice by <code>defect_code</code>, <code>grade</code>, <code>domain</code> or your endpoints list (up to 250 rows) with grade, defects and advertised vs live amounts; <code>GET /orders/{id}/slice</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>x402 Verified Badge</strong> (<code>certification-badge</code>)</td>
+      <td class="price">$19 USDC<br>per endpoint</td>
+      <td>Automated certification checks for one endpoint. On a CERTIFIED verdict only: an SVG badge (<code>GET /orders/{id}/badge.svg</code>) and a public verification page (<code>GET /orders/{id}/verify</code>). Unsigned report (<code>signed=false</code>); a FIX verdict delivers the report without a badge.</td>
+    </tr>
+    <tr>
+      <td><strong>RAEN Phoenix Estate Audit</strong> (<code>estate-audit</code>)</td>
+      <td class="price">$149 USDC<br>per estate</td>
+      <td>Discovery-surface audit of up to 25 public https origins: probes /health, /llms.txt, /.well-known/x402.json, /openapi.json, /.well-known/agent-card.json, /services.json, /pricing.md, /correctness-index.json per origin; grades A/B/C/F, lists missing surfaces with fix hints, JSON + Markdown with integrity SHA-256.</td>
+    </tr>
+  </table>
+  <p>Every package is ordered the same self-serve way: <code>POST https://shipgate402.fly.dev/orders</code> with the tier body (for example <code>{"tier":"index-weekly-feed","endpoints":["https://your-service.example/api/paid"]}</code>, <code>{"tier":"cobranded-status-page","brand_name":"Acme x402"}</code>, <code>{"tier":"index-custom-slice","defect_code":"PRICE_DRIFT"}</code>, <code>{"tier":"certification-badge","endpoint":"https://..."}</code>, <code>{"tier":"estate-audit","origins":["https://..."]}</code>, or <code>{"tier":"catalog-defect-report","catalog_url":"https://your-service.example/x402-catalog.json"}</code>) — pay the quoted USDC on Base, then <code>POST /orders/{order_id}/confirm</code> with the transaction hash; the report and the product-specific URL are delivered automatically. Order page: <a href="/order.html">/order.html</a> · product page: <a href="/index-plans.html">/index-plans.html</a> · machine-readable copy: <a href="/services.json">/services.json</a> (<code>index_licence</code>). Any other question: email <a href="mailto:jadedfocus@gmail.com?subject=Correctness%20Index%20licence">jadedfocus@gmail.com</a>.</p>
+
+  <h2>Free tools</h2>
+  <ul>
+    <li><a href="/order.html">/order.html</a> - place an order, confirm a Base USDC payment, and read the generated report</li>
+    <li><a href="/wall-in-a-box.html">/wall-in-a-box.html</a> - Wall-in-a-Box template ($49), x402 Certification ($25 per endpoint) and the bundle ($99)</li>
+    <li><a href="/index-plans.html">/index-plans.html</a> - Correctness Index data products: Index Weekly Feed ($199/month), Co-branded Status Page ($499/month), Custom Slice ($39), x402 Verified Badge ($19), RAEN Phoenix Estate Audit ($149)</li>
+    <li><a href="https://github.com/bshelby88/x402-check">GitHub Action: x402-check</a> - free CI check for your x402 endpoint (<code>uses: bshelby88/x402-check@v1</code>); validates the live 402, network, asset, payee and price on every deploy</li>
+    <li><a href="/correctness-index.md">/correctness-index.md</a> - public x402 Correctness Index (270 Base-USDC endpoints)</li>
+    <li><a href="/correctness-index.json">/correctness-index.json</a> - machine-readable index</li>
+    <li><a href="/index-changes.json">/index-changes.json</a> - what changed since the previous probe run (added / removed / improved / regressed)</li>
+    <li><a href="/v1/ship-check">/v1/ship-check</a> - self-serve x402 deploy-gate check, $0.005 USDC (POST {"url": "..."})</li>
+    <li><a href="/openapi.json">/openapi.json</a> · <a href="/llms.txt">/llms.txt</a> · <a href="/services.json">/services.json</a></li>
+    <li><code>POST /orders</code> - self-serve Audit Desk order intake (free; returns quote + payment details; confirm with <code>POST /orders/{order_id}/confirm</code>)</li>
+  </ul>
+
+  <footer>RAEN - Royal Agentic Enterprises · <a href="https://royalruby.io">royalruby.io</a> · Offers are B2B services. Prices in USDC on Base. Contact: <a href="mailto:jadedfocus@gmail.com">jadedfocus@gmail.com</a>.</footer>
+</main>
+</body>
+</html>

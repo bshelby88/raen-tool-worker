@@ -1,0 +1,33 @@
+app = "raen-tool-worker"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+  BASE_URL = "https://raen-tool-worker.fly.dev"
+  EVM_PAYEE_ADDRESS = "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f"
+  # CDP_API_KEY_ID / CDP_API_KEY_SECRET come from Fly secrets (CDP facilitator
+  # via @coinbase/x402, same as shipgate402). Set X402_FACILITATOR_URL as a
+  # secret to switch to the self-hosted RAEN facilitator instead.
+  BASE_RPC_URL = "https://base-rpc.publicnode.com"
+  NODE_ENV = "production"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/api/health"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

@@ -1,0 +1,21 @@
+{
+  "name": "raen-tool-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/",
+    "dev": "node server.mjs"
+  },
+  "dependencies": {
+    "@agentcash/router": "1.20.0",
+    "viem": "^2.58.15",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "@x402/core": "2.17.0",
+    "@x402/evm": "2.17.0",
+    "@x402/svm": "2.17.0",
+    "@x402/extensions": "2.17.0",
+    "hono": "4.13.28"
+  }
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://shipgate402.fly.dev/index.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://shipgate402.fly.dev/openapi.json</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://shipgate402.fly.dev/llms.txt</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://shipgate402.fly.dev/correctness-index.md</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://shipgate402.fly.dev/correctness-index.json</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://shipgate402.fly.dev/services.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://shipgate402.fly.dev/services.json</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://shipgate402.fly.dev/wall-in-a-box.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://shipgate402.fly.dev/index-plans.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://shipgate402.fly.dev/order.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://shipgate402.fly.dev/.well-known/x402.json</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://shipgate402.fly.dev/.well-known/mcp/server-card.json</loc><changefreq>weekly</changefreq></url>
+</urlset>

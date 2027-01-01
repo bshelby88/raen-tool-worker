@@ -1,0 +1,38 @@
+{
+  "name": "RAEN x402 Scanner",
+  "description": "Probe any public x402 endpoint and grade its 402 challenge: malformed body, wrong network, non-USDC asset, unit errors, dead endpoints, latency. Returns a letter grade, defect list, parsed accepts and a next step. The automated first pass of an x402 correctness audit.",
+  "endpoint": "https://raen-tool-worker.fly.dev/api/x402-scan",
+  "creatorAddress": "0xfbc0eb7811d477e55261d956df39f0046e192240",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "Public http(s) URL of an x402 endpoint to probe"
+      }
+    },
+    "required": ["url"]
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "url": { "type": "string" },
+      "grade": { "type": "string", "enum": ["A", "B", "C", "F"] },
+      "meaning": { "type": "string" },
+      "defects": { "type": "array", "items": { "type": "string" } },
+      "status": { "type": ["number", "null"] },
+      "latency_ms": { "type": "number" },
+      "n_options": { "type": "number" },
+      "accepts": { "type": "array", "items": { "type": "object" } },
+      "next_step": { "type": "string" }
+    }
+  },
+  "pricing": [
+    {
+      "amount": "10000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bda02913",
+      "recipient": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "protocol": "x402"
+    }
+  ]
+}

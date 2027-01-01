@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order an x402 Audit - RAEN Audit Desk</title>
+<meta name="description" content="Place an x402 Audit Desk order: Deep Audit $49, Fix & Verify $149, Monitoring $19 per endpoint per month. Pay USDC on Base, confirm the transaction hash, read the generated report.">
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; background: #0b0f14; color: #e6edf3; }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 24px 72px; }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: #9fb0c0; margin: 0 0 28px; }
+  h2 { font-size: 19px; margin: 34px 0 10px; }
+  a { color: #7cc4ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  code { background: #141b23; border: 1px solid #223040; border-radius: 6px; padding: 1px 6px; font-size: 14px; }
+  label { display: block; margin: 14px 0 4px; color: #9fb0c0; font-size: 14px; }
+  input, select, button, textarea { font: inherit; }
+  input[type=text], input[type=url], select { width: 100%; box-sizing: border-box; background: #10161d; color: #e6edf3; border: 1px solid #223040; border-radius: 8px; padding: 10px 12px; }
+  button { margin-top: 16px; background: #1f6feb; color: #fff; border: 0; border-radius: 8px; padding: 10px 16px; font-weight: 600; cursor: pointer; }
+  button.secondary { background: #1b2633; border: 1px solid #223040; color: #e6edf3; }
+  button:disabled { opacity: .55; cursor: default; }
+  .panel { background: #0f151c; border: 1px solid #1d2a38; border-radius: 10px; padding: 16px 18px; margin-top: 16px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+  .k { color: #9fb0c0; min-width: 150px; }
+  .pill { display: inline-block; background: #13291d; color: #7ee2a8; border: 1px solid #1f4a33; border-radius: 999px; padding: 1px 10px; font-size: 13px; }
+  .pill.warn { background: #2a2213; color: #f2c66d; border-color: #4a3a1f; }
+  .pill.err { background: #2a1414; color: #ff8f8f; border-color: #4a1f1f; }
+  pre { background: #0a1017; border: 1px solid #1d2a38; border-radius: 8px; padding: 12px; overflow-x: auto; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #1d2a38; vertical-align: top; font-size: 14px; }
+  th { color: #9fb0c0; font-weight: 600; }
+  .hidden { display: none; }
+  .warn { color: #f2c66d; }
+  .err { color: #ff8f8f; }
+  footer { margin-top: 44px; color: #7d8fa1; font-size: 14px; border-top: 1px solid #1d2a38; padding-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Order an x402 Audit</h1>
+  <p class="sub">RAEN Audit Desk - pay in USDC on Base (eip155:8453) - the report is generated automatically after payment is verified on-chain. <a href="/services.html">Offers and details</a>.</p>
+
+  <h2>1. Create an order</h2>
+  <form id="create-form" autocomplete="off">
+    <label for="endpoint">Endpoint URL (the paid x402 endpoint to audit)</label>
+    <input id="endpoint" type="url" required placeholder="https://your-service.example/api/paid" value="">
+    <label for="tier">Tier</label>
+    <select id="tier">
+      <option value="deep-audit">Deep Audit - 49 USDC (one endpoint)</option>
+      <option value="fix-verify">Fix &amp; Verify - 149 USDC (audit + fix guidance + re-probe)</option>
+      <option value="monitoring">Monitoring - 19 USDC / endpoint / month</option>
+      <option value="catalog-defect-report">Catalog Defect Report - 99 USDC (up to 250 endpoints)</option>
+      <option value="wall-in-a-box">Wall-in-a-Box Template - 49 USDC (one-time license, instant download)</option>
+      <option value="certification">x402 Certification - 25 USDC (one endpoint, automated evidence report)</option>
+      <option value="wall-in-a-box-bundle">Wall-in-a-Box + Certification Bundle - 99 USDC (template + certification + one re-check)</option>
+      <option value="index-weekly-feed">Correctness Index Weekly Feed - 199 USDC / month (feed + index-changes diff)</option>
+      <option value="cobranded-status-page">Co-branded Status Page - 499 USDC / month (public HTML status page)</option>
+      <option value="index-custom-slice">Correctness Index Custom Slice - 39 USDC (filtered data slice)</option>
+      <option value="certification-badge">x402 Verified Badge - 19 USDC (badge on CERTIFIED + verification page)</option>
+      <option value="estate-audit">RAEN Phoenix Estate Audit - 149 USDC (up to 25 origins, discovery-surface audit)</option>
+    </select>
+    <label for="catalog">Catalog URL (Catalog Defect Report, or optional for the Index tiers: public https JSON array, {"endpoints":[...]}, OpenAPI doc or text list of your endpoints)</label>
+    <input id="catalog" type="url" placeholder="https://your-service.example/x402-catalog.json" value="">
+    <label for="brand-name">Brand name (Co-branded Status Page only, 1-80 characters)</label>
+    <input id="brand-name" type="text" maxlength="80" placeholder="Acme x402" value="">
+    <label for="brand-url">Brand URL (optional, Co-branded Status Page only)</label>
+    <input id="brand-url" type="url" placeholder="https://acme.example" value="">
+    <label for="slice-filter">Custom Slice filter (defect code like PRICE_DRIFT, a single grade A/B/C/F, or a domain like example.com)</label>
+    <input id="slice-filter" type="text" placeholder="PRICE_DRIFT" value="">
+    <label for="endpoints">Endpoints (optional for Index Weekly Feed / Co-branded Status Page / Custom Slice: one public https URL per line)</label>
+    <textarea id="endpoints" rows="3" placeholder="https://your-service.example/api/paid"></textarea>
+    <label for="origins">Origins (Phoenix Estate Audit only: one public https origin per line, up to 25)</label>
+    <textarea id="origins" rows="2" placeholder="https://your-service.fly.dev"></textarea>
+    <label for="declared-payto">Declared payTo (optional; Certification and Bundle only: compared against the live 402 payTo)</label>
+    <input id="declared-payto" type="text" placeholder="0x..." spellcheck="false" value="">
+    <label for="listing">Listing / Bazaar URL to compare against (optional)</label>
+    <input id="listing" type="url" placeholder="https://x402scan.com/..." value="">
+    <button id="create-btn" type="submit">Get quote and order id</button>
+  </form>
+  <div id="create-error" class="panel err hidden"></div>
+
+  <div id="order-panel" class="panel hidden">
+    <h2 style="margin-top:0">2. Pay on Base</h2>
+    <div id="order-lines"></div>
+    <p class="sub" style="margin:14px 0 0">Send <strong>exactly</strong> the atomic amount of USDC (6 decimals) on Base to the payee address above. Any amount below the quote is rejected. Payments are verified from the transaction receipt; a transaction can pay only one order.</p>
+
+    <h2>3. Confirm your payment</h2>
+    <label for="tx">Base transaction hash (0x + 64 hex characters)</label>
+    <input id="tx" type="text" placeholder="0x..." spellcheck="false">
+    <button id="confirm-btn" type="button">Verify payment on-chain</button>
+    <div id="confirm-result" class="hidden"></div>
+
+    <h2>4. Delivery</h2>
+    <div id="delivery-box"></div>
+    <div class="row">
+      <button id="refresh-btn" class="secondary" type="button">Refresh status</button>
+      <button id="reprobe-btn" class="secondary hidden" type="button">Request included re-probe (after you fix the endpoint)</button>
+    </div>
+    <div id="report-box"></div>
+  </div>
+
+  <h2>Machine path</h2>
+  <p>Agents do not need this page:</p>
+  <pre>POST https://shipgate402.fly.dev/orders
+{"endpoint":"https://your-service.example/api/paid","tier":"deep-audit"}
+
+# or, for a whole catalog (tier catalog-defect-report, 99 USDC, up to 250 endpoints):
+{"tier":"catalog-defect-report","catalog_url":"https://your-service.example/x402-catalog.json"}
+{"tier":"catalog-defect-report","endpoints":["https://your-service.example/api/paid"]}
+
+# or the wall-in-a-box template (49 USDC), certification (25 USDC) or bundle (99 USDC):
+{"tier":"wall-in-a-box"}
+{"tier":"certification","endpoint":"https://your-service.example/api/paid","declared_payto":"0x..."}
+{"tier":"wall-in-a-box-bundle","endpoint":"https://your-service.example/api/paid"}
+
+# or the Correctness Index / estate products (instant delivery):
+{"tier":"index-weekly-feed","endpoints":["https://your-service.example/api/paid"]}          # 199 USDC / month
+{"tier":"cobranded-status-page","brand_name":"Acme x402","endpoints":["https://..."]}      # 499 USDC / month
+{"tier":"index-custom-slice","defect_code":"PRICE_DRIFT"}                                 # 39 USDC (or grade, domain, endpoints)
+{"tier":"certification-badge","endpoint":"https://your-service.example/api/paid"}         # 19 USDC (badge only if CERTIFIED)
+{"tier":"estate-audit","origins":["https://your-service.fly.dev"]}                        # 149 USDC (1-25 origins)
+
+# pay quote.amount_atomic of USDC on Base to quote.payee, then:
+POST https://shipgate402.fly.dev/orders/{order_id}/confirm
+{"tx_hash":"0x..."}
+
+GET https://shipgate402.fly.dev/orders/{order_id}          # status + delivery.status
+GET https://shipgate402.fly.dev/orders/{order_id}/report   # JSON report (202 while generating)
+GET https://shipgate402.fly.dev/orders/{order_id}/report.md
+GET https://shipgate402.fly.dev/orders/{order_id}/download  # wall-in-a-box template archive (W1/W3)
+GET https://shipgate402.fly.dev/orders/{order_id}/feed      # index-weekly-feed JSON (X-Feed-SHA256)
+GET https://shipgate402.fly.dev/orders/{order_id}/slice     # index-custom-slice JSON (X-Slice-SHA256)
+GET https://shipgate402.fly.dev/orders/{order_id}/status-page # cobranded-status-page HTML
+GET https://shipgate402.fly.dev/orders/{order_id}/badge.svg # certification-badge SVG (CERTIFIED only)
+GET https://shipgate402.fly.dev/orders/{order_id}/verify    # public verification page
+POST https://shipgate402.fly.dev/orders/{order_id}/reprobe # one included re-probe round</pre>
+
+  <footer>RAEN - Royal Agentic Enterprises · <a href="/services.html">Offers</a> · <a href="/wall-in-a-box.html">Wall-in-a-Box</a> · <a href="/services.json">services.json</a> · <a href="/llms.txt">llms.txt</a> · Offers are B2B services; prices in USDC on Base. Contact: <a href="mailto:jadedfocus@gmail.com">jadedfocus@gmail.com</a>.</footer>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const STORE_KEY = "shipgate402_order_id";
+  // The order API lives on shipgate402; this page is also mirrored on raen-tool-worker.
+  const API = location.hostname === "shipgate402.fly.dev" ? "" : "https://shipgate402.fly.dev";
+  let currentOrder = null;
+  let pollTimer = null;
+
+  function line(label, value, mono) {
+    const row = document.createElement("div");
+    row.className = "row";
+    const k = document.createElement("span");
+    k.className = "k";
+    k.textContent = label;
+    const v = document.createElement("span");
+    if (mono) v.className = "mono";
+    v.textContent = value;
+    row.appendChild(k);
+    row.appendChild(v);
+    return row;
+  }
+
+  function pill(text) {
+    const s = document.createElement("span");
+    s.className = "pill";
+    s.textContent = text;
+    return s;
+  }
+
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+  function showCreateError(msg) {
+    const e = $("create-error");
+    e.textContent = msg;
+    e.classList.remove("hidden");
+  }
+
+  function renderOrder() {
+    if (!currentOrder) return;
+    $("order-panel").classList.remove("hidden");
+    const lines = $("order-lines");
+    clear(lines);
+    const o = currentOrder;
+    lines.appendChild(line("Order id", o.order_id, true));
+    const productText = o.endpoint
+      || o.catalog_url
+      || (Array.isArray(o.origins) && o.origins.length ? o.origins.join(", ") : "")
+      || (o.brand_name ? o.brand_name + " (status page)" : "")
+      || (o.tier === "wall-in-a-box" ? "wall-in-a-box template archive" : "Correctness Index data product");
+    lines.appendChild(line(o.catalog_url ? "Catalog" : (o.endpoint ? "Endpoint" : (Array.isArray(o.origins) && o.origins.length ? "Origins" : "Product")), productText, true));
+    lines.appendChild(line("Tier", o.tier_name + " (" + o.tier + ")"));
+    lines.appendChild(line("Status", o.status));
+    if (o.quote) {
+      lines.appendChild(line("Price", o.quote.price_usdc + " USDC"));
+      lines.appendChild(line("Exact amount (atomic)", o.quote.amount_atomic + " (6 decimals)", true));
+      lines.appendChild(line("Payee (Base)", o.quote.payee, true));
+      lines.appendChild(line("Asset", o.quote.asset + " " + o.quote.asset_address, true));
+      lines.appendChild(line("Network", o.quote.network));
+    }
+    if (o.payment) {
+      lines.appendChild(line("Paid tx", o.payment.tx_hash, true));
+      lines.appendChild(line("Paid at", o.payment.paid_at || ""));
+    }
+    renderDelivery();
+  }
+
+  function renderDelivery() {
+    const box = $("delivery-box");
+    clear(box);
+    if (!currentOrder) return;
+    const o = currentOrder;
+    if (o.status !== "paid") {
+      box.appendChild(line("Delivery", "waiting for payment confirmation"));
+      return;
+    }
+    const d = o.delivery || { status: "pending" };
+    const statusLine = line("Delivery status", d.status + (d.delivered_at ? " (" + d.delivered_at + ")" : ""));
+    box.appendChild(statusLine);
+    if (d.error) {
+      const e = document.createElement("div");
+      e.className = "err";
+      e.textContent = "Delivery error: " + d.error;
+      box.appendChild(e);
+    }
+    const ru = document.createElement("div");
+    ru.className = "row";
+    const a1 = document.createElement("a");
+    a1.href = d.report_url || (API + "/orders/" + encodeURIComponent(o.order_id) + "/report");
+    a1.textContent = "JSON report";
+    const a2 = document.createElement("a");
+    a2.href = d.report_markdown_url || (API + "/orders/" + encodeURIComponent(o.order_id) + "/report.md");
+    a2.textContent = "Markdown report";
+    ru.appendChild(a1);
+    ru.appendChild(document.createTextNode(" · "));
+    ru.appendChild(a2);
+    if (o.tier === "wall-in-a-box" || o.tier === "wall-in-a-box-bundle") {
+      const a3 = document.createElement("a");
+      a3.href = API + "/orders/" + encodeURIComponent(o.order_id) + "/download";
+      a3.textContent = "Template archive (.tar.gz)";
+      ru.appendChild(document.createTextNode(" · "));
+      ru.appendChild(a3);
+    }
+    const extraLinks = {
+      "index-weekly-feed": ["feed", "Feed JSON"],
+      "index-custom-slice": ["slice", "Slice JSON"],
+      "cobranded-status-page": ["status-page", "Status page (HTML)"],
+      "certification-badge": ["badge.svg", "Badge (SVG)"],
+      "certification": ["verify", "Verification page"],
+    }[o.tier];
+    if (extraLinks) {
+      const a4 = document.createElement("a");
+      a4.href = API + "/orders/" + encodeURIComponent(o.order_id) + "/" + extraLinks[0];
+      a4.textContent = extraLinks[1];
+      ru.appendChild(document.createTextNode(" · "));
+      ru.appendChild(a4);
+    }
+    if (o.tier === "certification-badge") {
+      const a5 = document.createElement("a");
+      a5.href = API + "/orders/" + encodeURIComponent(o.order_id) + "/verify";
+      a5.textContent = "Verification page";
+      ru.appendChild(document.createTextNode(" · "));
+      ru.appendChild(a5);
+    }
+    box.appendChild(ru);
+    $("reprobe-btn").classList.toggle("hidden", !(d.reprobe_available));
+    if (d.status === "delivered") loadReport(); else if (d.status === "pending" || d.status === "running") startPolling();
+  }
+
+  async function loadReport() {
+    if (!currentOrder) return;
+    const box = $("report-box");
+    try {
+      const r = await fetch(API + "/orders/" + encodeURIComponent(currentOrder.order_id) + "/report", { headers: { accept: "application/json" } });
+      if (r.status !== 200) { return; }
+      const j = await r.json();
+      const report = j.report || {};
+      clear(box);
+      const h = document.createElement("h2");
+      h.textContent = "Report";
+      box.appendChild(h);
+      const v = document.createElement("p");
+      v.appendChild(document.createTextNode("Verdict: "));
+      const p = pill(report.verdict || "?");
+      if (report.verdict === "FIX") p.className = "pill warn";
+      v.appendChild(p);
+      v.appendChild(document.createTextNode(" · generated " + (report.generated_at || "")));
+      box.appendChild(v);
+      const findings = Array.isArray(report.findings) ? report.findings : [];
+      if (report.archive) {
+        const pa = document.createElement("p");
+        pa.textContent = "Archive: " + report.archive.filename + " · SHA-256 " + report.archive.sha256 + " · " + report.archive.bytes + " bytes";
+        box.appendChild(pa);
+      }
+      if (report.signed === false && (report.report_schema === "raen.certification.report/v1" || report.report_schema === "raen.x402.badge/v1")) {
+        const ps = document.createElement("p");
+        ps.textContent = "Note: this report is unsigned (OpenPGP signature not yet available); it carries SHA-256 integrity hash only." + (report.report_schema === "raen.x402.badge/v1" ? (report.badge_issued ? " Badge issued." : " Badge not issued (verdict is not CERTIFIED).") : "");
+        box.appendChild(ps);
+      }
+      if (findings.length) {
+        const t = document.createElement("table");
+        const head = document.createElement("tr");
+        for (const htxt of ["Severity", "Stage", "Code", "Message"]) {
+          const th = document.createElement("th");
+          th.textContent = htxt;
+          head.appendChild(th);
+        }
+        t.appendChild(head);
+        for (const f of findings) {
+          const tr = document.createElement("tr");
+          for (const val of [f.severity || "fail", f.stage || "", f.code || "", f.message || ""]) {
+            const td = document.createElement("td");
+            td.textContent = String(val);
+            tr.appendChild(td);
+          }
+          t.appendChild(tr);
+        }
+        box.appendChild(t);
+      } else if (report.report_schema === "raen.wall-in-a-box.license/v1") {
+        const p2 = document.createElement("p");
+        p2.textContent = "Template license delivered. Download the archive above and verify its SHA-256.";
+        box.appendChild(p2);
+      } else {
+        const p2 = document.createElement("p");
+        p2.textContent = "No findings: the endpoint passed every check that ran.";
+        box.appendChild(p2);
+      }
+      const det = document.createElement("details");
+      const sum = document.createElement("summary");
+      sum.textContent = "Full JSON report";
+      const pre = document.createElement("pre");
+      pre.textContent = JSON.stringify(report, null, 2);
+      det.appendChild(sum);
+      det.appendChild(pre);
+      box.appendChild(det);
+    } catch (e) { /* transient */ }
+  }
+
+  function startPolling() {
+    if (pollTimer) return;
+    pollTimer = setInterval(async () => {
+      if (!currentOrder) return;
+      try {
+        const r = await fetch(API + "/orders/" + encodeURIComponent(currentOrder.order_id), { headers: { accept: "application/json" } });
+        if (r.status === 200) {
+          const j = await r.json();
+          currentOrder = j.order;
+          renderOrder();
+          if (currentOrder.delivery && (currentOrder.delivery.status === "delivered" || currentOrder.delivery.status === "failed")) stopPolling();
+        }
+      } catch (e) { /* retry */ }
+    }, 4000);
+  }
+  function stopPolling() { if (pollTimer) { clearInterval(pollTimer); pollTimer = null; } }
+
+  async function refreshOrder() {
+    if (!currentOrder) return;
+    try {
+      const r = await fetch(API + "/orders/" + encodeURIComponent(currentOrder.order_id), { headers: { accept: "application/json" } });
+      if (r.status === 200) { currentOrder = (await r.json()).order; renderOrder(); }
+    } catch (e) { /* ignore */ }
+  }
+
+  const tierSel = $("tier");
+  function syncTierFields() {
+    const tier = tierSel.value;
+    const cat = tier === "catalog-defect-report";
+    const tmpl = tier === "wall-in-a-box";
+    const cert = tier === "certification" || tier === "wall-in-a-box-bundle" || tier === "certification-badge";
+    const data = tier === "index-weekly-feed" || tier === "cobranded-status-page" || tier === "index-custom-slice";
+    const statusPage = tier === "cobranded-status-page";
+    const slice = tier === "index-custom-slice";
+    const estate = tier === "estate-audit";
+    $("endpoint").disabled = cat || tmpl || data || estate;
+    $("endpoint").required = !(cat || tmpl || data || estate);
+    $("catalog").disabled = !(cat || data);
+    $("catalog").required = cat;
+    $("brand-name").disabled = !statusPage;
+    $("brand-name").required = statusPage;
+    $("brand-url").disabled = !statusPage;
+    $("slice-filter").disabled = !slice;
+    $("endpoints").disabled = !data;
+    $("origins").disabled = !estate;
+    $("origins").required = estate;
+    $("declared-payto").disabled = !cert;
+  }
+  tierSel.addEventListener("change", syncTierFields);
+  syncTierFields();
+
+  $("create-form").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    $("create-error").classList.add("hidden");
+    $("create-btn").disabled = true;
+    try {
+      const tier = tierSel.value;
+      const data = tier === "index-weekly-feed" || tier === "cobranded-status-page" || tier === "index-custom-slice";
+      const endpoints = $("endpoints").value.split(/\n+/).map(s => s.trim()).filter(Boolean);
+      let body;
+      if (tier === "catalog-defect-report") {
+        body = { tier, catalog_url: $("catalog").value.trim() };
+      } else if (tier === "wall-in-a-box") {
+        body = { tier };
+      } else if (data) {
+        body = { tier };
+        if ($("catalog").value.trim()) body.catalog_url = $("catalog").value.trim();
+        if (endpoints.length) body.endpoints = endpoints;
+        if (tier === "cobranded-status-page") {
+          body.brand_name = $("brand-name").value.trim();
+          if ($("brand-url").value.trim()) body.brand_url = $("brand-url").value.trim();
+        }
+        if (tier === "index-custom-slice") {
+          const f = $("slice-filter").value.trim();
+          if (f) {
+            if (f.includes(".")) body.domain = f.toLowerCase();
+            else if (f.length === 1) body.grade = f.toUpperCase();
+            else body.defect_code = f.toUpperCase();
+          }
+        }
+      } else if (tier === "estate-audit") {
+        body = { tier, origins: $("origins").value.split(/\n+/).map(s => s.trim()).filter(Boolean) };
+      } else {
+        body = { endpoint: $("endpoint").value.trim(), tier };
+        if ($("listing").value.trim()) body.listing_url = $("listing").value.trim();
+        if ((tier === "certification" || tier === "wall-in-a-box-bundle") && $("declared-payto").value.trim()) body.declared_payto = $("declared-payto").value.trim();
+      }
+      const r = await fetch(API + "/orders", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      const j = await r.json();
+      if (r.status !== 201 || !j.ok) {
+        showCreateError((j && (j.message || j.error)) || ("HTTP " + r.status));
+        return;
+      }
+      currentOrder = j.order;
+      localStorage.setItem(STORE_KEY, currentOrder.order_id);
+      renderOrder();
+    } catch (e) {
+      showCreateError("request failed: " + e.message);
+    } finally {
+      $("create-btn").disabled = false;
+    }
+  });
+
+  $("confirm-btn").addEventListener("click", async () => {
+    if (!currentOrder) return;
+    const tx = $("tx").value.trim();
+    const box = $("confirm-result");
+    box.classList.remove("hidden");
+    box.className = "panel";
+    box.textContent = "Verifying payment on-chain...";
+    $("confirm-btn").disabled = true;
+    try {
+      const r = await fetch(API + "/orders/" + encodeURIComponent(currentOrder.order_id) + "/confirm", {
+        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tx_hash: tx })
+      });
+      const j = await r.json();
+      if (r.ok && j.ok) {
+        currentOrder = j.order;
+        renderOrder();
+        box.className = "panel";
+        box.textContent = j.note || "Payment verified on-chain. The report is being generated.";
+      } else {
+        box.className = "panel err";
+        let msg = (j && (j.message || j.error)) || ("HTTP " + r.status);
+        if (j && j.found_atomic !== undefined) msg += " (required " + j.required_atomic + " atomic, found " + j.found_atomic + " atomic)";
+        box.textContent = msg;
+      }
+    } catch (e) {
+      box.className = "panel err";
+      box.textContent = "request failed: " + e.message;
+    } finally {
+      $("confirm-btn").disabled = false;
+    }
+  });
+
+  $("refresh-btn").addEventListener("click", refreshOrder);
+  $("reprobe-btn").addEventListener("click", async () => {
+    if (!currentOrder) return;
+    $("reprobe-btn").disabled = true;
+    try {
+      const r = await fetch(API + "/orders/" + encodeURIComponent(currentOrder.order_id) + "/reprobe", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+      const j = await r.json();
+      if (!r.ok) { $("delivery-box").appendChild(Object.assign(document.createElement("div"), { className: "err", textContent: (j && (j.message || j.error)) || ("HTTP " + r.status) })); }
+      await refreshOrder();
+    } finally {
+      $("reprobe-btn").disabled = false;
+    }
+  });
+
+  // resume an existing order on reload
+  const saved = localStorage.getItem(STORE_KEY);
+  if (saved) {
+    fetch(API + "/orders/" + encodeURIComponent(saved), { headers: { accept: "application/json" } })
+      .then(r => r.status === 200 ? r.json() : null)
+      .then(j => { if (j && j.order) { currentOrder = j.order; $("endpoint").value = currentOrder.endpoint || ""; $("catalog").value = currentOrder.catalog_url || ""; renderOrder(); } })
+      .catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>

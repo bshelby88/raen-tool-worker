@@ -1,0 +1,151 @@
+{
+  "service": "raen-tool-worker",
+  "note": "Example paid responses. Shapes are stable; values vary per request. Buyers receive the same JSON shape after paying the 402 challenge.",
+  "discovery_surfaces": {
+    "openapi": "https://raen-tool-worker.fly.dev/openapi.json",
+    "x402_manifest": "https://raen-tool-worker.fly.dev/.well-known/x402.json",
+    "llms_txt": "https://raen-tool-worker.fly.dev/llms.txt",
+    "pricing_md": "https://raen-tool-worker.fly.dev/pricing.md",
+    "sample": "https://raen-tool-worker.fly.dev/sample",
+    "mcp_server_card": "https://raen-tool-worker.fly.dev/.well-known/mcp/server-card.json",
+    "agent_card": "https://raen-tool-worker.fly.dev/.well-known/agent-card.json"
+  },
+  "samples": [
+    {
+      "route": "/api/discovery-audit",
+      "method": "GET",
+      "price_usdc": "0.01",
+      "request": "GET https://raen-tool-worker.fly.dev/api/discovery-audit?url=https://seller.example",
+      "response": {
+        "ok": true,
+        "spec": "raen.discovery-audit/v1",
+        "url": "https://seller.example",
+        "origin": "https://seller.example",
+        "checked_at": "2026-12-31T01:30:00.000Z",
+        "grade": "B",
+        "pass": 7,
+        "total": 9,
+        "mandatory_pass": 4,
+        "mandatory_total": 4,
+        "summary": "grade B: 7/9 surfaces present (4/4 mandatory)",
+        "meaning": "usable: all mandatory discovery surfaces present; one or more recommended surfaces missing",
+        "next_step": "Close the 2 recommended finding(s); generate missing card files with /api/server-card ($0.005).",
+        "surfaces": [
+          {
+            "id": "x402_manifest",
+            "label": "x402 manifest",
+            "required": true,
+            "path": "/.well-known/x402.json",
+            "url": "https://seller.example/.well-known/x402.json",
+            "status": 200,
+            "ok": true,
+            "content_type": "application/json",
+            "bytes": 812,
+            "latency_ms": 140
+          },
+          {
+            "id": "sample",
+            "label": "sample",
+            "required": true,
+            "path": null,
+            "url": "https://seller.example/sample",
+            "status": 404,
+            "ok": false,
+            "content_type": null,
+            "bytes": 0,
+            "latency_ms": 95,
+            "error": "/sample: 404; /sample.json: 404"
+          }
+        ],
+        "findings": [
+          {
+            "code": "SAMPLE_MISSING",
+            "severity": "error",
+            "surface": "sample",
+            "message": "sample not available at https://seller.example/sample (HTTP 404)",
+            "fix": "Serve GET /sample (JSON) returning the exact paid-response shape so agents can validate their parser before paying."
+          }
+        ],
+        "grading_rubric": {
+          "A": "all mandatory + recommended surfaces 200/valid",
+          "B": "all 4 mandatory surfaces pass; >=1 recommended missing",
+          "C": "2-3 mandatory surfaces pass",
+          "F": "origin unreachable or <=1 mandatory surface passes"
+        }
+      }
+    },
+    {
+      "route": "/api/server-card",
+      "method": "GET",
+      "price_usdc": "0.005",
+      "request": "GET https://raen-tool-worker.fly.dev/api/server-card?url=https://acme.example&name=Acme%20x402&tools=ping:Liveness%20probe",
+      "response": {
+        "ok": true,
+        "spec": "raen.server-card/v1",
+        "generated_at": "2026-12-31T01:30:00.000Z",
+        "name": "Acme x402",
+        "origin": "https://acme.example",
+        "mcp_server_card": {
+          "name": "Acme x402",
+          "version": "1.0.0",
+          "description": "Acme x402 — paid tools served over x402 on Base (eip155:8453).",
+          "websiteUrl": "https://acme.example",
+          "server": { "name": "Acme x402", "version": "1.0.0", "title": "Acme x402" },
+          "remotes": [{ "type": "streamable-http", "url": "https://acme.example/mcp" }],
+          "capabilities": { "tools": {} },
+          "tools": [{ "name": "ping", "description": "Liveness probe" }],
+          "resources": ["https://acme.example/openapi.json", "https://acme.example/llms.txt"]
+        },
+        "agent_card": {
+          "protocolVersion": "0.3.0",
+          "name": "Acme x402",
+          "description": "Acme x402 — paid tools served over x402 on Base (eip155:8453).",
+          "url": "https://acme.example/mcp",
+          "version": "1.0.0",
+          "provider": { "organization": "Acme x402", "url": "https://acme.example" },
+          "skills": [{ "id": "ping", "name": "ping", "description": "Liveness probe", "tags": ["x402"] }]
+        },
+        "serve_at": {
+          "mcp_server_card": "GET https://acme.example/.well-known/mcp/server-card.json",
+          "agent_card": "GET https://acme.example/.well-known/agent-card.json"
+        },
+        "verify_with": "GET https://raen-tool-worker.fly.dev/api/discovery-audit?url=https%3A%2F%2Facme.example ($0.01, x402) grades all discovery surfaces of this origin.",
+        "notes": [
+          "These are ready-to-serve JSON documents: write each object to the path under serve_at and return content-type application/json."
+        ]
+      }
+    },
+    {
+      "route": "/api/x402-scan",
+      "method": "GET",
+      "price_usdc": "0.01",
+      "request": "GET https://raen-tool-worker.fly.dev/api/x402-scan?url=https://raen-tool-worker.fly.dev/api/ping",
+      "response": {
+        "url": "https://raen-tool-worker.fly.dev/api/ping",
+        "method_used": "GET",
+        "status": 402,
+        "n_options": 1,
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+            "amount": "1000"
+          }
+        ],
+        "defects": [],
+        "grade": "A",
+        "meaning": "clean: well-formed 402, USDC on Base offered, advertised terms plausible",
+        "next_step": "No defects found. Re-scan after each deploy."
+      }
+    }
+  ],
+  "repair_codes": {
+    "MISSING_FIELD": "A required input is absent. Read /api/offers.json for required fields, then retry.",
+    "INVALID_ADDRESS": "The address is not a valid EVM hex address (0x + 40 hex chars).",
+    "INVALID_COMPARE": "compare must be comma-separated EVM addresses (max 10).",
+    "PAYMENT_REQUIRED": "No valid payment attached. GET /api/quote?path=<route> for the live price, then pay the 402 challenge.",
+    "UNKNOWN_ROUTE": "No such route. GET /api/offers.json for the live catalog."
+  }
+}

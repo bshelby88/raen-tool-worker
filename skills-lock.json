@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "opensea": {
+      "commit": "e9e8f8e056a69b02cd7122c79b640cddc8fa2b76",
+      "computedHash": "5a68027a58e8e1e3547edc9f26ce67d2b7b44ed12cb80e67b12f33215c02bcbd",
+      "skillPath": "SKILL.md",
+      "source": "ProjectOpenSea/opensea-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

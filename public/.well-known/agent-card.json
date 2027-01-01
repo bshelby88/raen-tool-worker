@@ -1,0 +1,96 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "RAEN Tool Worker",
+  "description": "Pay-per-call x402 micro tools for agents on Base (eip155:8453): x402 discovery-surface audits, MCP/A2A server-card generation, x402 endpoint scanning, EVM address hygiene, Base transaction receipt verification, USDC balance, Base gas price, ERC-20 allowance checks, liveness probe and RAEN NFT membership, plus free MCP discovery tools.",
+  "url": "https://raen-tool-worker.fly.dev/api/mcp",
+  "version": "1.2.0",
+  "provider": {
+    "organization": "RAEN - Royal Agentic Enterprises",
+    "url": "https://royalruby.io"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["application/json"],
+  "defaultOutputModes": ["application/json", "text/plain"],
+  "skills": [
+    {
+      "id": "discovery-audit",
+      "name": "x402 discovery-surface audit",
+      "description": "Audit a public seller origin for /.well-known/x402.json, /llms.txt, /pricing.md, /sample, /openapi.json, /.well-known/mcp/server-card.json, /.well-known/agent-card.json, /.well-known/ai-tool/<slug>.json and root JSON handshake. Returns per-surface pass/fail, grade A-F, findings and fix hints. GET or POST /api/discovery-audit, $0.01 USDC.",
+      "tags": ["x402", "discovery", "audit", "agent-discovery"]
+    },
+    {
+      "id": "server-card",
+      "name": "MCP server-card + A2A agent-card generator",
+      "description": "Generate ready-to-serve /.well-known/mcp/server-card.json and /.well-known/agent-card.json JSON documents from url, name and optional tools. GET or POST /api/server-card, $0.005 USDC.",
+      "tags": ["x402", "mcp", "a2a", "agent-card"]
+    },
+    {
+      "id": "x402-scan",
+      "name": "x402 endpoint scan",
+      "description": "Probe any public x402 endpoint and grade its 402 (defects, accepts, payee/network/asset check). GET or POST /api/x402-scan, $0.01 USDC.",
+      "tags": ["x402", "402", "grading"]
+    },
+    {
+      "id": "address-check",
+      "name": "EVM address hygiene check",
+      "description": "EIP-55 checksum, known-token label and address-poisoning lookalike detection for one or more EVM addresses. $0.001 USDC.",
+      "tags": ["evm", "security", "address-poisoning"]
+    },
+    {
+      "id": "receipt-check",
+      "name": "Base transaction receipt verification",
+      "description": "Verify a Base tx receipt and decode its USDC transfers (x402 settlement check). $0.001 USDC.",
+      "tags": ["base", "usdc", "receipts", "x402"]
+    },
+    {
+      "id": "usdc-balance",
+      "name": "Base USDC balance",
+      "description": "USDC balance on Base for an address via read-only RPC. $0.001 USDC.",
+      "tags": ["base", "usdc"]
+    },
+    {
+      "id": "gas-price",
+      "name": "Base gas price",
+      "description": "Current Base gas price, base fee and priority fee in gwei, plus block height. $0.001 USDC.",
+      "tags": ["base", "gas"]
+    },
+    {
+      "id": "allowance-check",
+      "name": "ERC-20 allowance check",
+      "description": "ERC-20 approval scan for owner + spender (token defaults to USDC on Base). $0.001 USDC.",
+      "tags": ["evm", "erc20", "allowance"]
+    },
+    {
+      "id": "ping",
+      "name": "Liveness probe",
+      "description": "Current Base block height, round-trip latency, catalog URL. $0.001 USDC.",
+      "tags": ["base", "health"]
+    },
+    {
+      "id": "membership",
+      "name": "RAEN NFT membership",
+      "description": "Free check of whether an address holds RAEN (Royal Ruby) NFTs on Base.",
+      "tags": ["raen", "nft", "membership"]
+    }
+  ],
+  "payment": {
+    "protocol": "x402",
+    "network": "eip155:8453",
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+    "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+  },
+  "discovery": {
+    "x402_manifest": "https://raen-tool-worker.fly.dev/.well-known/x402.json",
+    "openapi": "https://raen-tool-worker.fly.dev/openapi.json",
+    "llms_txt": "https://raen-tool-worker.fly.dev/llms.txt",
+    "pricing_md": "https://raen-tool-worker.fly.dev/pricing.md",
+    "sample": "https://raen-tool-worker.fly.dev/sample",
+    "mcp_server_card": "https://raen-tool-worker.fly.dev/.well-known/mcp/server-card.json",
+    "agent_card": "https://raen-tool-worker.fly.dev/.well-known/agent-card.json"
+  }
+}

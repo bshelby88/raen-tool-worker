@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>x402 Correctness Index - endpoints with defects</title>
+    <link>https://shipgate402.fly.dev/correctness-index.md</link>
+    <description>Unpaid probe of live x402 402 challenges on Base-USDC vs the advertised Bazaar offer. 270 endpoints: {"A":222,"C":31,"F":17}.</description>
+    <lastBuildDate>Wed, 30 Dec 2026 23:35:40 GMT</lastBuildDate>
+    <item>
+      <title>Grade C - x402.clashofcoins.com/shop/x402/buy</title>
+      <link>https://x402.clashofcoins.com/shop/x402/buy</link>
+      <guid isPermaLink="false">https://x402.clashofcoins.com/shop/x402/buy#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 626 ms - PRICE_DRIFT</description>
+    </item>
+    <item>
+      <title>Grade F - kari.mayim-mayim.com/api/bazaar/omikuji</title>
+      <link>https://kari.mayim-mayim.com/api/bazaar/omikuji</link>
+      <guid isPermaLink="false">https://kari.mayim-mayim.com/api/bazaar/omikuji#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 200 in 472 ms - DEAD</description>
+    </item>
+    <item>
+      <title>Grade C - skycast.clawca.sh/weather</title>
+      <link>https://skycast.clawca.sh/weather</link>
+      <guid isPermaLink="false">https://skycast.clawca.sh/weather#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 346 ms - PAYEE_MISMATCH</description>
+    </item>
+    <item>
+      <title>Grade C - cheaptokens.ai/api/buy</title>
+      <link>https://cheaptokens.ai/api/buy</link>
+      <guid isPermaLink="false">https://cheaptokens.ai/api/buy#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 459 ms - PRICE_DRIFT</description>
+    </item>
+    <item>
+      <title>Grade C - api.gondola-ai.com/v1/images/generations</title>
+      <link>https://api.gondola-ai.com/v1/images/generations</link>
+      <guid isPermaLink="false">https://api.gondola-ai.com/v1/images/generations#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 2494 ms - PRICE_DRIFT</description>
+    </item>
+    <item>
+      <title>Grade F - base-gas-x402-production.up.railway.app/gas</title>
+      <link>https://base-gas-x402-production.up.railway.app/gas</link>
+      <guid isPermaLink="false">https://base-gas-x402-production.up.railway.app/gas#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 404 in 380 ms - DEAD</description>
+    </item>
+    <item>
+      <title>Grade F - apix402data.com/api/crypto/news</title>
+      <link>https://apix402data.com/api/crypto/news</link>
+      <guid isPermaLink="false">https://apix402data.com/api/crypto/news#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 410 in 87 ms - DEAD</description>
+    </item>
+    <item>
+      <title>Grade F - enrichmatch.dev/api/v1/enrich/person</title>
+      <link>https://enrichmatch.dev/api/v1/enrich/person</link>
+      <guid isPermaLink="false">https://enrichmatch.dev/api/v1/enrich/person#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 200 in 203 ms - DEAD</description>
+    </item>
+    <item>
+      <title>Grade C - x402-seller-pmlm.onrender.com/price</title>
+      <link>https://x402-seller-pmlm.onrender.com/price</link>
+      <guid isPermaLink="false">https://x402-seller-pmlm.onrender.com/price#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 410 ms - PRICE_DRIFT</description>
+    </item>
+    <item>
+      <title>Grade F - weather.agentic-jp.com/areas</title>
+      <link>https://weather.agentic-jp.com/areas</link>
+      <guid isPermaLink="false">https://weather.agentic-jp.com/areas#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 502 in 513 ms - DEAD</description>
+    </item>
+    <item>
+      <title>Grade C - api.aurenic.org/treasury/debt</title>
+      <link>https://api.aurenic.org/treasury/debt</link>
+      <guid isPermaLink="false">https://api.aurenic.org/treasury/debt#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 511 ms - PAYEE_MISMATCH</description>
+    </item>
+    <item>
+      <title>Grade C - api.koinelix.com/v1/images/generations</title>
+      <link>https://api.koinelix.com/v1/images/generations</link>
+      <guid isPermaLink="false">https://api.koinelix.com/v1/images/generations#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 242 ms - PRICE_DRIFT</description>
+    </item>
+    <item>
+      <title>Grade C - api.agentweather.io/v1/pulse/storm</title>
+      <link>https://api.agentweather.io/v1/pulse/storm</link>
+      <guid isPermaLink="false">https://api.agentweather.io/v1/pulse/storm#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 7948 ms - PRICE_DRIFT, SLOW</description>
+    </item>
+    <item>
+      <title>Grade C - www.x402financialdata.com/crypto-prices</title>
+      <link>https://www.x402financialdata.com/crypto-prices</link>
+      <guid isPermaLink="false">https://www.x402financialdata.com/crypto-prices#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 228 ms - PRICE_DRIFT</description>
+    </item>
+    <item>
+      <title>Grade F - api.x402passport.xyz/v1/x402/passport/:wallet</title>
+      <link>https://api.x402passport.xyz/v1/x402/passport/:wallet</link>
+      <guid isPermaLink="false">https://api.x402passport.xyz/v1/x402/passport/:wallet#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 400 in 897 ms - DEAD</description>
+    </item>
+    <item>
+      <title>Grade F - api.metalend.tech/v1/services</title>
+      <link>https://api.metalend.tech/v1/services</link>
+      <guid isPermaLink="false">https://api.metalend.tech/v1/services#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP ERR in 109 ms - DEAD</description>
+    </item>
+    <item>
+      <title>Grade C - api.zkrobotics.fr/x402/weather/forecast</title>
+      <link>https://api.zkrobotics.fr/x402/weather/forecast</link>
+      <guid isPermaLink="false">https://api.zkrobotics.fr/x402/weather/forecast#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 445 ms - PRICE_DRIFT</description>
+    </item>
+    <item>
+      <title>Grade F - agent-toolbox.zafermemon87.workers.dev/v1/fx</title>
+      <link>https://agent-toolbox.zafermemon87.workers.dev/v1/fx</link>
+      <guid isPermaLink="false">https://agent-toolbox.zafermemon87.workers.dev/v1/fx#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 503 in 282 ms - DEAD</description>
+    </item>
+    <item>
+      <title>Grade F - tienda.textokit.store/api/crypto-prices</title>
+      <link>https://tienda.textokit.store/api/crypto-prices</link>
+      <guid isPermaLink="false">https://tienda.textokit.store/api/crypto-prices#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 530 in 96 ms - DEAD</description>
+    </item>
+    <item>
+      <title>Grade C - coord.taifoon.dev/v1/x402/class/inference.metered</title>
+      <link>https://coord.taifoon.dev/v1/x402/class/inference.metered</link>
+      <guid isPermaLink="false">https://coord.taifoon.dev/v1/x402/class/inference.metered#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 2898 ms - PRICE_DRIFT</description>
+    </item>
+    <item>
+      <title>Grade C - kronossignals.com/api/v1/funding-extremes</title>
+      <link>https://kronossignals.com/api/v1/funding-extremes</link>
+      <guid isPermaLink="false">https://kronossignals.com/api/v1/funding-extremes#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 188 ms - PRICE_DRIFT</description>
+    </item>
+    <item>
+      <title>Grade F - www.cultos.dev/services/hash-integrity</title>
+      <link>https://www.cultos.dev/services/hash-integrity</link>
+      <guid isPermaLink="false">https://www.cultos.dev/services/hash-integrity#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 404 in 769 ms - DEAD</description>
+    </item>
+    <item>
+      <title>Grade F - x402.agentutility.ai/ip-asn</title>
+      <link>https://x402.agentutility.ai/ip-asn</link>
+      <guid isPermaLink="false">https://x402.agentutility.ai/ip-asn#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 200 in 775 ms - DEAD</description>
+    </item>
+    <item>
+      <title>Grade F - md.fastdb.in/pulse/odds</title>
+      <link>https://md.fastdb.in/pulse/odds</link>
+      <guid isPermaLink="false">https://md.fastdb.in/pulse/odds#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 200 in 439 ms - DEAD</description>
+    </item>
+    <item>
+      <title>Grade C - ai-data-marketplace-1042299154756.us-central1.run.app/api/v1</title>
+      <link>https://ai-data-marketplace-1042299154756.us-central1.run.app/api/v1/ens_resolve</link>
+      <guid isPermaLink="false">https://ai-data-marketplace-1042299154756.us-central1.run.app/api/v1/ens_resolve#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 90 ms - PAYEE_MISMATCH</description>
+    </item>
+    <item>
+      <title>Grade C - api.videodataapi.com/v1/youtube/video</title>
+      <link>https://api.videodataapi.com/v1/youtube/video</link>
+      <guid isPermaLink="false">https://api.videodataapi.com/v1/youtube/video#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 172 ms - PRICE_DRIFT</description>
+    </item>
+    <item>
+      <title>Grade C - currency-api-production-4a8d.up.railway.app/crypto/price</title>
+      <link>https://currency-api-production-4a8d.up.railway.app/crypto/price</link>
+      <guid isPermaLink="false">https://currency-api-production-4a8d.up.railway.app/crypto/price#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 337 ms - PRICE_DRIFT</description>
+    </item>
+    <item>
+      <title>Grade C - api.shortvidapi.com/v1/users/profile</title>
+      <link>https://api.shortvidapi.com/v1/users/profile</link>
+      <guid isPermaLink="false">https://api.shortvidapi.com/v1/users/profile#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 198 ms - PRICE_DRIFT</description>
+    </item>
+    <item>
+      <title>Grade F - api.cheapxapi.com/twitter/user/info</title>
+      <link>https://api.cheapxapi.com/twitter/user/info</link>
+      <guid isPermaLink="false">https://api.cheapxapi.com/twitter/user/info#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 410 in 192 ms - DEAD</description>
+    </item>
+    <item>
+      <title>Grade F - api.botx402.io/base-address-balance</title>
+      <link>https://api.botx402.io/base-address-balance</link>
+      <guid isPermaLink="false">https://api.botx402.io/base-address-balance#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 404 in 385 ms - DEAD</description>
+    </item>
+    <item>
+      <title>Grade C - opendata402.com/v1/inflation/eu</title>
+      <link>https://opendata402.com/v1/inflation/eu</link>
+      <guid isPermaLink="false">https://opendata402.com/v1/inflation/eu#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 241 ms - PRICE_DRIFT</description>
+    </item>
+    <item>
+      <title>Grade F - yields.genexxis.com/rate</title>
+      <link>https://yields.genexxis.com/rate</link>
+      <guid isPermaLink="false">https://yields.genexxis.com/rate#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP ERR in 46 ms - DEAD</description>
+    </item>
+    <item>
+      <title>Grade F - x402.deepsense.stream/api/v1/market/gas</title>
+      <link>https://x402.deepsense.stream/api/v1/market/gas</link>
+      <guid isPermaLink="false">https://x402.deepsense.stream/api/v1/market/gas#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 530 in 92 ms - DEAD</description>
+    </item>
+    <item>
+      <title>Grade C - api.marketintelligenceapi.com/api/v1/markets/funding-rates</title>
+      <link>https://api.marketintelligenceapi.com/api/v1/markets/funding-rates</link>
+      <guid isPermaLink="false">https://api.marketintelligenceapi.com/api/v1/markets/funding-rates#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 505 ms - PRICE_DRIFT</description>
+    </item>
+    <item>
+      <title>Grade F - api.getanyapi.com/v1/run/tiktok.search_keyword</title>
+      <link>https://api.getanyapi.com/v1/run/tiktok.search_keyword</link>
+      <guid isPermaLink="false">https://api.getanyapi.com/v1/run/tiktok.search_keyword#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 401 in 99 ms - DEAD</description>
+    </item>
+    <item>
+      <title>Grade C - agensi.opendata.best/s/sportsbet-com-au/v1/racing</title>
+      <link>https://agensi.opendata.best/s/sportsbet-com-au/v1/racing</link>
+      <guid isPermaLink="false">https://agensi.opendata.best/s/sportsbet-com-au/v1/racing#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 451 ms - PRICE_DRIFT</description>
+    </item>
+    <item>
+      <title>Grade C - agent.chiemgaufilms.com/api/v1/us-market-size</title>
+      <link>https://agent.chiemgaufilms.com/api/v1/us-market-size</link>
+      <guid isPermaLink="false">https://agent.chiemgaufilms.com/api/v1/us-market-size#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 1207 ms - PAYEE_MISMATCH</description>
+    </item>
+    <item>
+      <title>Grade C - aipaygen.com/v1/translate</title>
+      <link>https://aipaygen.com/v1/translate</link>
+      <guid isPermaLink="false">https://aipaygen.com/v1/translate#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 105 ms - PRICE_DRIFT</description>
+    </item>
+    <item>
+      <title>Grade C - api.vextorium.com/v1/spain-geocode</title>
+      <link>https://api.vextorium.com/v1/spain-geocode</link>
+      <guid isPermaLink="false">https://api.vextorium.com/v1/spain-geocode#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 953 ms - PAYEE_MISMATCH</description>
+    </item>
+    <item>
+      <title>Grade C - ask.singitai.app/v1/models/abliteration-abliterated-model-la</title>
+      <link>https://ask.singitai.app/v1/models/abliteration-abliterated-model-large-v2/chat</link>
+      <guid isPermaLink="false">https://ask.singitai.app/v1/models/abliteration-abliterated-model-large-v2/chat#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 1407 ms - PRICE_DRIFT</description>
+    </item>
+    <item>
+      <title>Grade C - www.gero.uz/api/x402/verify_loan_payment</title>
+      <link>https://www.gero.uz/api/x402/verify_loan_payment</link>
+      <guid isPermaLink="false">https://www.gero.uz/api/x402/verify_loan_payment#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 625 ms - PRICE_DRIFT</description>
+    </item>
+    <item>
+      <title>Grade C - ledgerproofhq.io/api/lain/live/solana-token-check</title>
+      <link>https://ledgerproofhq.io/api/lain/live/solana-token-check</link>
+      <guid isPermaLink="false">https://ledgerproofhq.io/api/lain/live/solana-token-check#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 1276 ms - PRICE_DRIFT</description>
+    </item>
+    <item>
+      <title>Grade C - list-smith-production.up.railway.app/v1/fix</title>
+      <link>https://list-smith-production.up.railway.app/v1/fix</link>
+      <guid isPermaLink="false">https://list-smith-production.up.railway.app/v1/fix#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 465 ms - PAYEE_MISMATCH</description>
+    </item>
+    <item>
+      <title>Grade C - api.gadgethumans.com/analyze-url</title>
+      <link>https://api.gadgethumans.com/analyze-url</link>
+      <guid isPermaLink="false">https://api.gadgethumans.com/analyze-url#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 165 ms - PRICE_DRIFT</description>
+    </item>
+    <item>
+      <title>Grade C - beggar-bot-demand.beggarbot.workers.dev/v1/x402check</title>
+      <link>https://beggar-bot-demand.beggarbot.workers.dev/v1/x402check</link>
+      <guid isPermaLink="false">https://beggar-bot-demand.beggarbot.workers.dev/v1/x402check#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 261 ms - PRICE_DRIFT</description>
+    </item>
+    <item>
+      <title>Grade C - invinoveritas.dev/markets/act</title>
+      <link>https://invinoveritas.dev/markets/act</link>
+      <guid isPermaLink="false">https://invinoveritas.dev/markets/act#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 401 ms - PRICE_DRIFT</description>
+    </item>
+    <item>
+      <title>Grade C - www.octio.xyz/v1/markets/rsi</title>
+      <link>https://www.octio.xyz/v1/markets/rsi</link>
+      <guid isPermaLink="false">https://www.octio.xyz/v1/markets/rsi#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 540 ms - PRICE_DRIFT</description>
+    </item>
+    <item>
+      <title>Grade C - radarbg.com/x402/domain-intel</title>
+      <link>https://radarbg.com/x402/domain-intel</link>
+      <guid isPermaLink="false">https://radarbg.com/x402/domain-intel#2026-12-30T23:35:40.968Z</guid>
+      <description>HTTP 402 in 923 ms - PRICE_DRIFT</description>
+    </item>
+  </channel>
+</rss>

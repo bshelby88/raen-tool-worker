@@ -1,0 +1,46 @@
+{
+  "name": "RAEN Receipt Verifier",
+  "description": "Verify any Base transaction receipt and decode its USDC transfers: is it a real x402 settlement, who paid whom, how much. Answers the buyer's question 'did my payment actually settle?'",
+  "endpoint": "https://raen-tool-worker.fly.dev/api/receipt-check",
+  "creatorAddress": "0xfbc0eb7811d477e55261d956df39f0046e192240",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "tx": {
+        "type": "string",
+        "description": "Base transaction hash (0x + 64 hex chars)"
+      }
+    },
+    "required": ["tx"]
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "found": { "type": "boolean" },
+      "status": { "type": "string" },
+      "block": { "type": "number" },
+      "is_x402_settlement": { "type": "boolean" },
+      "usdc_transfers": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "token": { "type": "string" },
+            "from": { "type": "string" },
+            "to": { "type": "string" },
+            "amount": { "type": "string" },
+            "amount_atomic": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  "pricing": [
+    {
+      "amount": "1000",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bda02913",
+      "recipient": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "protocol": "x402"
+    }
+  ]
+}

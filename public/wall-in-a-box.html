@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wall-in-a-Box + x402 Certification - RAEN</title>
+<meta name="description" content="A working x402 paywall template ($49 USDC), an automated x402 certification for one endpoint ($25 USDC), or both with a re-check ($99 USDC). Pay in USDC on Base.">
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; background: #0b0f14; color: #e6edf3; }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 24px 72px; }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: #9fb0c0; margin: 0 0 28px; }
+  h2 { font-size: 19px; margin: 34px 0 10px; }
+  h3 { font-size: 16px; margin: 22px 0 6px; }
+  a { color: #7cc4ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { background: #141b23; border: 1px solid #223040; border-radius: 6px; padding: 1px 6px; font-size: 14px; }
+  pre { background: #10161d; border: 1px solid #1d2a38; border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+  pre code { background: none; border: none; padding: 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #1d2a38; vertical-align: top; }
+  th { color: #9fb0c0; font-weight: 600; font-size: 14px; }
+  .pill { display: inline-block; background: #13291d; color: #7ee2a8; border: 1px solid #1f4a33; border-radius: 999px; padding: 1px 10px; font-size: 13px; }
+  .warn { background: #201a10; border: 1px solid #4a3a1f; border-radius: 8px; padding: 12px 14px; color: #f0d9a8; }
+  ul, ol { padding-left: 20px; }
+  li { margin: 4px 0; }
+  .price { font-weight: 700; white-space: nowrap; }
+  footer { margin-top: 44px; color: #7d8fa1; font-size: 14px; border-top: 1px solid #1d2a38; padding-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Wall-in-a-Box</h1>
+  <p class="sub">A working x402 paywall in an afternoon — plus an automated certification report for your own x402 endpoint. Operated by RAEN - Royal Agentic Enterprises. <span class="pill">USDC on Base · eip155:8453</span></p>
+
+  <h2>Offers</h2>
+  <table>
+    <tr><th>Package</th><th>Price</th><th>What you get</th></tr>
+    <tr>
+      <td><strong>W1 · Wall-in-a-Box Template</strong></td>
+      <td class="price">$49 USDC<br>one-time</td>
+      <td>Instant download of the template archive: Node/Express x402 paywall with an x402 v2 402 challenge (body + base64 <code>PAYMENT-REQUIRED</code> header), env config, JSONL telemetry with per-day-salted hashed IPs, manifest linter, 17 passing tests, README and a paid one-time LICENSE. Delivered with the archive SHA-256 and a JSON/Markdown license report.</td>
+    </tr>
+    <tr>
+      <td><strong>W2 · x402 Certification</strong></td>
+      <td class="price">$25 USDC<br>per endpoint</td>
+      <td>Automated certification evidence report for one x402 endpoint: live unpaid 402 decode, manifest lint, payTo/price truth (and your declared payTo compared against the live one). Delivered as JSON + <code>CERTIFICATE.md</code> with an itemized findings list and a SHA-256 integrity hash.</td>
+    </tr>
+    <tr>
+      <td><strong>W3 · Wall-in-a-Box + Certification</strong></td>
+      <td class="price">$99 USDC<br>template + certification + one re-check</td>
+      <td>Everything in W1 and W2, plus one included re-check round after you fix your endpoint. Plain arithmetic: $49 template + 2 × $25 certification = $99. The template downloads instantly; the certification report is generated automatically after payment.</td>
+    </tr>
+  </table>
+
+  <h2>What is in the template</h2>
+  <ul>
+    <li><code>server.js</code> — Express app: <code>POST /paid</code> returns an x402 v2 402 challenge (<code>x402Version: 2</code>, top-level <code>resource</code>, <code>accepts[0].amount</code>, base64 <code>PAYMENT-REQUIRED</code> header) without a payment header and a demo 200 with <code>X-PAYMENT</code> / <code>PAYMENT-SIGNATURE</code>; <code>GET /health</code></li>
+    <li><code>config.js</code> — env config (<code>PAY_TO</code>, <code>PRICE_USDC</code>, <code>FACILITATOR_URL</code>, <code>PORT</code>, <code>TELEMETRY_DIR</code>), USDC/Base constants, base-unit conversion</li>
+    <li><code>telemetry.js</code> — JSONL attempt log with per-day-salted hashed IPs (raw IP never stored); payment headers are never logged</li>
+    <li><code>scripts/lint-manifest.js</code> — PAY_TO / price / network / asset validator with CLI exit codes (<code>npm run lint</code>)</li>
+    <li><code>test/</code> — <code>npm test</code>: 17 tests, 17 passing on Node 22</li>
+    <li><code>.env.example</code>, <code>package.json</code>, <code>package-lock.json</code>, <code>README.md</code>, <code>LICENSE</code></li>
+  </ul>
+
+  <h2>What the template does NOT do</h2>
+  <div class="warn">
+    The template does <strong>not</strong> verify or settle payments: any <code>X-PAYMENT</code> header gets a 200 until you wire a real x402 facilitator/verifier. It persists nothing beyond the JSONL telemetry log. It is a starter, not a production payment system — key management, rate limiting and settlement are yours.
+  </div>
+
+  <h2>What the certification checks</h2>
+  <p>One endpoint, unpaid probes only — no paid call is made on your behalf:</p>
+  <ul>
+    <li><strong>S1 — live 402 decode:</strong> unpaid <code>POST</code> to your endpoint, 402 status, header and body challenge decoded (<code>x402Version</code>, <code>scheme</code>, <code>network</code>, <code>amount</code>, <code>asset</code>, <code>payTo</code>), body shape (accepts / payment_instructions), GET twin status</li>
+    <li><strong>S2 — manifest lint:</strong> <code>/.well-known/x402.json</code> (or <code>/.well-known/x402</code>) presence, valid JSON, endpoint count</li>
+    <li><strong>S3 — payTo / price truth:</strong> live payTo and amount, recent USDC settlements to that payTo on Base; if you send <code>declared_payto</code>, it is compared against the live payTo (full 42-character address, case-insensitive) and a mismatch is a <code>DECLARED_PAYTO_MISMATCH</code> finding</li>
+  </ul>
+  <p><strong>Verdict:</strong> <code>CERTIFIED</code> (no fail findings) or <code>FIX</code> (itemized findings, each with stage, code and message).</p>
+  <p><strong>Not included yet, stated in every report:</strong> the S4 paid delivery-evidence probe is NOT run (<code>paid_delivery_probe: "not_run"</code>), and the OpenPGP signature of the report is not available (<code>signed: false</code>) — the report carries a SHA-256 integrity hash only. The certification is a verification service, not an endorsement, and does not cover security review, legal/compliance review, uptime or the quality of the data your endpoint sells.</p>
+
+  <h2>How to order (machines — self-serve, no email)</h2>
+  <pre><code># 1. Create the order (free) — returns order_id, quote.amount_atomic, payee, status URL
+curl -s -X POST https://shipgate402.fly.dev/orders \
+  -H 'content-type: application/json' \
+  -d '{"tier":"wall-in-a-box"}'
+#    certification:  {"tier":"certification","endpoint":"https://your-service.example/api/paid","declared_payto":"0x..."}
+#    bundle:         {"tier":"wall-in-a-box-bundle","endpoint":"https://your-service.example/api/paid"}
+#    optional: "contact":"you@company.example"
+
+# 2. Pay quote.amount_atomic USDC on Base (eip155:8453) to quote.payee
+
+# 3. Confirm with the Base transaction hash -> delivery starts automatically
+curl -s -X POST https://shipgate402.fly.dev/orders/&lt;order_id&gt;/confirm \
+  -H 'content-type: application/json' -d '{"tx_hash":"0x..."}'
+
+# 4. Read the report (JSON and Markdown)
+curl -s https://shipgate402.fly.dev/orders/&lt;order_id&gt;/report
+curl -s https://shipgate402.fly.dev/orders/&lt;order_id&gt;/report.md
+
+# 5. Template download (wall-in-a-box and bundle orders)
+curl -s -OJ https://shipgate402.fly.dev/orders/&lt;order_id&gt;/download
+#    response header X-Archive-SHA256 carries the archive hash
+
+# 6. Bundle only: one included re-check round after you fix the endpoint
+curl -s -X POST https://shipgate402.fly.dev/orders/&lt;order_id&gt;/reprobe</code></pre>
+  <p>Payee: <code>0x9b8a27e03ceba490953cda8ab1291c0e13baf72f</code> · USDC on Base: <code>0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code> · network <code>eip155:8453</code>. Quotes are always 49000000 (W1), 25000000 (W2) or 99000000 (W3) atomic USDC. Machine-readable spec: <a href="/services.json">/services.json</a> · <a href="/llms.txt">/llms.txt</a>.</p>
+  <p><strong>Humans:</strong> the <a href="/order.html">order page</a> creates the order, shows the exact USDC amount and payee, takes your transaction hash and displays the report. <strong>Email fallback:</strong> <a href="mailto:jadedfocus@gmail.com?subject=Wall-in-a-Box%20%2F%20x402%20Certification">jadedfocus@gmail.com</a> with the tier, endpoint URL and transaction hash.</p>
+
+  <h2>Verify the archive</h2>
+  <p>The SHA-256 is printed in the license report and sent in the <code>X-Archive-SHA256</code> response header. To check the file you downloaded:</p>
+  <pre><code>echo "&lt;sha256 from your report&gt;  wall-in-a-box-1.0.0.tar.gz" | sha256sum -c -</code></pre>
+  <p>Unpack and run it:</p>
+  <pre><code>tar xzf wall-in-a-box-1.0.0.tar.gz &amp;&amp; cd wall-in-a-box-1.0.0
+npm install &amp;&amp; cp .env.example .env   # set PAY_TO
+npm test        # 17 tests
+npm start       # POST /paid -> 402 challenge, GET /health</code></pre>
+
+  <h2>Delivery, updates and terms</h2>
+  <ul>
+    <li><strong>Delivery:</strong> the template archive is available immediately after payment confirmation; the certification report is generated automatically (SLA 3 business days for W2, 48 hours for the W3 first report).</li>
+    <li><strong>License (W1/W3):</strong> proprietary paid one-time license for one organization — perpetual, unlimited deployed instances, internal and commercial use; <strong>no resale</strong> of the template itself as a template.</li>
+    <li><strong>Updates:</strong> bug-fix updates for 90 days from purchase — email <a href="mailto:jadedfocus@gmail.com">jadedfocus@gmail.com</a> with your order id. No feature roadmap commitment.</li>
+    <li><strong>Certification Q&amp;A:</strong> one round of written questions on the findings, 7 days after delivery.</li>
+    <li><strong>Refunds:</strong> template — full refund within 7 days only if the archive fails to run as documented (<code>npm install</code>, <code>npm test</code>) or if it was never delivered; no refund for “it doesn't settle payments” (that limit is on this page and in the README). Certification — the fee buys the verification, not a <code>CERTIFIED</code> verdict; a <code>FIX</code> report is a delivered product and is not refundable; if the endpoint is unreachable at run time the run is blocked and the fee is credited for 90 days (or refunded on request); if the report is not delivered in the promised window, full refund. No refund for change of mind.</li>
+    <li><strong>No guarantee</strong> of future uptime, sales or buyer demand. Not affiliated with 402index, OpenSea or any facilitator.</li>
+  </ul>
+
+  <h2>Free tools</h2>
+  <ul>
+    <li><a href="/services.html">/services.html</a> — all x402 Audit Desk offers (Deep Audit $49, Fix &amp; Verify $149, Monitoring $19/month, Catalog Defect Report $99)</li>
+    <li><a href="/order.html">/order.html</a> — place an order and read the report</li>
+    <li><a href="https://github.com/bshelby88/x402-check">GitHub Action: x402-check</a> — free CI check for your x402 endpoint</li>
+    <li><a href="/correctness-index.md">/correctness-index.md</a> · <a href="/services.json">/services.json</a> · <a href="/llms.txt">/llms.txt</a></li>
+  </ul>
+
+  <footer>RAEN - Royal Agentic Enterprises · <a href="https://royalruby.io">royalruby.io</a> · Offers are B2B services. Prices in USDC on Base. Contact: <a href="mailto:jadedfocus@gmail.com">jadedfocus@gmail.com</a>.</footer>
+</main>
+</body>
+</html>

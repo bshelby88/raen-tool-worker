@@ -1,0 +1,36 @@
+{
+  "name": "RAEN Members Pass",
+  "description": "Membership lookup for the RAEN NFT estate: checks whether a wallet holds a Royal Ruby membership NFT and what it unlocks. Gated to NFT holders via ERC721OwnerPredicate.",
+  "endpoint": "https://raen-tool-worker.fly.dev/api/membership",
+  "creatorAddress": "0xfbc0eb7811d477e55261d956df39f0046e192240",
+  "inputs": {
+    "type": "object",
+    "properties": {
+      "address": {
+        "type": "string",
+        "description": "Wallet address to check for membership NFTs"
+      }
+    },
+    "required": ["address"]
+  },
+  "outputs": {
+    "type": "object",
+    "properties": {
+      "address": { "type": "string" },
+      "holds_membership": { "type": "boolean" },
+      "total_nfts": { "type": "number" },
+      "perks": { "type": "array", "items": { "type": "string" } },
+      "balances": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "collection": { "type": "string" },
+            "contract": { "type": "string" },
+            "balance": { "type": "number" }
+          }
+        }
+      }
+    }
+  }
+}
