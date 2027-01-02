@@ -30,15 +30,25 @@
   <h1>RAEN Tool Worker</h1>
   <p class="sub">Pay-per-call micro tools for AI agents on Base - settled in USDC via x402. No signup, no API keys. Operated by RAEN - Royal Agentic Enterprises.</p>
 
+  <h2>Base USDC Safety Kit <span class="pill">$0.005 for 5 checks</span></h2>
+  <p>Five read-only x402 checks before and after an agent sends USDC on Base: <code>address-check</code> (poisoning lookalikes), <code>usdc-balance</code>, <code>gas-price</code>, <code>allowance-check</code>, <code>receipt-check</code> — $0.001 each. See <a href="/safety-kit.html">/safety-kit.html</a>, the machine-readable <a href="/safety-kit.json">/safety-kit.json</a>, or the agent skill <a href="/skills/base-usdc-safety-kit.md">/skills/base-usdc-safety-kit.md</a>.</p>
+
   <h2>Paid HTTP tools <span class="pill">USDC on Base · eip155:8453</span></h2>
   <table>
     <tr><th>Route</th><th>Price</th><th>What it does</th></tr>
     <tr><td><code>GET /api/ping</code></td><td>$0.001</td><td>Liveness probe: block, latency, timestamp.</td></tr>
     <tr><td><code>GET /api/address-check?address=0x...</code></td><td>$0.001</td><td>EVM address hygiene check. Add <code>&amp;compare=0xA,0xB</code> to test address-poisoning lookalikes.</td></tr>
-    <tr><td><code>GET /api/receipt-check?tx=0x...</code></td><td>$0.001</td><td>Decode and verify a Base settlement receipt.</td></tr>
+    <tr><td><code>GET /api/usdc-balance?address=0x...</code></td><td>$0.001</td><td>USDC balance on Base for an address (atomic + decimal + block).</td></tr>
+    <tr><td><code>GET /api/gas-price</code></td><td>$0.001</td><td>Base gas price, EIP-1559 base fee and priority fee in gwei.</td></tr>
+    <tr><td><code>GET /api/allowance-check?owner=0x...&amp;spender=0x...</code></td><td>$0.001</td><td>ERC-20 approval scan (token defaults to USDC on Base): allowance, unlimited flag.</td></tr>
+    <tr><td><code>GET /api/receipt-check?tx=0x...</code></td><td>$0.001</td><td>Decode and verify a Base settlement receipt (status, USDC transfers, x402 flag).</td></tr>
     <tr><td><code>GET /api/x402-scan?url=https://...</code></td><td>$0.01</td><td>Scan any x402 endpoint and grade its 402 response: validity, price drift, payee match, latency.</td></tr>
+    <tr><td><code>GET /api/discovery-audit?url=https://...</code></td><td>$0.01</td><td>Audit a seller origin for machine-discovery surfaces; grade A-F, findings and fix hints.</td></tr>
+    <tr><td><code>GET /api/server-card?url=...&amp;name=...</code></td><td>$0.005</td><td>Generate ready-to-serve MCP server-card and A2A agent-card JSON.</td></tr>
+    <tr><td><code>GET /api/discovery-fix-pack?url=...&amp;name=...</code></td><td>$0.049</td><td>Audit an origin and generate every missing discovery file plus a fix checklist.</td></tr>
+    <tr><td><code>GET /api/bazaar-check?url=https://...</code></td><td>$0.01</td><td>Check CDP Bazaar visibility: listings, live 402 match, search recall, grade A-F.</td></tr>
   </table>
-  <p>Every paid route answers <code>402 Payment Required</code> with standard x402 requirements. Payee: <code>0x9b8a27e03ceba490953cda8ab1291c0e13baf72f</code>. Pay with any x402 client (e.g. <code>npx @opensea/tool-sdk pay &lt;url&gt;</code> or <code>npx agentcash fetch &lt;url&gt;</code>).</p>
+  <p>Every paid route answers <code>402 Payment Required</code> with standard x402 requirements. Payee: <code>0x9b8a27e03ceba490953cda8ab1291c0e13baf72f</code>. Pay with any x402 client (e.g. <code>npx @opensea/tool-sdk pay &lt;url&gt;</code> or <code>npx agentcash fetch &lt;url&gt;</code>). Except for the GET-only <code>ping</code> and <code>gas-price</code>, every paid route also accepts POST with a JSON body; full specs are in <a href="/openapi.json">/openapi.json</a> and <a href="/llms.txt">/llms.txt</a>.</p>
 
   <h2>Free MCP endpoint</h2>
   <p><code>POST /api/mcp</code> - MCP over streamable HTTP (protocol 2025-06-18), no authentication. Tools: <code>list_offers</code>, <code>quote_price</code>, <code>onboarding</code>, <code>scan_x402_instructions</code>. Published in the official MCP registry as <code>io.royalruby/raen-tool-worker</code>.</p>
