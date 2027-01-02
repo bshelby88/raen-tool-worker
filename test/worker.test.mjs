@@ -783,3 +783,24 @@ test('x402 dependency guard: a legacy v1 X-PAYMENT envelope gets a 402 challenge
   assert.equal(challenge.accepts[0].payTo.toLowerCase(), '0x9b8a27e03ceba490953cda8ab1291c0e13baf72f');
   assert.equal(challenge.accepts[0].network, 'eip155:8453');
 });
+
+test('x402 dependency guard: a v2 PAYMENT-SIGNATURE without an accepted object gets a 402, never a 500', async () => {
+  // @agentcash/router findVerifiableRequirements -> matchesStableFields reads
+  // accepted.scheme without a guard. lib/router.mjs strips a malformed /
+  // accepted-less PAYMENT-SIGNATURE so the route answers its normal challenge.
+  const noAccepted = Buffer.from(JSON.stringify({
+    x402Version: 2,
+    scheme: 'exact',
+    network: 'eip155:8453',
+    payload: { signature: '0x' + '00'.repeat(65) },
+  })).toString('base64');
+  const garbage = 'not-base64-json';
+  for (const [label, value] of [['no accepted', noAccepted], ['garbage', garbage]]) {
+    const res = await router.fetch(new Request('http://localhost:3000/api/ping', { headers: { 'PAYMENT-SIGNATURE': value } }));
+    assert.equal(res.status, 402, `${label}: must be a 402 challenge, not a 500`);
+    const b64 = res.headers.get('payment-required');
+    assert.ok(b64, `${label}: PAYMENT-REQUIRED header present`);
+    const challenge = JSON.parse(Buffer.from(b64, 'base64').toString('utf8'));
+    assert.equal(challenge.accepts[0].payTo.toLowerCase(), '0x9b8a27e03ceba490953cda8ab1291c0e13baf72f');
+  }
+});
