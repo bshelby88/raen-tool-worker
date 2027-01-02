@@ -13,6 +13,14 @@
       "method": "GET",
       "type": "http",
       "x402Version": 2,
+      "description": "Check if the RAEN Tool Worker paid API is alive: current Base block height, round-trip latency, catalog URL.",
+      "tags": [
+        "x402 ping",
+        "liveness check",
+        "health check",
+        "x402",
+        "base"
+      ],
       "accepts": [
         {
           "scheme": "exact",
@@ -133,6 +141,14 @@
       "method": "GET",
       "type": "http",
       "x402Version": 2,
+      "description": "Check an EVM wallet address before sending USDC: EIP-55 checksum, known-token label, and address-poisoning lookalike detection against addresses you pass in compare=.",
+      "tags": [
+        "address poisoning",
+        "address check",
+        "checksum address",
+        "usdc",
+        "x402"
+      ],
       "accepts": [
         {
           "scheme": "exact",
@@ -308,6 +324,14 @@
       "method": "POST",
       "type": "http",
       "x402Version": 2,
+      "description": "Check an EVM wallet address before sending USDC (POST JSON body { address, compare? }): EIP-55 checksum, known-token label, address-poisoning lookalikes.",
+      "tags": [
+        "address poisoning",
+        "address check",
+        "checksum address",
+        "usdc",
+        "x402"
+      ],
       "accepts": [
         {
           "scheme": "exact",
@@ -494,6 +518,14 @@
       "method": "GET",
       "type": "http",
       "x402Version": 2,
+      "description": "Verify a Base transaction receipt (transaction hash): success or reverted status, block, decoded USDC transfers, and whether it is an x402 payment settlement.",
+      "tags": [
+        "transaction receipt",
+        "verify transaction",
+        "base receipt",
+        "usdc",
+        "x402"
+      ],
       "accepts": [
         {
           "scheme": "exact",
@@ -670,6 +702,14 @@
       "method": "POST",
       "type": "http",
       "x402Version": 2,
+      "description": "Verify a Base transaction receipt (POST JSON body { tx }): status, block, decoded USDC transfers, x402 payment settlement check.",
+      "tags": [
+        "transaction receipt",
+        "verify transaction",
+        "base receipt",
+        "usdc",
+        "x402"
+      ],
       "accepts": [
         {
           "scheme": "exact",
@@ -857,6 +897,14 @@
       "method": "GET",
       "type": "http",
       "x402Version": 2,
+      "description": "Use when an agent needs the USDC balance of an address on Base before paying or quoting: returns balance_atomic and balance_usdc, plus block height.",
+      "tags": [
+        "usdc balance",
+        "wallet balance",
+        "base",
+        "usdc",
+        "x402"
+      ],
       "accepts": [
         {
           "scheme": "exact",
@@ -1003,6 +1051,14 @@
       "method": "POST",
       "type": "http",
       "x402Version": 2,
+      "description": "Use when an agent needs the USDC balance of an address on Base (POST JSON body { address }): returns balance_atomic and balance_usdc, plus block height.",
+      "tags": [
+        "usdc balance",
+        "wallet balance",
+        "base",
+        "usdc",
+        "x402"
+      ],
       "accepts": [
         {
           "scheme": "exact",
@@ -1160,6 +1216,14 @@
       "method": "GET",
       "type": "http",
       "x402Version": 2,
+      "description": "Use when an agent needs the current Base gas price before sending a transaction: Base gas price, EIP-1559 base fee and suggested priority fee (gas fee) in gwei, plus block height.",
+      "tags": [
+        "base gas price",
+        "gas price",
+        "base fee",
+        "gwei",
+        "x402"
+      ],
       "accepts": [
         {
           "scheme": "exact",
@@ -1306,6 +1370,14 @@
       "method": "GET",
       "type": "http",
       "x402Version": 2,
+      "description": "Use before approving or revoking an ERC-20 approval: ERC-20 approval (allowance) scan for owner + spender (token defaults to USDC on Base), returning allowance_atomic, decimal allowance and an unlimited flag.",
+      "tags": [
+        "erc20 approval",
+        "allowance check",
+        "token approval",
+        "base",
+        "x402"
+      ],
       "accepts": [
         {
           "scheme": "exact",
@@ -1473,6 +1545,14 @@
       "method": "POST",
       "type": "http",
       "x402Version": 2,
+      "description": "Use before approving or revoking an ERC-20 approval (POST JSON body { owner, spender, token? }): ERC-20 approval (allowance) scan returning allowance_atomic, decimal allowance and an unlimited flag.",
+      "tags": [
+        "erc20 approval",
+        "allowance check",
+        "token approval",
+        "base",
+        "x402"
+      ],
       "accepts": [
         {
           "scheme": "exact",
@@ -1651,6 +1731,14 @@
       "method": "GET",
       "type": "http",
       "x402Version": 2,
+      "description": "Scan any public x402 endpoint: probe its 402 response, list defects, and grade it A-F (accepts, payee/network/asset check, latency).",
+      "tags": [
+        "x402 scan",
+        "x402 audit",
+        "endpoint scanner",
+        "x402",
+        "base"
+      ],
       "accepts": [
         {
           "scheme": "exact",
@@ -1837,6 +1925,14 @@
       "method": "POST",
       "type": "http",
       "x402Version": 2,
+      "description": "Scan any public x402 endpoint (POST JSON body { url }): probe its 402 response, list defects, grade it A-F.",
+      "tags": [
+        "x402 scan",
+        "x402 audit",
+        "endpoint scanner",
+        "x402",
+        "base"
+      ],
       "accepts": [
         {
           "scheme": "exact",
@@ -2034,6 +2130,14 @@
       "method": "GET",
       "type": "http",
       "x402Version": 2,
+      "description": "Audit a public seller origin for x402 machine-discovery surfaces (/.well-known/x402.json, /llms.txt, /pricing.md, /sample, /openapi.json, MCP server card, A2A agent card, ai-tool manifest, root JSON): per-surface pass/fail, grade A-F, findings + fix hints.",
+      "tags": [
+        "discovery audit",
+        "x402 audit",
+        "agent discovery",
+        "llms.txt",
+        "x402"
+      ],
       "accepts": [
         {
           "scheme": "exact",
@@ -2246,6 +2350,14 @@
       "method": "POST",
       "type": "http",
       "x402Version": 2,
+      "description": "Audit a public seller origin for x402 machine-discovery surfaces (POST JSON body { url, ai_tool_slug? }): per-surface pass/fail, grade A-F, findings + fix hints.",
+      "tags": [
+        "discovery audit",
+        "x402 audit",
+        "agent discovery",
+        "llms.txt",
+        "x402"
+      ],
       "accepts": [
         {
           "scheme": "exact",
@@ -2469,6 +2581,14 @@
       "method": "GET",
       "type": "http",
       "x402Version": 2,
+      "description": "Generate ready-to-serve /.well-known/mcp/server-card.json and /.well-known/agent-card.json JSON documents for an x402 seller origin from name + url + optional tools.",
+      "tags": [
+        "mcp server card",
+        "a2a agent card",
+        "agent discovery",
+        "mcp",
+        "x402"
+      ],
       "accepts": [
         {
           "scheme": "exact",
@@ -2688,6 +2808,14 @@
       "method": "POST",
       "type": "http",
       "x402Version": 2,
+      "description": "Generate ready-to-serve MCP server-card and A2A agent-card JSON documents (POST JSON body { url, name, description?, tools?, version? }).",
+      "tags": [
+        "mcp server card",
+        "a2a agent card",
+        "agent discovery",
+        "mcp",
+        "x402"
+      ],
       "accepts": [
         {
           "scheme": "exact",
@@ -2918,6 +3046,14 @@
       "method": "GET",
       "type": "http",
       "x402Version": 2,
+      "description": "Audit a public seller origin for x402 discovery surfaces, then generate every missing discovery file (MCP server card, A2A agent card, pricing.md, llms.txt, sample.json) plus an ordered fix checklist.",
+      "tags": [
+        "discovery fix pack",
+        "x402 audit",
+        "agent discovery",
+        "llms.txt",
+        "x402"
+      ],
       "accepts": [
         {
           "scheme": "exact",
@@ -3174,6 +3310,14 @@
       "method": "POST",
       "type": "http",
       "x402Version": 2,
+      "description": "Audit a public seller origin and generate all missing discovery files (POST JSON body { url, name, description?, tools?, version?, ai_tool_slug? }).",
+      "tags": [
+        "discovery fix pack",
+        "x402 audit",
+        "agent discovery",
+        "llms.txt",
+        "x402"
+      ],
       "accepts": [
         {
           "scheme": "exact",
@@ -3441,6 +3585,14 @@
       "method": "GET",
       "type": "http",
       "x402Version": 2,
+      "description": "Check whether an x402 seller origin is listed in the CDP Bazaar catalog: resolves payTo from the manifest/live 402, lists Bazaar resources, probes each listing against its live 402 (amount/payTo), tests Bazaar search recall, and grades A-F with findings and fixes.",
+      "tags": [
+        "bazaar check",
+        "bazaar visibility",
+        "x402 discovery",
+        "cdp bazaar",
+        "x402"
+      ],
       "accepts": [
         {
           "scheme": "exact",
@@ -3519,6 +3671,7 @@
                     }
                   }
                 ],
+                "other_host_listings": [],
                 "search": [
                   {
                     "query": "x402 ping",
@@ -3651,6 +3804,16 @@
                           "additionalProperties": {}
                         }
                       },
+                      "other_host_listings": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {}
+                        }
+                      },
                       "search": {
                         "type": "array",
                         "items": {
@@ -3708,6 +3871,7 @@
                       "live_probe",
                       "catalog_total_reported",
                       "listings",
+                      "other_host_listings",
                       "search",
                       "grade",
                       "pass",
@@ -3738,6 +3902,14 @@
       "method": "POST",
       "type": "http",
       "x402Version": 2,
+      "description": "Check CDP Bazaar listing visibility for an x402 seller (POST JSON body { url, pay_to? }): Bazaar catalog listings, live 402 amount/payTo match, search recall, grade A-F, findings and fixes.",
+      "tags": [
+        "bazaar check",
+        "bazaar visibility",
+        "x402 discovery",
+        "cdp bazaar",
+        "x402"
+      ],
       "accepts": [
         {
           "scheme": "exact",
@@ -3817,6 +3989,7 @@
                     }
                   }
                 ],
+                "other_host_listings": [],
                 "search": [
                   {
                     "query": "x402 ping",
@@ -3959,6 +4132,16 @@
                           "additionalProperties": {}
                         }
                       },
+                      "other_host_listings": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {}
+                        }
+                      },
                       "search": {
                         "type": "array",
                         "items": {
@@ -4016,6 +4199,7 @@
                       "live_probe",
                       "catalog_total_reported",
                       "listings",
+                      "other_host_listings",
                       "search",
                       "grade",
                       "pass",
