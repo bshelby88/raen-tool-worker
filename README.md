@@ -22,7 +22,17 @@ Live: https://raen-tool-worker.fly.dev
 | `GET/POST /api/discovery-fix-pack` | x402 | $0.049 | audit an origin, then generate every missing discovery file (MCP server card, A2A agent card, pricing.md, llms.txt, sample.json) + ordered fix checklist |
 | `GET/POST /api/bazaar-check` | x402 | $0.01 | check CDP Bazaar visibility for an x402 seller origin: lists Bazaar catalog entries, probes each listing against its live 402 (amount/payTo match), tests Bazaar search recall, returns grade A-F, findings and fixes |
 | `GET /api/membership` | open | free | RAEN NFT membership check |
-| `GET /openapi.json`, `/llms.txt`, `/pricing.md`, `/sample`, `/.well-known/mcp/server-card.json`, `/.well-known/agent-card.json` | open | free | discovery documents |
+| `GET /openapi.json`, `/llms.txt`, `/pricing.md`, `/sample`, `/.well-known/mcp/server-card.json`, `/.well-known/agent-card.json`, `/.well-known/ai-tool/index.json` | open | free | discovery documents |
+
+## Base USDC Safety Kit
+
+Product surface bundling the five read-only Base USDC checks for agents ($0.001 each, $0.005 total):
+
+- Landing page: `/safety-kit.html`
+- Machine-readable kit definition: `/safety-kit.json` (every check, input, price, return fields, decision rule, live example response)
+- Agent skill (Markdown + YAML frontmatter): `/skills/base-usdc-safety-kit.md`
+- Checks: `address-check` (poisoning lookalikes) → `usdc-balance` → `gas-price` → `allowance-check` → `receipt-check`
+- Tests: `test/safety-kit.test.mjs` asserts the kit matches the live CATALOG routes/prices/output fields and that each route returns a canonical 402 at 1000 atomic USDC.
 
 ## OpenSea tool directory (ERC-8257)
 
@@ -63,7 +73,7 @@ address-check result.
 
 ```bash
 npm install
-npm test          # node --test, 8 tests
+npm test          # node --test (includes test/safety-kit.test.mjs)
 npm run dev       # http://localhost:3000
 ```
 

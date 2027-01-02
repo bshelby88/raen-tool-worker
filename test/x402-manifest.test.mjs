@@ -50,5 +50,12 @@ test('public/.well-known/x402.json covers every paid route with canonical payTo 
     assert.equal(acc.scheme, 'exact');
     assert.equal(acc.network, 'eip155:8453');
     assert.ok(Number(acc.amount) > 0, `${r.resource} amount > 0`);
+    // Agent402's seller crawler reads a manifest entry's description (and the
+    // router ranks on slug + name + description): every resource must carry
+    // the same description its live 402 publishes.
+    assert.ok(typeof r.description === 'string' && r.description.length > 0,
+      `${r.method} ${r.resource} carries a description`);
+    assert.ok(Array.isArray(r.tags) && r.tags.length > 0,
+      `${r.method} ${r.resource} carries tags`);
   }
 });
