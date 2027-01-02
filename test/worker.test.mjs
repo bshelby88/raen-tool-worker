@@ -804,3 +804,12 @@ test('x402 dependency guard: a v2 PAYMENT-SIGNATURE without an accepted object g
     assert.equal(challenge.accepts[0].payTo.toLowerCase(), '0x9b8a27e03ceba490953cda8ab1291c0e13baf72f');
   }
 });
+
+test('402 payment_instructions tell the buyer to retry with PAYMENT-SIGNATURE (v2), not only legacy x-payment', async () => {
+  const res = await call('/api/ping');
+  assert.equal(res.status, 402);
+  const body = await res.json();
+  assert.ok(body.payment_instructions, 'payment_instructions present');
+  assert.match(body.payment_instructions.step_2, /PAYMENT-SIGNATURE/, 'step_2 names the x402 v2 PAYMENT-SIGNATURE header');
+  assert.match(body.payment_instructions.step_2, /payTo|original request/, 'step_2 still describes the retry');
+});
