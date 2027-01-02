@@ -49,6 +49,12 @@
       "price_usd": 0.049
     },
     {
+      "name": "bazaar-check",
+      "endpoint": "https://raen-tool-worker.fly.dev/api/bazaar-check",
+      "methods": ["GET", "POST"],
+      "price_usd": 0.01
+    },
+    {
       "name": "receipt-check",
       "endpoint": "https://raen-tool-worker.fly.dev/api/receipt-check",
       "methods": ["GET", "POST"],

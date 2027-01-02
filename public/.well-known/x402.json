@@ -3428,6 +3428,611 @@
           }
         }
       }
+    },
+    {
+      "resource": "https://raen-tool-worker.fly.dev/api/bazaar-check",
+      "method": "GET",
+      "type": "http",
+      "x402Version": 2,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "GET",
+              "queryParams": {
+                "url": "https://seller.example"
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "ok": true,
+                "spec": "raen.bazaar-check/v1",
+                "url": "https://seller.example",
+                "origin": "https://seller.example",
+                "checked_at": "2027-01-01T16:00:00.000Z",
+                "pay_to": [
+                  "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f"
+                ],
+                "pay_to_source": [
+                  "manifest",
+                  "live_402"
+                ],
+                "manifest": {
+                  "url": "https://seller.example/.well-known/x402.json",
+                  "status": 200,
+                  "ok": true
+                },
+                "live_probe": {
+                  "url": "https://seller.example",
+                  "status": 402,
+                  "x402_version": 2,
+                  "amount_atomic": "1000",
+                  "amount_usdc": "0.001",
+                  "pay_to": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+                  "tags": [
+                    "x402 ping",
+                    "liveness check"
+                  ]
+                },
+                "catalog_total_reported": 2,
+                "listings": [
+                  {
+                    "resource": "https://seller.example/api/ping",
+                    "service_name": "Seller",
+                    "tags": [
+                      "x402 ping",
+                      "liveness check"
+                    ],
+                    "listing_amount_atomic": "1000",
+                    "listing_amount_usdc": "0.001",
+                    "l30_days_calls": 3,
+                    "l30_days_unique_payers": 2,
+                    "live": {
+                      "status": 402,
+                      "ok": true,
+                      "live_amount_atomic": "1000",
+                      "defect": null
+                    }
+                  }
+                ],
+                "search": [
+                  {
+                    "query": "x402 ping",
+                    "ok": true,
+                    "results": 20,
+                    "found": true,
+                    "rank": 4,
+                    "matched_resource": "https://seller.example/api/ping"
+                  }
+                ],
+                "grade": "A",
+                "pass": 5,
+                "total": 5,
+                "summary": "grade A: 5/5 checks passed (1 payTo, 1 Bazaar listings, 0 listing defects, 1/1 search queries found)",
+                "meaning": "listed and visible: payTo resolved, Bazaar listings answer live 402 challenges that match, and search finds at least one listing",
+                "next_step": "No action needed: listings match live 402 challenges and Bazaar search finds them.",
+                "findings": [],
+                "notes": [
+                  "This check is read-only: it never pays and never modifies your origin."
+                ]
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET",
+                      "HEAD",
+                      "DELETE"
+                    ]
+                  },
+                  "queryParams": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Public origin or endpoint URL of the x402 seller service, e.g. https://seller.example"
+                      },
+                      "pay_to": {
+                        "description": "Optional payTo address (0x + 40 hex) when the origin cannot be probed",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type",
+                  "method"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "ok": {
+                        "type": "boolean"
+                      },
+                      "spec": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "origin": {
+                        "type": "string"
+                      },
+                      "checked_at": {
+                        "type": "string"
+                      },
+                      "pay_to": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "pay_to_source": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "manifest": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {}
+                      },
+                      "live_probe": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {}
+                      },
+                      "catalog_total_reported": {
+                        "type": "number"
+                      },
+                      "listings": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {}
+                        }
+                      },
+                      "search": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {}
+                        }
+                      },
+                      "grade": {
+                        "type": "string"
+                      },
+                      "pass": {
+                        "type": "number"
+                      },
+                      "total": {
+                        "type": "number"
+                      },
+                      "summary": {
+                        "type": "string"
+                      },
+                      "meaning": {
+                        "type": "string"
+                      },
+                      "next_step": {
+                        "type": "string"
+                      },
+                      "findings": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {}
+                        }
+                      },
+                      "notes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "ok",
+                      "spec",
+                      "url",
+                      "origin",
+                      "checked_at",
+                      "pay_to",
+                      "pay_to_source",
+                      "manifest",
+                      "live_probe",
+                      "catalog_total_reported",
+                      "listings",
+                      "search",
+                      "grade",
+                      "pass",
+                      "total",
+                      "summary",
+                      "meaning",
+                      "next_step",
+                      "findings",
+                      "notes"
+                    ],
+                    "additionalProperties": {}
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "resource": "https://raen-tool-worker.fly.dev/api/bazaar-check",
+      "method": "POST",
+      "type": "http",
+      "x402Version": 2,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2",
+            "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+          }
+        }
+      ],
+      "extensions": {
+        "bazaar": {
+          "info": {
+            "input": {
+              "type": "http",
+              "method": "POST",
+              "bodyType": "json",
+              "body": {
+                "url": "https://seller.example"
+              }
+            },
+            "output": {
+              "type": "json",
+              "example": {
+                "ok": true,
+                "spec": "raen.bazaar-check/v1",
+                "url": "https://seller.example",
+                "origin": "https://seller.example",
+                "checked_at": "2027-01-01T16:00:00.000Z",
+                "pay_to": [
+                  "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f"
+                ],
+                "pay_to_source": [
+                  "manifest",
+                  "live_402"
+                ],
+                "manifest": {
+                  "url": "https://seller.example/.well-known/x402.json",
+                  "status": 200,
+                  "ok": true
+                },
+                "live_probe": {
+                  "url": "https://seller.example",
+                  "status": 402,
+                  "x402_version": 2,
+                  "amount_atomic": "1000",
+                  "amount_usdc": "0.001",
+                  "pay_to": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+                  "tags": [
+                    "x402 ping",
+                    "liveness check"
+                  ]
+                },
+                "catalog_total_reported": 2,
+                "listings": [
+                  {
+                    "resource": "https://seller.example/api/ping",
+                    "service_name": "Seller",
+                    "tags": [
+                      "x402 ping",
+                      "liveness check"
+                    ],
+                    "listing_amount_atomic": "1000",
+                    "listing_amount_usdc": "0.001",
+                    "l30_days_calls": 3,
+                    "l30_days_unique_payers": 2,
+                    "live": {
+                      "status": 402,
+                      "ok": true,
+                      "live_amount_atomic": "1000",
+                      "defect": null
+                    }
+                  }
+                ],
+                "search": [
+                  {
+                    "query": "x402 ping",
+                    "ok": true,
+                    "results": 20,
+                    "found": true,
+                    "rank": 4,
+                    "matched_resource": "https://seller.example/api/ping"
+                  }
+                ],
+                "grade": "A",
+                "pass": 5,
+                "total": 5,
+                "summary": "grade A: 5/5 checks passed (1 payTo, 1 Bazaar listings, 0 listing defects, 1/1 search queries found)",
+                "meaning": "listed and visible: payTo resolved, Bazaar listings answer live 402 challenges that match, and search finds at least one listing",
+                "next_step": "No action needed: listings match live 402 challenges and Bazaar search finds them.",
+                "findings": [],
+                "notes": [
+                  "This check is read-only: it never pays and never modifies your origin."
+                ]
+              }
+            }
+          },
+          "schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "http"
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "POST",
+                      "PUT",
+                      "PATCH"
+                    ]
+                  },
+                  "bodyType": {
+                    "type": "string",
+                    "enum": [
+                      "json",
+                      "form-data",
+                      "text"
+                    ]
+                  },
+                  "body": {
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Public origin or endpoint URL of the x402 seller service, e.g. https://seller.example"
+                      },
+                      "pay_to": {
+                        "description": "Optional payTo address (0x + 40 hex) when the origin cannot be probed",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "type",
+                  "method",
+                  "bodyType",
+                  "body"
+                ],
+                "additionalProperties": false
+              },
+              "output": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "type": "object",
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "properties": {
+                      "ok": {
+                        "type": "boolean"
+                      },
+                      "spec": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "origin": {
+                        "type": "string"
+                      },
+                      "checked_at": {
+                        "type": "string"
+                      },
+                      "pay_to": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "pay_to_source": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "manifest": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {}
+                      },
+                      "live_probe": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": {}
+                      },
+                      "catalog_total_reported": {
+                        "type": "number"
+                      },
+                      "listings": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {}
+                        }
+                      },
+                      "search": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {}
+                        }
+                      },
+                      "grade": {
+                        "type": "string"
+                      },
+                      "pass": {
+                        "type": "number"
+                      },
+                      "total": {
+                        "type": "number"
+                      },
+                      "summary": {
+                        "type": "string"
+                      },
+                      "meaning": {
+                        "type": "string"
+                      },
+                      "next_step": {
+                        "type": "string"
+                      },
+                      "findings": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {}
+                        }
+                      },
+                      "notes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "ok",
+                      "spec",
+                      "url",
+                      "origin",
+                      "checked_at",
+                      "pay_to",
+                      "pay_to_source",
+                      "manifest",
+                      "live_probe",
+                      "catalog_total_reported",
+                      "listings",
+                      "search",
+                      "grade",
+                      "pass",
+                      "total",
+                      "summary",
+                      "meaning",
+                      "next_step",
+                      "findings",
+                      "notes"
+                    ],
+                    "additionalProperties": {}
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "input"
+            ]
+          }
+        }
+      }
     }
   ]
 }
