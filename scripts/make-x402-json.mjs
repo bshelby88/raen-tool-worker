@@ -48,15 +48,34 @@ for (const [method, path] of routes) {
   if (!pr) {
     try { pr = await r.json(); } catch { pr = {}; }
   }
+  // Carry the route description the live 402 already publishes: Agent402's
+  // seller crawler reads a manifest entry's `description` (fallback `summary`)
+  // and the router ranks on slug + name + description, so omitting it left all
+  // 30 tools with description:null in the index.
+  const description = typeof pr?.resource?.description === 'string' ? pr.resource.description.trim() : '';
+  const tags = Array.isArray(pr?.resource?.tags) ? pr.resource.tags.filter((t) => typeof t === 'string' && t.trim()) : [];
   resources.push({
     resource: pr?.resource?.url ?? BASE + path,
     method,
     type: 'http',
     x402Version: pr?.x402Version ?? 2,
+    ...(description ? { description } : {}),
+    ...(tags.length ? { tags } : {}),
     accepts: pr?.accepts ?? [],
     extensions: pr?.extensions ?? {},
   });
 }
 
-writeFileSync(OUT, JSON.stringify({ version: 2, resources }, null, 2));
-console.log(`wrote ${OUT}: ${resources.length} resources`);
+// ERC-8257 ai-tool manifests served from public/.well-known/ai-tool/.
+// Published here so discovery auditors find them without probing every slug
+// (lib/discovery.mjs reads ai_tool_manifests[] first).
+const aiToolManifests = [
+  'raen-tool-worker',
+  'raen-address-guard',
+  'raen-receipt-verifier',
+  'raen-x402-scanner',
+  'raen-members-pass',
+];
+
+writeFileSync(OUT, JSON.stringify({ version: 2, ai_tool_manifests: aiToolManifests, resources }, null, 2));
+console.log(`wrote ${OUT}: ${resources.length} resources, ${aiToolManifests.length} ai-tool manifests`);

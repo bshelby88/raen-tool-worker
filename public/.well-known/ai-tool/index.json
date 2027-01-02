@@ -1,0 +1,13 @@
+{
+  "service": "RAEN Tool Worker",
+  "origin": "https://raen-tool-worker.fly.dev",
+  "spec": "raen.ai-tool-index/v1",
+  "manifests": [
+    "raen-tool-worker",
+    "raen-address-guard",
+    "raen-receipt-verifier",
+    "raen-x402-scanner",
+    "raen-members-pass"
+  ],
+  "note": "ERC-8257 ai-tool manifests served at /.well-known/ai-tool/<slug>.json; the x402 manifest also lists these slugs in ai_tool_manifests[]."
+}

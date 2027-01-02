@@ -754,3 +754,62 @@ test('bazaar-check: zero listings on the origin host but listings on another hos
     globalThis.fetch = realFetch;
   }
 });
+
+test('x402 dependency guard: a legacy v1 X-PAYMENT envelope gets a 402 challenge, never a 500', async () => {
+  // @x402/core 2.17.0 findMatchingRequirements read paymentPayload.accepted.scheme for
+  // x402Version 1 without a guard -> TypeError -> HTTP 500 for every legacy v1 client.
+  // 2.30.0 guards `if (!paymentPayload.accepted) return undefined` -> honest 402 challenge.
+  const v1 = Buffer.from(JSON.stringify({
+    x402Version: 1,
+    scheme: 'exact',
+    network: 'base',
+    payload: {
+      signature: '0x' + '00'.repeat(65),
+      authorization: {
+        from: '0x9b8a27e03ceba490953cda8ab1291c0e13baf72f',
+        to: '0x9b8a27e03ceba490953cda8ab1291c0e13baf72f',
+        value: '1000',
+        validAfter: '0',
+        validBefore: '9999999999',
+        nonce: '0x' + '00'.repeat(32),
+      },
+    },
+  })).toString('base64');
+  const res = await router.fetch(new Request('http://localhost:3000/api/ping', { headers: { 'X-PAYMENT': v1 } }));
+  assert.equal(res.status, 402, 'legacy v1 X-PAYMENT must get a 402 challenge, not a 500');
+  const b64 = res.headers.get('payment-required');
+  assert.ok(b64, 'PAYMENT-REQUIRED header present on the v1 fallback challenge');
+  const challenge = JSON.parse(Buffer.from(b64, 'base64').toString('utf8'));
+  assert.equal(challenge.accepts[0].payTo.toLowerCase(), '0x9b8a27e03ceba490953cda8ab1291c0e13baf72f');
+  assert.equal(challenge.accepts[0].network, 'eip155:8453');
+});
+
+test('x402 dependency guard: a v2 PAYMENT-SIGNATURE without an accepted object gets a 402, never a 500', async () => {
+  // @agentcash/router findVerifiableRequirements -> matchesStableFields reads
+  // accepted.scheme without a guard. lib/router.mjs strips a malformed /
+  // accepted-less PAYMENT-SIGNATURE so the route answers its normal challenge.
+  const noAccepted = Buffer.from(JSON.stringify({
+    x402Version: 2,
+    scheme: 'exact',
+    network: 'eip155:8453',
+    payload: { signature: '0x' + '00'.repeat(65) },
+  })).toString('base64');
+  const garbage = 'not-base64-json';
+  for (const [label, value] of [['no accepted', noAccepted], ['garbage', garbage]]) {
+    const res = await router.fetch(new Request('http://localhost:3000/api/ping', { headers: { 'PAYMENT-SIGNATURE': value } }));
+    assert.equal(res.status, 402, `${label}: must be a 402 challenge, not a 500`);
+    const b64 = res.headers.get('payment-required');
+    assert.ok(b64, `${label}: PAYMENT-REQUIRED header present`);
+    const challenge = JSON.parse(Buffer.from(b64, 'base64').toString('utf8'));
+    assert.equal(challenge.accepts[0].payTo.toLowerCase(), '0x9b8a27e03ceba490953cda8ab1291c0e13baf72f');
+  }
+});
+
+test('402 payment_instructions tell the buyer to retry with PAYMENT-SIGNATURE (v2), not only legacy x-payment', async () => {
+  const res = await call('/api/ping');
+  assert.equal(res.status, 402);
+  const body = await res.json();
+  assert.ok(body.payment_instructions, 'payment_instructions present');
+  assert.match(body.payment_instructions.step_2, /PAYMENT-SIGNATURE/, 'step_2 names the x402 v2 PAYMENT-SIGNATURE header');
+  assert.match(body.payment_instructions.step_2, /payTo|original request/, 'step_2 still describes the retry');
+});
