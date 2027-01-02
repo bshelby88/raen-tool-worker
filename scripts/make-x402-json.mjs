@@ -58,5 +58,16 @@ for (const [method, path] of routes) {
   });
 }
 
-writeFileSync(OUT, JSON.stringify({ version: 2, resources }, null, 2));
-console.log(`wrote ${OUT}: ${resources.length} resources`);
+// ERC-8257 ai-tool manifests served from public/.well-known/ai-tool/.
+// Published here so discovery auditors find them without probing every slug
+// (lib/discovery.mjs reads ai_tool_manifests[] first).
+const aiToolManifests = [
+  'raen-tool-worker',
+  'raen-address-guard',
+  'raen-receipt-verifier',
+  'raen-x402-scanner',
+  'raen-members-pass',
+];
+
+writeFileSync(OUT, JSON.stringify({ version: 2, ai_tool_manifests: aiToolManifests, resources }, null, 2));
+console.log(`wrote ${OUT}: ${resources.length} resources, ${aiToolManifests.length} ai-tool manifests`);

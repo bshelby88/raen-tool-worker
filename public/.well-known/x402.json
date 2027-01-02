@@ -1,5 +1,12 @@
 {
   "version": 2,
+  "ai_tool_manifests": [
+    "raen-tool-worker",
+    "raen-address-guard",
+    "raen-receipt-verifier",
+    "raen-x402-scanner",
+    "raen-members-pass"
+  ],
   "resources": [
     {
       "resource": "https://raen-tool-worker.fly.dev/api/ping",

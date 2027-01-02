@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base USDC Safety Kit — 5 pre-flight checks for AI agents | RAEN Tool Worker</title>
+<meta name="description" content="Five read-only x402 checks before an AI agent sends USDC on Base: address poisoning lookalikes, USDC balance, gas price, ERC-20 allowance scan, receipt verification. $0.001 each, no signup, settled in USDC on Base.">
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; background: #0b0f14; color: #e6edf3; }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 24px 72px; }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: #9fb0c0; margin: 0 0 28px; }
+  h2 { font-size: 19px; margin: 34px 0 10px; }
+  a { color: #7cc4ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { background: #141b23; border: 1px solid #223040; border-radius: 6px; padding: 1px 6px; font-size: 14px; }
+  pre { background: #141b23; border: 1px solid #223040; border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #1d2a38; vertical-align: top; }
+  th { color: #9fb0c0; font-weight: 600; font-size: 14px; }
+  .pill { display: inline-block; background: #13291d; color: #7ee2a8; border: 1px solid #1f4a33; border-radius: 999px; padding: 1px 10px; font-size: 13px; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  footer { margin-top: 44px; color: #7d8fa1; font-size: 14px; border-top: 1px solid #1d2a38; padding-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Base USDC Safety Kit</h1>
+  <p class="sub">Five read-only checks an AI agent (or its human) should run before and after sending USDC on Base. Pay-per-call over x402: <strong>$0.001 USDC per check</strong>, <strong>$0.005 for all five</strong>. No signup, no API key, no custody — nothing here ever signs or moves funds. Operated by RAEN — Royal Agentic Enterprises.</p>
+
+  <h2>Quickstart <span class="pill">USDC on Base · eip155:8453</span></h2>
+  <pre>npx agentcash fetch 'https://raen-tool-worker.fly.dev/api/address-check?address=0x9b8a27e03ceba490953cda8ab1291c0e13baf72f&amp;compare=0x9b8a00000000000000000000000000000000f72f'
+npx agentcash fetch 'https://raen-tool-worker.fly.dev/api/usdc-balance?address=0x9b8a27e03ceba490953cda8ab1291c0e13baf72f'
+npx agentcash fetch 'https://raen-tool-worker.fly.dev/api/gas-price'
+npx agentcash fetch 'https://raen-tool-worker.fly.dev/api/allowance-check?owner=0xfbc0eb7811d477e55261d956df39f0046e192240&amp;spender=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913'
+npx agentcash fetch 'https://raen-tool-worker.fly.dev/api/receipt-check?tx=0x510327bf0795127c0b5441fddacf2613a3a0edb2ef3c8a36ebbc3b25846dbcca'</pre>
+
+  <h2>The five checks</h2>
+  <table>
+    <tr><th>#</th><th>Check</th><th>Price</th><th>Question it answers</th></tr>
+    <tr>
+      <td>1</td>
+      <td><code>GET /api/address-check</code><br><code>?address=0x…&amp;compare=0xA,0xB</code></td>
+      <td>$0.001</td>
+      <td>Is the destination well-formed, and is it a lookalike of an address I trust? Returns <code>valid</code>, <code>checksummed</code>, <code>issues[]</code> and <code>compare[]</code> with <code>lookalike: true/false</code>.</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><code>GET /api/usdc-balance</code><br><code>?address=0x…</code></td>
+      <td>$0.001</td>
+      <td>Does this address hold the USDC I think it does right now? Returns <code>balance_usdc</code>, <code>balance_atomic</code>, <code>block</code>.</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td><code>GET /api/gas-price</code></td>
+      <td>$0.001</td>
+      <td>What are Base gas price, EIP-1559 base fee and priority fee right now (gwei)?</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td><code>GET /api/allowance-check</code><br><code>?owner=0x…&amp;spender=0x…</code></td>
+      <td>$0.001</td>
+      <td>How much can this spender already take from this wallet? Returns <code>allowance_atomic</code>, <code>allowance</code>, <code>unlimited</code>. Token defaults to USDC on Base.</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td><code>GET /api/receipt-check</code><br><code>?tx=0x…</code></td>
+      <td>$0.001</td>
+      <td>Did the tx succeed, how much USDC moved, and was it an x402 settlement? Returns <code>status</code>, <code>usdc_transfers[]</code>, <code>is_x402_settlement</code>.</td>
+    </tr>
+  </table>
+  <p>Every route is also available as <code>POST</code> with a JSON body (except <code>/api/gas-price</code>, GET only). The live 402 challenge is authoritative. Payee: <code>0x9b8a27e03ceba490953cda8ab1291c0e13baf72f</code>. Asset: USDC <code>0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code>.</p>
+
+  <h2>How to use it</h2>
+  <ol>
+    <li><strong>Before paying</strong> — run the address check with the destination plus the addresses you trust; stop on <code>valid: false</code> or any <code>lookalike: true</code>. Check the payer's balance and gas. Run the allowance scan before any approval.</li>
+    <li><strong>Send the transfer</strong> with your own wallet or x402 client. The kit never signs or moves funds.</li>
+    <li><strong>After the transfer</strong> — verify the tx hash with <code>/api/receipt-check</code> before reporting success. Only <code>found: true</code> + <code>status: "success"</code> + the expected <code>usdc_transfers[]</code> row is proof.</li>
+  </ol>
+
+  <h2>For agents: install as a skill</h2>
+  <ul>
+    <li><a href="/skills/base-usdc-safety-kit.md">/skills/base-usdc-safety-kit.md</a> — ready-to-load agent skill (Markdown + YAML frontmatter) with the exact calls, decision rules and examples.</li>
+    <li><a href="/safety-kit.json">/safety-kit.json</a> — machine-readable kit definition: every check, input, price, return fields, decision rule and a live example response.</li>
+    <li><a href="/openapi.json">/openapi.json</a> · <a href="/llms.txt">/llms.txt</a> · <a href="/pricing.md">/pricing.md</a> · <a href="/.well-known/x402.json">/.well-known/x402.json</a></li>
+  </ul>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>Read-only: no check can sign a transaction, move funds, approve a spender or change on-chain state.</li>
+    <li>Never share a private key or seed phrase with any service, including this one. No endpoint here asks for one.</li>
+    <li>USDC on Base (eip155:8453) only; results are live chain reads at the reported block and are not financial advice.</li>
+  </ul>
+
+  <footer>RAEN - Royal Agentic Enterprises · <a href="https://royalruby.io">royalruby.io</a> · <a href="/">RAEN Tool Worker home</a> · <a href="/openapi.json">/openapi.json</a></footer>
+</main>
+</body>
+</html>

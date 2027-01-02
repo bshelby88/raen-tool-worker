@@ -1,0 +1,250 @@
+{
+  "spec": "raen.base-usdc-safety-kit/v1",
+  "name": "Base USDC Safety Kit",
+  "slug": "base-usdc-safety-kit",
+  "version": "1.0.0",
+  "updated": "2027-01-02",
+  "service": "RAEN Tool Worker",
+  "operator": "RAEN — Royal Agentic Enterprises",
+  "origin": "https://raen-tool-worker.fly.dev",
+  "landing_page": "https://raen-tool-worker.fly.dev/safety-kit.html",
+  "skill_md": "https://raen-tool-worker.fly.dev/skills/base-usdc-safety-kit.md",
+  "audience": "AI agents, agent frameworks and humans that send, approve or verify USDC on Base",
+  "description": "Five read-only pre-flight and post-flight checks for a Base USDC transfer, each a separate pay-per-call x402 tool at $0.001 USDC: recipient address hygiene + poisoning lookalikes, USDC balance, Base gas price, ERC-20 approval (allowance) scan, and transaction receipt verification. No signup, no API key, no custody: every check is read-only and never signs or moves funds.",
+  "protocol": "x402",
+  "x402Version": 2,
+  "network": "eip155:8453",
+  "asset": {
+    "symbol": "USDC",
+    "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "decimals": 6
+  },
+  "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+  "facilitator": "https://raen-facilitator.fly.dev/facilitator",
+  "pricing": {
+    "currency": "USDC",
+    "per_check_usd": 0.001,
+    "per_check_atomic": "1000",
+    "check_count": 5,
+    "kit_total_usd": 0.005,
+    "kit_total_atomic": "5000",
+    "note": "Each check is its own x402 402 challenge at $0.001 USDC. There is no bundle charge and no subscription. The live 402 challenge is authoritative."
+  },
+  "how_to_pay": "Call any check URL without payment and read the HTTP 402 PAYMENT-REQUIRED header (base64 JSON). Pay accepts[0] (scheme exact, network eip155:8453, asset USDC, payTo 0x9b8a27e03ceba490953cda8ab1291c0e13baf72f, amount 1000 = $0.001) and repeat the request with your x402 client. Example with the agentcash CLI: npx agentcash fetch '<url>'",
+  "quickstart": [
+    "npx agentcash fetch 'https://raen-tool-worker.fly.dev/api/address-check?address=0x9b8a27e03ceba490953cda8ab1291c0e13baf72f&compare=0x9b8a00000000000000000000000000000000f72f'",
+    "npx agentcash fetch 'https://raen-tool-worker.fly.dev/api/usdc-balance?address=0x9b8a27e03ceba490953cda8ab1291c0e13baf72f'",
+    "npx agentcash fetch 'https://raen-tool-worker.fly.dev/api/gas-price'",
+    "npx agentcash fetch 'https://raen-tool-worker.fly.dev/api/allowance-check?owner=0xfbc0eb7811d477e55261d956df39f0046e192240&spender=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913'",
+    "npx agentcash fetch 'https://raen-tool-worker.fly.dev/api/receipt-check?tx=0x510327bf0795127c0b5441fddacf2613a3a0edb2ef3c8a36ebbc3b25846dbcca'"
+  ],
+  "checks": [
+    {
+      "step": 1,
+      "id": "address-check",
+      "title": "Recipient hygiene and poisoning check",
+      "question": "Is the destination address well-formed, and is it a lookalike of an address I trust?",
+      "method": "GET",
+      "url": "https://raen-tool-worker.fly.dev/api/address-check",
+      "input": {
+        "query": {
+          "address": "0x… EVM address to inspect (required)",
+          "compare": "comma-separated addresses to test for poisoning lookalikes (optional, max 10)"
+        }
+      },
+      "price_usd": 0.001,
+      "price_atomic": "1000",
+      "returns": ["input", "valid", "checksummed", "label", "issues", "compare"],
+      "decision_rule": "Stop if valid is false. Stop if any compare[] entry has lookalike: true (shared prefix/suffix but different middle) — confirm the full address out-of-band before sending. issues[] notes a non-EIP-55 checksum but the address can still be valid.",
+      "example_request": "GET https://raen-tool-worker.fly.dev/api/address-check?address=0x9b8a27e03ceba490953cda8ab1291c0e13baf72f&compare=0x9b8a00000000000000000000000000000000f72f",
+      "example_response": {
+        "input": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+        "valid": true,
+        "checksummed": "0x9B8a27e03CEbA490953cDa8AB1291c0E13bAf72f",
+        "label": null,
+        "issues": ["checksum does not match EIP-55 (mixed-case form is wrong)"],
+        "compare": [
+          {
+            "address": "0x9b8a00000000000000000000000000000000f72f",
+            "valid": true,
+            "checksummed": "0x9B8a00000000000000000000000000000000f72f",
+            "lookalike": true
+          }
+        ]
+      },
+      "live_example": {
+        "at": "2027-01-02T08:39:16Z",
+        "payer": "0xfbc0eb7811d477e55261d956df39f0046e192240",
+        "settlement_tx": "0xfdc028432c610309b25ce416ef8b6d11a0ee4f08bcb8e3aad1335b10d116a6ea"
+      }
+    },
+    {
+      "step": 2,
+      "id": "usdc-balance",
+      "title": "USDC balance on Base",
+      "question": "Does the payer (or payee) hold the USDC I think it does, right now?",
+      "method": "GET",
+      "url": "https://raen-tool-worker.fly.dev/api/usdc-balance",
+      "input": {
+        "query": {
+          "address": "0x… EVM wallet address on Base (required)"
+        }
+      },
+      "price_usd": 0.001,
+      "price_atomic": "1000",
+      "returns": ["address", "network", "token", "token_symbol", "balance_atomic", "balance_usdc", "block", "ts"],
+      "decision_rule": "Check balance_usdc against the amount you intend to send (and keep a gas reserve). balance_atomic is USDC with 6 decimals.",
+      "example_request": "GET https://raen-tool-worker.fly.dev/api/usdc-balance?address=0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "example_response": {
+        "address": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+        "network": "eip155:8453",
+        "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bda02913",
+        "token_symbol": "USDC",
+        "balance_atomic": "21802562",
+        "balance_usdc": "21.802562",
+        "block": 78443981,
+        "ts": "2027-01-02T08:39:31.872Z"
+      },
+      "live_example": {
+        "at": "2027-01-02T08:39:31Z",
+        "payer": "0xfbc0eb7811d477e55261d956df39f0046e192240",
+        "settlement_tx": "0xa74016493899633ce33e233c9bc4fbade189e7b78be0ee102b53d96aa88489f2"
+      }
+    },
+    {
+      "step": 3,
+      "id": "gas-price",
+      "title": "Base gas price",
+      "question": "Is gas cheap enough right now, and what should I set as max fee?",
+      "method": "GET",
+      "url": "https://raen-tool-worker.fly.dev/api/gas-price",
+      "input": {},
+      "price_usd": 0.001,
+      "price_atomic": "1000",
+      "returns": ["network", "block", "gas_price_wei", "gas_price_gwei", "base_fee_wei", "base_fee_gwei", "priority_fee_wei", "priority_fee_gwei", "ts"],
+      "decision_rule": "Set maxFeePerGas >= 2 x base_fee_gwei (or gas_price_gwei) and maxPriorityFeePerGas = priority_fee_gwei. Fees on Base are usually fractions of a cent; compare with the value at stake before delaying a transfer.",
+      "example_request": "GET https://raen-tool-worker.fly.dev/api/gas-price",
+      "example_response": {
+        "network": "eip155:8453",
+        "block": 78443994,
+        "gas_price_wei": "6000000",
+        "gas_price_gwei": 0.006,
+        "base_fee_wei": "5000000",
+        "base_fee_gwei": 0.005,
+        "priority_fee_wei": "1000000",
+        "priority_fee_gwei": 0.001,
+        "ts": "2027-01-02T08:39:34.332Z"
+      },
+      "live_example": {
+        "at": "2027-01-02T08:39:34Z",
+        "payer": "0xfbc0eb7811d477e55261d956df39f0046e192240",
+        "settlement_tx": "0xd6d157335cba0243174efd04ce10a41c97e01ef8281fce7f2dce1104fe0c9329"
+      }
+    },
+    {
+      "step": 4,
+      "id": "allowance-check",
+      "title": "ERC-20 approval (allowance) scan",
+      "question": "How much can this spender already take from this wallet — is there an unlimited approval?",
+      "method": "GET",
+      "url": "https://raen-tool-worker.fly.dev/api/allowance-check",
+      "input": {
+        "query": {
+          "owner": "0x… token owner wallet address (required)",
+          "spender": "0x… address or contract allowed to spend the owner tokens (required)",
+          "token": "ERC-20 contract address (optional, defaults to USDC on Base)"
+        }
+      },
+      "price_usd": 0.001,
+      "price_atomic": "1000",
+      "returns": ["owner", "spender", "token", "token_symbol", "network", "allowance_atomic", "allowance", "unlimited", "block", "ts"],
+      "decision_rule": "Before approving, check the current allowance: unlimited: true means revoke or lower before approving more. Before sending, confirm no unexpected unlimited spender is set. This tool does NOT revoke or approve anything.",
+      "example_request": "GET https://raen-tool-worker.fly.dev/api/allowance-check?owner=0xfbc0eb7811d477e55261d956df39f0046e192240&spender=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "example_response": {
+        "owner": "0xfbc0eb7811d477e55261d956df39f0046e192240",
+        "spender": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bda02913",
+        "token_symbol": "USDC",
+        "network": "eip155:8453",
+        "allowance_atomic": "0",
+        "allowance": "0.000000",
+        "unlimited": false,
+        "block": 78444032,
+        "ts": "2027-01-02T08:39:41.935Z"
+      },
+      "live_example": {
+        "at": "2027-01-02T08:39:41Z",
+        "payer": "0xfbc0eb7811d477e55261d956df39f0046e192240",
+        "settlement_tx": "0xf90dec6ce8725f82c44526f53505c59223d50f8d38fbeb2b0bab9e4e395a2437"
+      }
+    },
+    {
+      "step": 5,
+      "id": "receipt-check",
+      "title": "Base transaction receipt verification",
+      "question": "Did my transaction actually succeed, how much USDC moved, and was it an x402 settlement?",
+      "method": "GET",
+      "url": "https://raen-tool-worker.fly.dev/api/receipt-check",
+      "input": {
+        "query": {
+          "tx": "0x… Base transaction hash, 0x + 64 hex (required)"
+        }
+      },
+      "price_usd": 0.001,
+      "price_atomic": "1000",
+      "returns": ["found", "tx", "status", "block", "from", "to", "usdc_transfers", "is_x402_settlement"],
+      "decision_rule": "Only treat a transfer as done when found: true, status: 'success', and the usdc_transfers[] row shows the expected token, to and amount. status: 'reverted' means the transfer did not happen. is_x402_settlement: true marks a recognised x402 EIP-3009 settlement.",
+      "example_request": "GET https://raen-tool-worker.fly.dev/api/receipt-check?tx=0x510327bf0795127c0b5441fddacf2613a3a0edb2ef3c8a36ebbc3b25846dbcca",
+      "example_response": {
+        "found": true,
+        "tx": "0x510327bf0795127c0b5441fddacf2613a3a0edb2ef3c8a36ebbc3b25846dbcca",
+        "status": "success",
+        "block": 71440802,
+        "from": "0xe74817f4cdc15844314812b2271276e64e890fae",
+        "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "usdc_transfers": [
+          {
+            "token": "USDC",
+            "from": "0xfbc0eb7811d477e55261d956df39f0046e192240",
+            "to": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+            "amount": "0.001000",
+            "amount_atomic": "1000"
+          }
+        ],
+        "is_x402_settlement": true
+      },
+      "live_example": {
+        "at": "2027-01-02T08:39:46Z",
+        "payer": "0xfbc0eb7811d477e55261d956df39f0046e192240",
+        "settlement_tx": "0x67b7e29ba0fe41acee87f81a4a24fa08f274ca9c1fb426c08467827dd9bd2f04"
+      }
+    }
+  ],
+  "workflow": [
+    "Before paying: step 1 (address-check) with the destination plus 1-10 addresses you trust, to catch lookalikes; step 2 (usdc-balance) for payer and payee; step 3 (gas-price) when estimating cost or setting max fee; step 4 (allowance-check) before any approval or when auditing an existing one.",
+    "Send the USDC transfer with your own wallet / x402 client. The kit never signs or moves funds.",
+    "After the transaction: step 5 (receipt-check) with the tx hash before telling anyone the payment succeeded.",
+    "Total for all five checks: $0.005 USDC. Each call settles separately."
+  ],
+  "discovery": {
+    "openapi": "https://raen-tool-worker.fly.dev/openapi.json",
+    "llms_txt": "https://raen-tool-worker.fly.dev/llms.txt",
+    "pricing": "https://raen-tool-worker.fly.dev/pricing.md",
+    "sample": "https://raen-tool-worker.fly.dev/sample",
+    "x402_manifest": "https://raen-tool-worker.fly.dev/.well-known/x402.json",
+    "mcp_server_card": "https://raen-tool-worker.fly.dev/.well-known/mcp/server-card.json",
+    "agent_card": "https://raen-tool-worker.fly.dev/.well-known/agent-card.json",
+    "ai_tool_manifest": "https://raen-tool-worker.fly.dev/.well-known/ai-tool/raen-tool-worker.json",
+    "ai_tool_index": "https://raen-tool-worker.fly.dev/.well-known/ai-tool/index.json"
+  },
+  "mcp": {
+    "gateway": "https://raen-mcp-gateway.fly.dev/mcp",
+    "note": "The MCP gateway exposes gateway-level tools (law lookup, ticker analysis, dispute letter, image generate, contract analysis, NFT collection intel, discovery audit, server card) — the five Safety Kit checks are HTTP routes on raen-tool-worker."
+  },
+  "limits": [
+    "Read-only: none of these checks can sign transactions, move funds, approve spenders or change any on-chain state.",
+    "Never share a private key or seed phrase with any service, including this one; none of these endpoints ask for one.",
+    "USDC amounts are USDC on Base (eip155:8453) only; other tokens require the optional token parameter on allowance-check.",
+    "Results are live chain reads at the reported block; they are not financial advice and do not guarantee a transfer's outcome."
+  ]
+}
